@@ -46,11 +46,10 @@ Chốt 3 giao diện này trong tuần đầu, ghi vào kho Git, sau đó mới 
 
 | Thành viên | Mã số sinh viên | Vai trò |
 |---|---|---|
-| Lê Tuấn Minh | 202414936 | Nhóm trưởng |
-|  |  | Vai trò A |
-|  |  | Vai trò B |
-|  |  | Vai trò C |
-|  |  | Vai trò D |
+| Lê Tuấn Minh | 202414936 | Nhóm trưởng, Vai trò C (Thuật toán điều phối) |
+| Võ Phan Phượng Hy | 202414919 | Vai trò A (Truyền thông RS-485) |
+| Vũ Thành Lâm | 202414929 | Vai trò B (Cảm biến và lớp lõi) |
+| Trần Minh Hiệp | 202414909 | Vai trò D (Phần cứng và mô hình) |
 
 ## 6. Bảy mô-đun chương trình
 

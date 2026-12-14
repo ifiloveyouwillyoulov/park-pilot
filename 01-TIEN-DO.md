@@ -14,10 +14,21 @@ Ghi theo ngày, mới nhất ở trên.
 | Thiết kế kiến trúc | Xong | 4 tầng, 7 mô-đun |
 | Cấu trúc dữ liệu | Xong | Sơ đồ lớp 4 lớp |
 | Sơ đồ nối dây | Xong | Bảng 6.1, hình 6 và hình 7 |
-| Báo cáo | Xong bản giữa kỳ | 43 trang |
-| Slide | Đang dựng | Theo 7 quy tắc trình bày |
+| Báo cáo | Xong bản nộp bảo vệ | Đã điền đủ 4 thành viên, link GitHub và kết quả mô phỏng |
+| Slide | Xong (34 trang) | Đã chia 4 khối theo người trình bày, bổ sung biểu đồ mô phỏng |
+| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong giai đoạn thiết kế | 3 mô-đun MISRA-C + bus RS-485, 28/28 test PASS, mô phỏng 30 xe (-8% tổng quãng) |
+| Kho Git | Đã tạo & đẩy lên GitHub | https://github.com/ifiloveyouwillyoulov/park-pilot (cần mời thêm 3 thành viên) |
 | Đặt hàng linh kiện | Chưa bắt đầu | Nằm trên đường tới hạn |
 | Lắp ráp mô hình | Chưa bắt đầu | Phụ thuộc đặt hàng |
+
+## 14/12/2026 (cập nhật tối — chuẩn bị bảo vệ 16/12)
+
+- Khởi tạo kho Git `park-pilot` và đẩy lên https://github.com/ifiloveyouwillyoulov/park-pilot qua SSH.
+- Hoàn thiện toàn bộ mã nguồn C99 chuẩn MISRA-C trong `sim/`: `rs485_protocol` (CRC-16 + encode/decode), `slot_fsm` (lọc trung vị 3/5 mẫu + trễ 5 giây), `bus_node` (chủ-tớ RS-485 + tự sửa đèn + watchdog 15 giây), `park_graph`, `allocator`, `sim_main` và `test_all`.
+- Biên dịch sạch trên macOS với `-Wall -Wextra -Werror -std=c99`: `make test` đạt **28/28 PASS**; `./sim` giảm 6% quãng lái, 10% quãng đi bộ, 8% tổng quãng đường so với đối chứng G.
+- Vẽ biểu đồ kết quả mô phỏng (`sim/sim_chart.png`) từ nhật ký `--log`.
+- Cập nhật báo cáo Word (đủ 4 thành viên trên trang bìa và bảng 7.3, link GitHub, kết quả kiểm chứng mô phỏng ở mục 7.6 và chương 8).
+- Nâng cấp PowerPoint lên 34 trang: thêm 7 slide mới (ưu/nhược điểm, phần cứng & 3 điểm khớp áp, giao thức RS-485 & CRC-16, kiến trúc 7 mô-đun, hàm chi phí số nguyên, biểu đồ mô phỏng 30 xe, khảo sát `--sweep`) và sắp xếp rõ thành 4 khối theo 4 thành viên trình bày.
 
 ## 14/12/2026
 

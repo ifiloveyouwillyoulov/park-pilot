@@ -9,12 +9,16 @@
 # Build artifacts (C / ESP-IDF / STM32 / PlatformIO)
 build/
 .pio/
+sim/sim
+sim/test_all
 *.o
 *.d
 *.elf
 *.bin
 *.hex
 *.map
+*.out
+*.exe
 sdkconfig.old
 
 # IDE / Editor

@@ -6,9 +6,10 @@ Bài tập lớn môn Hệ thống nhúng và thiết kế giao tiếp.
 |---|---|
 | Lớp | CTTT HT Nhúng và IoT 02 K69 |
 | Nhóm trưởng | Lê Tuấn Minh, 202414936 |
+| Thành viên | Võ Phan Phượng Hy (202414919), Vũ Thành Lâm (202414929), Trần Minh Hiệp (202414909) |
 | Phương án đề bài | Phương án 1, tham chiếu sản phẩm thương mại có sẵn |
 | Quy mô trình diễn | Mô hình tỉ lệ 1:64, xe Hot Wheels |
-| Kho mã nguồn | park-pilot (cần tạo và mời thành viên) |
+| Kho mã nguồn | https://github.com/ifiloveyouwillyoulov/park-pilot |
 
 ## Một câu về đề tài
 
@@ -20,11 +21,13 @@ Bãi đỗ xe tự biết ô nào trống, tự chỉ cho xe vào ô hợp lý n
 |---|---|
 | Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx | Báo cáo chính, 43 trang, 8 chương, 7 hình |
 | Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.pdf | Bản PDF của báo cáo |
-| ParkPilot-slide.pptx | Bộ slide trình bày, 27 trang |
-| ParkPilot-slide.pdf | Bản PDF của slide |
+| ParkPilot-slide.pptx | Bộ slide trình bày, 34 trang, chia 4 khối theo người trình bày |
+| ParkPilot-slide.pdf | Bản PDF của slide (xuất lại từ bản .pptx mới nếu cần) |
 | 01-TIEN-DO.md | Nhật ký tiến độ, cập nhật theo ngày |
 | 02-KE-HOACH.md | Kế hoạch công việc, phân công, mốc thời gian |
 | 03-PHAN-CUNG.md | Linh kiện, sơ đồ chân, cách đấu nối, mã nguồn khung |
+| 04-VIEC-CON-LAI.md | Checklist trước buổi bảo vệ 16/12 và Q&A |
+| sim/ | Mã nguồn C99 chuẩn MISRA-C, mô phỏng 30 xe (`./sim`) và 28 ca kiểm thử (`make test`) |
 
 ## Cấu trúc báo cáo theo quy trình 9 giai đoạn
 
@@ -48,8 +51,19 @@ Bãi đỗ xe tự biết ô nào trống, tự chỉ cho xe vào ô hợp lý n
 | Kho aymanmali/smart-parking-guidance-system, giấy phép MIT | Khung truyền RS-485, mã CRC-16, cấu trúc firmware |
 | Kho adwar1209/iot-smart-parking-esp32 | Cấu hình mô phỏng Wokwi, luồng đọc cảm biến |
 
-## Việc cần làm ngay
+## Chạy nhanh mô phỏng và kiểm thử
 
-1. Điền tên và mã số sinh viên 4 thành viên còn lại vào bảng 7.3 của báo cáo.
-2. Tạo kho Git park-pilot và mời đủ thành viên.
-3. Đặt hàng linh kiện theo danh sách trong 03-PHAN-CUNG.md.
+```bash
+cd sim
+make          # biên dịch sạch -Wall -Wextra -Werror -std=c99
+make test     # chạy 28 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
+./sim         # so sánh ParkPilot với phương án đối chứng G (30 xe)
+./sim --sweep # quét toàn bộ tổ hợp trọng số
+```
+
+## Việc cần làm trước buổi bảo vệ 16/12
+
+1. Mời 3 thành viên còn lại (Hy, Lâm, Hiệp) làm Collaborator trên GitHub và để mỗi bạn tự chạy `make && make test && ./sim` trên máy cá nhân.
+2. Nhắn Teams đăng ký xung phong cho thầy trước 19:00 ngày 15/12 (nếu nhóm chọn xung phong).
+3. Từng sinh viên turn in file Word (`Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx`) và PowerPoint (`ParkPilot-slide.pptx`) lên Teams trước buổi học 16/12.
+4. Đặt hàng linh kiện theo danh sách trong `03-PHAN-CUNG.md` cho giai đoạn lắp ráp mô hình.
