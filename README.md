@@ -19,7 +19,7 @@ Bãi đỗ xe tự biết ô nào trống, tự chỉ cho xe vào ô hợp lý n
 
 | Tệp | Nội dung |
 |---|---|
-| Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx | Báo cáo chính, 43 trang, 8 chương, 7 hình |
+| Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx | Báo cáo chính, 8 chương, 8 hình, đã bổ sung Mục 7.7 (kết quả mô phỏng, 28 ca kiểm thử, biểu đồ Hình 8) |
 | Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.pdf | Bản PDF của báo cáo |
 | ParkPilot-slide.pptx | Bộ slide trình bày, 34 trang, chia 4 khối theo người trình bày |
 | ParkPilot-slide.pdf | Bản PDF của slide (xuất lại từ bản .pptx mới nếu cần) |
