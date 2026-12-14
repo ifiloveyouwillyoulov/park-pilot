@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Microsoft Office temp files
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# Build artifacts (C / ESP-IDF / STM32 / PlatformIO)
+build/
+.pio/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+sdkconfig.old
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
