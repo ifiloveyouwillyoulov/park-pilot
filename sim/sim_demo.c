@@ -184,9 +184,10 @@ static uint32_t one_trial(const case_t *c, uint8_t win, int32_t noise, uint32_t 
 
 int demo_fsm(int32_t noise)
 {
-    printf("\nMay trang thai o do (slot_fsm.c). Chu ky %u ms, on dinh %u ms,\n",
-           (unsigned)SLOT_TICK_MS, (unsigned)SLOT_SETTLE_MS);
-    printf("loc trung vi 3 hoac 5 mau. Doi hang so o dau slot_fsm.h roi make lai.\n");
+    printf("\nMay trang thai o do (slot_fsm.c). Chu ky %u ms, on dinh %u ms (trong/co xe),\n",
+           (unsigned)SLOT_TICK_MS, (unsigned)SLOT_SETTLE_NORM_MS);
+    printf("%u ms (do lech), loc trung vi 3 hoac 5 mau. Doi hang so o slot_fsm.h roi make lai.\n",
+           (unsigned)SLOT_SETTLE_MISPARK_MS);
 
     printf("\n1. Tung tinh huong, khong nhieu, in moi lan doi trang thai\n");
     for (uint8_t k = 0U; k < N_CASE; k++) {

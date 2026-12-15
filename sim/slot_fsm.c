@@ -10,6 +10,11 @@ static uint8_t median_win(const uint8_t *h, uint8_t win)
     return (sum > (uint8_t)(win / 2U)) ? 1U : 0U;
 }
 
+static uint16_t settle_threshold_ms(slot_state_t target)
+{
+    return (target == SLOT_MISPARKED) ? SLOT_SETTLE_MISPARK_MS : SLOT_SETTLE_NORM_MS;
+}
+
 void slot_init(slot_t *s, uint8_t win)
 {
     if (s == NULL) {
@@ -50,18 +55,17 @@ void slot_tick(slot_t *s, uint8_t s1_raw, uint8_t s2_raw)
     }
 
     if (want == s->state) {
+        s->pending   = s->state;
         s->settle_ms = 0U;
     } else if (want != s->pending) {
-        /* Đổi ý giữa chừng thì đếm lại từ đầu. Thiếu nhánh này thì thời gian
-         * của trạng thái chờ trước bị cộng sang trạng thái chờ sau, và ngưỡng
-         * "giữ liên tục 5 giây" không còn đúng.
-         */
+        /* Đổi ý giữa chừng thì đếm lại từ đầu, không cộng dồn qua trạng thái khác. */
         s->pending   = want;
         s->settle_ms = SLOT_TICK_MS;
     } else {
         s->settle_ms = (uint16_t)(s->settle_ms + SLOT_TICK_MS);
-        if (s->settle_ms >= SLOT_SETTLE_MS) {
+        if (s->settle_ms >= settle_threshold_ms(want)) {
             s->state     = want;
+            s->pending   = want;
             s->settle_ms = 0U;
         }
     }

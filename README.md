@@ -26,8 +26,9 @@ Bãi đỗ xe tự biết ô nào trống bằng cảm biến tại từng ô (2
 
 ## Kết quả mô phỏng và kiểm thử
 
-- **Bộ kiểm thử đơn vị & tích hợp (`sim/test_all`):** **28/28 PASS**, biên dịch sạch không cảnh báo với `gcc -Wall -Wextra -Werror -std=c99 -O2` (thuần số nguyên, không cấp phát động, không đệ quy).
-- **Mô phỏng kịch bản cố định 30 xe (`./sim`):** So với phương án đối chứng G (*Geng & Cassandras 2013* / kho `aymanmali`), ParkPilot giảm **6%** quãng đường lái (41 vs 44 cm/xe), giảm **10%** quãng đường đi bộ (27 vs 30 cm/xe), giảm **8%** tổng hai quãng đường, lệch tải tối đa giữ nguyên **3 xe**, thời gian chờ **0 giây**.
+- **Bộ kiểm thử đơn vị & tích hợp (`sim/test_all`):** **29/29 PASS**, biên dịch sạch không cảnh báo với `gcc -Wall -Wextra -Werror -std=c99 -O2` (thuần số nguyên, không cấp phát động, không đệ quy).
+- **Kiểm chứng truyền thông (`./sim --bus`) & máy trạng thái (`./sim --fsm`):** vét cạn đảo 1–2 bit khung 11 byte bắt **3916/3916 (100%)**; ổn định 2 giây (trống/có xe) & 5 giây (đỗ lệch) cho trễ trung bình **2005 ms** (đạt SPEC ≤ 3 giây) và **0,0%** báo sai ở nhiễu 2%.
+- **Mô phỏng điều phối (`./sim`, `--random 1000`, `--sweep`):** trên kịch bản cố định 30 xe, ParkPilot giảm **6,6%** quãng lái (41,8 vs 44,7 cm/xe), **8,3%** đi bộ (27,7 vs 30,2 cm/xe), **7,3%** tổng quãng (69,5 vs 74,9 cm/xe), lệch tải giữ nguyên **3 xe**. Trên **1000 kịch bản ngẫu nhiên**, ParkPilot thắng **934**, hoà **7**, thua **59** (cộng dồn giảm **2,5%**); trên **1771 bộ trọng số**, cả **1771/1771 bộ đều thắng G** (46 bộ đạt tối ưu 69,0 cm/xe).
 
 ![So sánh kết quả mô phỏng ParkPilot và Đối chứng G](sim/sim_chart.png)
 
@@ -36,11 +37,14 @@ Bãi đỗ xe tự biết ô nào trống bằng cảm biến tại từng ô (2
 ```bash
 cd sim
 make          # biên dịch sạch -Wall -Wextra -Werror -std=c99
-make demo     # chạy trọn bộ: 28 test + so sánh 30 xe + đổi trọng số + sweep
-make test     # chạy 28 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
-./sim         # so sánh ParkPilot với phương án đối chứng G
-./sim --log   # in nhật ký quyết định từng xe
-./sim --sweep # quét toàn bộ tổ hợp trọng số
+make demo     # chạy trọn bộ 6 bước: 29 test + --bus + --fsm + 30 xe + --random 1000 + --sweep
+make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
+./sim         # so sánh ParkPilot với phương án đối chứng G (kịch bản cố định 30 xe)
+./sim --bus   # trình diễn khung hex RS-485, giải nghĩa bit & vét cạn 3916 lỗi 1-2 bit
+./sim --fsm   # trình diễn lọc trung vị 3/5 mẫu, 5 tình huống & 1000 lượt có nhiễu
+./sim --random 1000   # 1000 kịch bản ngẫu nhiên kiểm chứng tính tổng quát
+./sim --peak  # kịch bản giờ cao điểm (đợt 5 xe cách nhau 2 s, kích hoạt w4)
+./sim --sweep # quét toàn bộ 1771 tổ hợp trọng số
 ./sim --w1 700 --w2 100 --w3 100 --w4 100   # thử đổi trọng số trực tiếp
 ```
 

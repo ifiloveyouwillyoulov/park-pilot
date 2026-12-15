@@ -26,7 +26,7 @@ Hiệp nhận thêm phần khảo sát thị trường vì phần cứng chưa c
 | 2. Khảo sát sản phẩm, bài báo, github, ưu nhược điểm | **Xong:** Báo cáo (Chương 1, 3) & Slide 5–7, 12–15 có đầy đủ bảng phân tích ưu/nhược điểm |
 | 3. Mục tiêu, yêu cầu chức năng và phi chức năng, spec | **Xong:** Báo cáo Chương 2 & Slide 17–21 |
 | 4. Tập trung kiến trúc đề xuất | **Xong:** Đã mở rộng thành cụm slide kiến trúc (Slide 8–11 phần cứng & 3 điểm khớp áp, Slide 16 giao thức RS-485, Slide 24–29 kiến trúc 4 tầng, 7 mô-đun, 3 giao diện chốt & hàm chi phí) |
-| 5. Mỗi SV chạy mô phỏng và sửa code tại chỗ | **Code đã xong:** `sim/` có đủ code cả 4 phần (`make && make test` đạt 28/28 PASS, `./sim`, `--log`, `--sweep`, `--w1..--w4`). **Còn lại:** cả 4 bạn tự kéo về chạy thử trên máy cá nhân |
+| 5. Mỗi SV chạy mô phỏng và sửa code tại chỗ | **Code đã xong:** `sim/` có chế độ trình diễn riêng cho từng bạn (`--bus` cho Hy, `--fsm` cho Lâm, `./sim`/`--random`/`--peak`/`--sweep` cho Minh; `make test` đạt **29/29 PASS**). **Còn lại:** cả 4 bạn tự kéo về chạy thử trên máy cá nhân |
 | 6. Điểm A và A+ | **Đã tối đa hoá phần mềm & tài liệu:** Báo cáo cuối kỳ có Mục 7.7 + Hình 8, slide 34 trang chuẩn màu HUST, mã nguồn MISRA-C sạch cảnh báo, có số liệu cải tiến & quét tối ưu. Không kịp chế tạo mạch thật |
 
 ## Việc phải làm, xếp theo mức chặn
@@ -56,19 +56,20 @@ Thầy sẽ hỏi từng người về phần của mình và yêu cầu chạy/
 
 ## Số liệu để trình bày
 
-Chạy `./sim` trong thư mục sim cho ra:
+Chạy `./sim` trong thư mục `sim` (in 1 chữ số thập phân, tính `%` trên tổng cả phiên) cho ra:
 
-| Chính sách | Lái mỗi xe | Đi bộ mỗi xe | Lệch tải |
-|---|---|---|---|
-| ParkPilot | 41 cm | 27 cm | 3 xe |
-| Đối chứng G | 44 cm | 30 cm | 3 xe |
+| Chính sách | Lái mỗi xe | Đi bộ mỗi xe | Tổng mỗi xe | Lệch tải |
+|---|---|---|---|---|
+| ParkPilot | 41,8 cm | 27,7 cm | 69,5 cm | 3 xe |
+| Đối chứng G | 44,7 cm | 30,2 cm | 74,9 cm | 3 xe |
 
-Quãng lái giảm 6 phần trăm, đi bộ giảm 10 phần trăm, tổng giảm 8 phần trăm,
-lệch tải không xấu đi.
-
-Chạy `./sim --sweep` cho ra: 498 bộ trọng số khác nhau cùng cho tổng quãng đường
-nhỏ nhất. Nghĩa là trọng số phân phối lại giữa quãng lái và quãng đi bộ chứ
-không làm giảm tổng. Cái ăn điểm là bỏ hẳn cách chọn của đối chứng G.
+- Quãng lái giảm **6,6%**, đi bộ giảm **8,3%**, tổng giảm **7,3%** (2085 cm vs 2248 cm), lệch tải không xấu đi (3 xe).
+- `--sweep` (1771 bộ trọng số): **1771/1771 bộ đều thắng G** (từ 1,7% đến 7,9%); **46 bộ** đạt tối ưu 2070 cm (69,0 cm/xe); bộ mặc định chỉ kém tối ưu **+0,7%** trong khi giữ lệch tải 3 xe.
+- `--random 1000`: ParkPilot thắng **934**, hoà **7**, thua **59** (cộng dồn giảm **2,5%**).
+- `--peak` (xe tới dồn từng đợt 5 chiếc): kích hoạt `w4`, tổng quãng cao hơn G 0,9% (đi bộ vẫn giảm 3,5%; tắt `w4=0` thì thua 1,5% → chứng tỏ `w4` có tác dụng).
+- `--bus`: vét cạn đảo 1–2 bit khung 11 byte bắt **3916/3916 (100%)**.
+- `--fsm`: ổn định 2 s (vào/ra) & 5 s (đỗ lệch) → trễ TB **2005 ms ≤ 3 s**, báo sai **0,0%** ở nhiễu 2%.
+- `make test`: **29/29 PASS**.
 
 ## Câu hỏi khó có thể gặp, và câu trả lời thật
 

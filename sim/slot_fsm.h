@@ -1,10 +1,11 @@
 /* slot_fsm.h — máy trạng thái một ô đỗ và bộ lọc trung vị (3 hoặc 5 mẫu)
  * Vai trò B (Cảm biến và lớp lõi): Vũ Thành Lâm (202414929)
  *
- * Hai lớp chống nhiễu nối tiếp:
+ * Hai lớp chống nhiễu nối tiếp (khớp Bảng 2.3 và 2.10 trong báo cáo):
  *   1. Bộ lọc trung vị (biểu quyết đa số trên win = 3 hoặc 5 mẫu) triệt xung nhiễu.
- *   2. Bộ đếm thời gian ổn định 5 giây (SLOT_SETTLE_MS = 5000 ms, chu kỳ 500 ms)
- *      chặn người đi bộ ngang qua làm đổi trạng thái giả.
+ *   2. Bộ đếm thời gian ổn định:
+ *      - 2 giây (2000 ms) cho SLOT_FREE / SLOT_OCCUPIED (đạt chỉ tiêu đáp ứng <= 3 giây).
+ *      - 5 giây (5000 ms) cho SLOT_MISPARKED (tránh báo lệch nhầm khi xe đang lùi vào ô).
  *
  * Thuộc phạm vi MISRA-C: chỉ dùng số nguyên, không cấp phát động, không đệ quy.
  */
@@ -14,9 +15,11 @@
 #include <stdint.h>
 #include "slot_state.h"
 
-#define SLOT_MAX_WIN    5U
-#define SLOT_SETTLE_MS  5000U   /* 5 giây liên tục mới chốt đổi trạng thái */
-#define SLOT_TICK_MS     500U   /* chu kỳ quét bus 500 mi li giây          */
+#define SLOT_MAX_WIN            5U
+#define SLOT_SETTLE_NORM_MS     2000U   /* 2 giây cho trống / có xe (khớp SPEC <= 3 s) */
+#define SLOT_SETTLE_MISPARK_MS  5000U   /* 5 giây cho đỗ lệch                          */
+#define SLOT_SETTLE_MS          SLOT_SETTLE_MISPARK_MS
+#define SLOT_TICK_MS             500U   /* chu kỳ quét bus 500 mi li giây              */
 
 typedef struct {
     slot_state_t state;

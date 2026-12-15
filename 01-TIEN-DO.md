@@ -17,7 +17,7 @@ Ghi theo ngày, mới nhất ở trên.
 | Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ | Đủ 4 thành viên, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), đã gỡ sạch câu chữ giữa kỳ / chưa xong phần cứng |
 | Slide (`.pptx`) | Xong (34 trang, chuẩn HUST) | Chia 4 khối theo người trình bày, nhãn trắng trong thanh Navy trên cùng, đã sửa tràn chữ qua soi Canva |
 | Bản `.pdf` báo cáo & slide | Cũ (từ 14/12) | Cần xuất lại từ `.docx` và `.pptx` mới nếu dùng PDF (Teams yêu cầu nộp `.docx` và `.pptx`) |
-| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% giai đoạn thiết kế | 3 mô-đun MISRA-C + bus RS-485, **28/28 test PASS**, mô phỏng 30 xe (-6% lái, -10% đi bộ, -8% tổng) |
+| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% giai đoạn thiết kế | 3 mô-đun MISRA-C + bus RS-485 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3916/3916 CRC, thắng 934/1000 kịch bản ngẫu nhiên |
 | Kho Git | Đã tạo & đồng bộ GitHub | https://github.com/ifiloveyouwillyoulov/park-pilot (cần mời 3 thành viên làm Collaborator) |
 | Đặt hàng linh kiện | Chưa bắt đầu | Nằm trên đường tới hạn cho giai đoạn lắp ráp vật lý |
 | Lắp ráp mô hình | Chưa bắt đầu | Phụ thuộc đặt hàng |
@@ -36,7 +36,11 @@ Ghi theo ngày, mới nhất ở trên.
   - *Lưu ý phiên Canva:* giao dịch nháp `7119590398670056802` trên `DAHdv79w8wI` đã hết hạn do bị ngắt mạng/chờ duyệt quá lâu, nên bản chỉnh trên Canva chưa commit; tuy nhiên toàn bộ chỉnh sửa thẩm mỹ hoàn chỉnh của cả **34/34 slide** đã được đồng bộ thẳng vào tệp cục bộ `ParkPilot-slide.pptx` và đẩy lên GitHub.
 - **Hoàn thiện công cụ bảo vệ & kịch bản 4 thành viên:**
   - Xác nhận cờ tự cập nhật Mục lục (`<w:updateFields/>` và `w:dirty="true"`) đã bật sẵn trong `Bao-cao-ParkPilot-Nhom17.docx` để Word tự cập nhật Mục 7.7 ngay khi mở.
-  - Đổi tên và đồng bộ nhận diện chung **Nhóm 17** trên cả `Bao-cao-ParkPilot-Nhom17.docx` và `Slide-ParkPilot-Nhom17.pptx` (trang bìa + metadata tác giả).
+  - Đổi tên và đồng bộ nhận diện chung **Nhóm 17** (mã lớp `176063`) trên cả `Bao-cao-ParkPilot-Nhom17.docx` và `Slide-ParkPilot-Nhom17.pptx` (trang bìa + metadata tác giả).
+- **Kiểm tra & đồng bộ đợt nâng cấp `sim/` (tối 15/12):**
+  - Kiểm định toàn bộ thay đổi mới trong `sim_main.c`, `sim_demo.c`, `sim_modes.h`, `scenario.h` và `slot_fsm.c`: sửa triệt để sai số chia nguyên (in 1 chữ số thập phân & tính `%` trên tổng cả phiên), bổ sung `--bus` (3916/3916 lỗi 1–2 bit), `--fsm` (1000 lượt có nhiễu + người đi chậm), `--random 1000` (thắng 934/1000) và `--peak`.
+  - Đồng bộ ngưỡng ổn định trong `sim/slot_fsm.h`/`.c` khớp 100% với Bảng 2.3 & 2.10 báo cáo (**2000 ms** cho trống/có xe → trễ TB **2005 ms ≤ 3 s**, và **5000 ms** cho đỗ lệch), reset `pending` khi về trạng thái hiện tại, nâng bộ kiểm thử lên **29/29 PASS**.
+  - Vẽ lại `sim/sim_chart.png` theo đúng số liệu 1 chữ số thập phân (`41,8` vs `44,7` `-6,6%`; `27,7` vs `30,2` `-8,3%`; `69,5` vs `74,9` `-7,3%`) và cập nhật sạch toàn bộ số liệu vào `Bao-cao-ParkPilot-Nhom17.docx`, `Slide-ParkPilot-Nhom17.pptx` và các tệp Markdown.
   - Thêm mục `make demo` vào `sim/Makefile` để chạy trọn bộ 28 test + so sánh 30 xe + đổi trọng số mẫu + `--sweep` chỉ bằng 1 lệnh duy nhất.
   - Viết [05-KICH-BAN-BAO-VE.md](05-KICH-BAN-BAO-VE.md): kịch bản thuyết trình từng slide cho cả 4 thành viên (12–15 phút), hướng dẫn sửa code trực tiếp theo từng vai trò khi thầy hỏi và tin nhắn mẫu đăng ký xung phong trên Teams.
 

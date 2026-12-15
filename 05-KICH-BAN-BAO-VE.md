@@ -41,13 +41,13 @@ Tài liệu dùng chung cho 4 thành viên. Tổng thời lượng trình bày d
 - **Slide 16 (Giao thức RS-485 & CRC-16):**
   - Đọc cấu trúc khung `7 + N` byte (`0xAA 0x55 | ADDR | CMD | LEN | PAYLOAD | CRC_LO | CRC_HI`), 115200 bps 8N1, kết cuối 120 Ω, quét 500 ms.
   - Nêu 2 cơ chế nổi bật: khung `0x11` gửi kèm 3 bit màu đèn để trung tâm **tự gửi lại lệnh `0x02`** nếu khung đèn trước bị hỏng; và **watchdog 15 giây** tự bật đèn trắng mờ + loại 4 ô khỏi tính toán khi đứt bus.
-  - Chốt kết quả: `make test` đạt **16/16 PASS** cho `rs485_protocol` và `bus_node` (CRC-16 chuẩn `0xA001`, vector `"123456789"` → `0x4B37`).
+  - Chốt kết quả: `make test` đạt **16/16 PASS** cho `rs485_protocol` và `bus_node`, và chạy `./sim --bus` vét cạn mọi cách đảo 1–2 bit khung 11 byte bắt được **3916/3916 (100%)**.
 
 ### D. Phần 3 — Vũ Thành Lâm (Slide 17 – 23)
 - **Slide 17–19 (Chức năng & vòng lặp 500 ms):** Trình bày ngắn 4 nhóm đầu vào, 5 nhóm đầu ra và lưu đồ 5 bước của vòng lặp 500 ms (H.1).
-- **Slide 20–21 (Phi chức năng & 12 ngưỡng SPEC):** Nhấn mạnh mọi ngưỡng đều có đơn vị và lý do chọn (500 ms chu kỳ quét, 2–3 s đổi đèn theo Park Agility, 5 s trễ ổn định chặn người đi bộ, 15 s watchdog mất nút).
-- **Slide 22 (Máy trạng thái — H.4):** Giải thích 2 lớp chống nhiễu nối tiếp trong `sim/slot_fsm.c`: (1) **bộ lọc trung vị 3/5 mẫu** triệt xung nhiễu đơn lẻ, (2) **bộ đếm ổn định 5 giây** chặn người đi bộ đi ngang qua; chỉ 1 cảm biến bị che ≥ 5 s → `SLOT_MISPARKED` (đèn vàng).
-- **Slide 23 (Chuẩn MISRA-C):** Nêu rõ 3 mô-đun lõi áp dụng MISRA-C (`rs485_protocol`, `slot_fsm`, `allocator`): thuần số nguyên (`stdint.h`), không `malloc`, không đệ quy, biên dịch sạch `-Wall -Wextra -Werror -std=c99`; riêng `slot_fsm` đạt **6/6 ca test** (gồm cửa sổ 3 và 5 mẫu).
+- **Slide 20–21 (Phi chức năng & 12 ngưỡng SPEC):** Nhấn mạnh mọi ngưỡng đều có đơn vị và lý do chọn (500 ms chu kỳ quét, 2–3 s đổi đèn theo Park Agility, 2 s ổn định vào/ra & 5 s cho đỗ lệch, 15 s watchdog mất nút).
+- **Slide 22 (Máy trạng thái — H.4):** Giải thích 2 lớp chống nhiễu nối tiếp trong `sim/slot_fsm.c`: (1) **bộ lọc trung vị 3/5 mẫu**, (2) **bộ đếm ổn định 2 giây (trống/có xe) và 5 giây (đỗ lệch)** kèm cơ chế reset `pending` tránh cộng dồn khi người đi chậm qua ô.
+- **Slide 23 (Chuẩn MISRA-C):** Nêu rõ 3 mô-đun lõi áp dụng MISRA-C (`rs485_protocol`, `slot_fsm`, `allocator`), chạy `./sim --fsm` cho độ trễ TB **2005 ms ≤ 3 giây** và **0,0%** báo sai ở nhiễu 2%; riêng `slot_fsm` đạt **7/7 ca test**.
 
 ### E. Phần 4 — Lê Tuấn Minh (Slide 24 – 34)
 - **Slide 24–27 (Kiến trúc & cấu trúc dữ liệu):** Đi nhanh qua đường dữ liệu (H.2), kiến trúc 4 tầng (H.3), bảng **7 mô-đun & 3 giao diện chốt** (`slot_state.h`, `rs485_protocol.h`, sơ đồ chân) cho phép phát triển song song, và sơ đồ lớp 4 lớp (H.5).
@@ -55,8 +55,8 @@ Tài liệu dùng chung cho 4 thành viên. Tổng thời lượng trình bày d
   - Kế thừa bài báo *Geng & Cassandras (IEEE Trans. ITS 2013)* (có sẵn đối chứng G trùng với `backend/state.py` của kho `aymanmali`).
   - Rút gọn MILP thành hàm chi phí 4 thành phần chuẩn hoá `[0..1000]` nhân 1000 giữ số nguyên (`int32_t`, không float), trọng số mặc định `350/350/150/150`, kèm giữ chỗ `pg_reserve` 60 giây.
 - **Slide 30–31 (Kết quả mô phỏng & `--sweep` — ĐỈNH CAO ĂN ĐIỂM):**
-  - Chỉ vào **Hình H.8**: trên kịch bản cố định 30 xe, ParkPilot giảm **6%** quãng lái (41 vs 44 cm), giảm **10%** quãng đi bộ (27 vs 30 cm), **tổng giảm 8%**, lệch tải giữ nguyên 3 xe, chờ 0 giây. Giải thích biểu đồ B: ParkPilot dồn vào ô trung tâm (Ô 2, 3, 4) thay vì dồn vào Ô 0 sát cột và Ô 6 xa như đối chứng G.
-  - Chỉ vào **Bảng `--sweep`**: 498 bộ trọng số cùng đạt tổng gộp tối thiểu 69 cm/xe → kết luận: trọng số chỉ phân phối lại giữa lái và đi bộ; cái ăn điểm cốt lõi là bỏ hẳn chính sách chọn khu cứng của đối chứng G.
+  - Chỉ vào **Hình H.8**: trên kịch bản cố định 30 xe, ParkPilot giảm **6,6%** quãng lái (41,8 vs 44,7 cm), giảm **8,3%** quãng đi bộ (27,7 vs 30,2 cm), **tổng giảm 7,3%** (69,5 vs 74,9 cm), lệch tải giữ nguyên 3 xe, chờ 0 giây. Trên **1000 kịch bản ngẫu nhiên** (`--random 1000`), ParkPilot thắng **934**, hoà **7**, thua **59** (cộng dồn giảm 2,5%) — chứng minh không phải ăn may kịch bản.
+  - Chỉ vào **Bảng `--sweep`**: **1771/1771 bộ trọng số đều thắng G** (từ -1,7% đến -7,9%), 46 bộ đạt tối ưu 69,0 cm/xe; bộ mặc định chỉ kém tối ưu +0,7% nhưng giữ lệch tải 3 xe. Nếu thầy hỏi về `w4`: mở `./sim --peak` cho thấy khi 5 xe tới dồn cách nhau 2 giây thì `w4` kích hoạt giúp giảm dồn tải nhánh.
 - **Slide 32–34:** Tóm tắt phân công 4 thành viên, kho Git `park-pilot`, 4 gạch đầu dòng kết luận và mở phần hỏi đáp + demo trực tiếp trên máy.
 
 ---
@@ -66,12 +66,15 @@ Tài liệu dùng chung cho 4 thành viên. Tổng thời lượng trình bày d
 Cả 4 bạn mở sẵn Terminal tại thư mục `ParkPilot/sim`:
 
 ```bash
-make demo                              # chạy trọn bộ 1 lệnh: 28 test + so sánh + đổi trọng số + sweep
-make test                              # chỉ chạy 28 ca kiểm thử (RS-485, FSM, bus_node, allocator)
-./sim                                  # so sánh ParkPilot vs Đối chứng G (30 xe)
-./sim --log                            # in chi tiết từng quyết định của 30 xe
-./sim --w1 700 --w2 100 --w3 100 --w4 100   # đổi trọng số trực tiếp theo yêu cầu của thầy
-./sim --sweep                          # quét toàn bộ tổ hợp trọng số
+make demo                              # chạy trọn bộ 6 bước: 29 test + --bus + --fsm + 30 xe + --random 1000 + --sweep
+make test                              # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
+./sim                                  # Minh: so sánh ParkPilot vs Đối chứng G (30 xe)
+./sim --random 1000                    # Minh: 1000 kịch bản ngẫu nhiên (thắng 934/1000)
+./sim --peak                           # Minh: kịch bản giờ cao điểm (thấy tác dụng của w4)
+./sim --w1 700 --w2 100 --w3 100 --w4 100   # Minh: đổi trọng số trực tiếp theo yêu cầu của thầy
+./sim --sweep                          # Minh: quét toàn bộ 1771 tổ hợp trọng số
+./sim --bus                            # Hy: khung hex RS-485 & vét cạn 3916 lỗi 1-2 bit
+./sim --fsm --noise 20                 # Lâm: 5 tình huống & 1000 lượt nhiễu 2% (lọc 3 vs 5 mẫu)
 ```
 
 ### Nếu thầy yêu cầu sửa code tại chỗ theo từng người

@@ -36,7 +36,7 @@ phiên, không tính trên số trung bình đã làm tròn.
 - `--random 1000`: ParkPilot thắng 934, hoà 7, thua 59 kịch bản; cộng dồn giảm 2,5%. Kịch bản cố định 30 xe (giảm 7,3%) nằm ở phía thuận lợi của phân bố này. Nói rõ khi bị hỏi.
 - `--peak` (xe tới dồn 5 chiếc một lúc): ParkPilot **thua** G 0,9% về tổng quãng đường. Hàm chi phí chọn tham lam cho từng xe, không tối ưu cả đợt. Đặt w4 = 0 thì thua 1,5%, tức w4 có giúp nhưng chưa đủ.
 - Ở kịch bản cố định, **w4 không có tác dụng**: xe tới cách nhau trên 30 giây, xe nào cũng tới ô trong 8 giây, nên lúc chọn ô số xe đang trên đường luôn bằng 0. Muốn thấy w4 có tác dụng thì chạy với `--peak`.
-- Kiểm thử `make test`: **28/28 PASS**.
+- Kiểm thử `make test`: **29/29 PASS** (đã bổ sung ca kiểm thử người đi chậm qua ô).
 
 ## Chế độ chạy theo từng người
 
@@ -50,7 +50,7 @@ phiên, không tính trên số trung bình đã làm tròn.
 ## Ghi chú về máy trạng thái ô
 
 - Đã sửa lỗi trong `slot_tick`: bộ đếm ổn định cộng dồn thời gian qua các trạng thái chờ khác nhau. Ví dụ người đi chậm qua ô che S1 trong 3 giây rồi S2 trong 3 giây: không trạng thái nào giữ đủ 5 giây nhưng ô vẫn bị báo đỗ lệch. Giờ mỗi khi trạng thái chờ đổi thì đếm lại từ đầu (trường `pending`). `./sim --fsm` có tình huống "Nguoi di cham qua o" để xem.
-- Mã hiện dùng 5 giây cho mọi chuyển trạng thái, chu kỳ 500 ms. Bảng 2.3 và 2.10 của báo cáo lại ghi 2 giây cho trống và có xe, 5 giây cho đỗ lệch, lấy mẫu 100 ms, và chỉ tiêu đổi đèn trong 3 giây. Với 5 giây, `./sim --fsm` đo được độ trễ trung bình khoảng 5 giây, vượt chỉ tiêu 3 giây. Cần chốt một bên.
+- Đã đồng bộ ngưỡng thời gian trong `slot_fsm.h` khớp 100% với Bảng 2.3 và 2.10 của báo cáo: **2 giây (`2000 ms`)** cho trạng thái trống/có xe và **5 giây (`5000 ms`)** cho trạng thái đỗ lệch. Khi chạy `./sim --fsm` với nhiễu 2%, độ trễ trung bình vào/ra đạt **2005 ms** (lọc 3 mẫu) và **2503 ms** (lọc 5 mẫu), đều đạt chỉ tiêu đổi đèn ≤ 3 giây và tỉ lệ báo sai **0,0%**.
 
 ## Các tệp
 

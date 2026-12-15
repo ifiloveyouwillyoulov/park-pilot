@@ -75,28 +75,35 @@ static void test_slot_fsm(void)
     slot_t s;
     slot_init(&s, 3U);
 
-    /* Nhiễu đơn lẻ / người đi bộ 3 giây (6 chu kỳ 500 ms) -> không đổi trạng thái */
+    /* Nhiễu đơn lẻ / người đi bộ 1,5 giây (3 chu kỳ 500 ms < 2 giây) -> không đổi trạng thái */
     slot_tick(&s, 1U, 1U);
     slot_tick(&s, 0U, 0U);
     CHECK("Xung nhieu don le bi bo loc trung vi chan", (s.s1 == 0U) && (s.state == SLOT_FREE));
 
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < 3; i++) {
         slot_tick(&s, 1U, 1U);
     }
-    CHECK("Nguoi di bo qua 3 giay (< 5 giay) -> van SLOT_FREE", s.state == SLOT_FREE);
+    CHECK("Nguoi di bo qua 1.5 giay (< 2 giay) -> van SLOT_FREE", s.state == SLOT_FREE);
 
-    /* Xoá về trống, rồi xe đỗ thật sự ổn định >= 5 giây */
+    /* Xoá về trống, rồi xe đỗ thật sự ổn định >= 2 giây */
     for (int i = 0; i < 3; i++) { slot_tick(&s, 0U, 0U); }
-    for (int i = 0; i < 12; i++) { slot_tick(&s, 1U, 1U); }
-    CHECK("Xe do dung on dinh >= 5 giay -> SLOT_OCCUPIED", s.state == SLOT_OCCUPIED);
+    for (int i = 0; i < 6; i++) { slot_tick(&s, 1U, 1U); }
+    CHECK("Xe do dung on dinh >= 2 giay -> SLOT_OCCUPIED", s.state == SLOT_OCCUPIED);
 
     /* Xe đỗ lệch: S1=1, S2=0 kéo dài >= 5 giây -> SLOT_MISPARKED */
     for (int i = 0; i < 12; i++) { slot_tick(&s, 1U, 0U); }
     CHECK("Chi 1 cam bien bi che >= 5 giay -> SLOT_MISPARKED", s.state == SLOT_MISPARKED);
 
-    /* Xe rời ô hoàn toàn >= 5 giây -> về SLOT_FREE */
-    for (int i = 0; i < 12; i++) { slot_tick(&s, 0U, 0U); }
-    CHECK("Xe roi o >= 5 giay -> tro lai SLOT_FREE", s.state == SLOT_FREE);
+    /* Xe rời ô hoàn toàn >= 2 giây -> về SLOT_FREE */
+    for (int i = 0; i < 6; i++) { slot_tick(&s, 0U, 0U); }
+    CHECK("Xe roi o >= 2 giay -> tro lai SLOT_FREE", s.state == SLOT_FREE);
+
+    /* Người đi chậm qua ô: che S1 3 giây rồi đổi trạng thái -> không cộng dồn lên 5 giây */
+    for (int i = 0; i < 6; i++) { slot_tick(&s, 1U, 0U); }
+    slot_tick(&s, 1U, 1U);
+    slot_tick(&s, 1U, 1U);
+    for (int i = 0; i < 6; i++) { slot_tick(&s, 0U, 1U); }
+    CHECK("Nguoi di cham doi trang thai cho -> khong cong don bao do lech", s.state == SLOT_FREE);
 
     /* Kiểm thử cửa sổ lọc 5 mẫu */
     slot_init(&s, 5U);
