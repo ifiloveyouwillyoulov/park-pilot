@@ -1,71 +1,65 @@
 # ParkPilot — Hệ thống hướng dẫn đỗ xe trong bãi
 
-Bài tập lớn môn Hệ thống nhúng và thiết kế giao tiếp.
+Bài tập lớn học phần **Hệ thống nhúng và thiết kế giao tiếp** — Đại học Bách Khoa Hà Nội.
 
 | Mục | Nội dung |
 |---|---|
 | Lớp | CTTT HT Nhúng và IoT 02 K69 |
-| Nhóm trưởng | Lê Tuấn Minh, 202414936 |
-| Thành viên | Võ Phan Phượng Hy (202414919), Vũ Thành Lâm (202414929), Trần Minh Hiệp (202414909) |
-| Phương án đề bài | Phương án 1, tham chiếu sản phẩm thương mại có sẵn |
-| Quy mô trình diễn | Mô hình tỉ lệ 1:64, xe Hot Wheels |
+| Phương án đề bài | Phương án 1 — Tham chiếu sản phẩm thương mại có sẵn |
+| Quy mô trình diễn | Mô hình tỉ lệ 1:64, bãi 8 ô, 2 nhánh, xe Hot Wheels |
+| Chuẩn lập trình | C99 (`-Wall -Wextra -Werror`), phạm vi MISRA-C cho 3 mô-đun lõi |
 | Kho mã nguồn | https://github.com/ifiloveyouwillyoulov/park-pilot |
 
-## Một câu về đề tài
+## Thành viên nhóm và phân công
 
-Bãi đỗ xe tự biết ô nào trống, tự chỉ cho xe vào ô hợp lý nhất bằng đèn và biển chỉ hướng, và dẫn người lái dừng đúng vị trí trong ô.
+| STT | Họ và tên | MSSV | Vai trò | Phạm vi phụ trách & tệp mã nguồn |
+|---|---|---|---|---|
+| 1 | **Lê Tuấn Minh** *(Nhóm trưởng)* | `202414936` | Vai trò C — Thuật toán điều phối & tích hợp | Kiến trúc hệ thống, đồ thị bãi, hàm chi phí 4 thành phần (`sim/park_graph.c`, `sim/allocator.c`, `sim/sim_main.c`), quản lý kho Git |
+| 2 | **Võ Phan Phượng Hy** | `202414919` | Vai trò A — Truyền thông | Bus RS-485 nửa song công, khung truyền, CRC-16 MODBUS & watchdog 15 giây (`sim/rs485_protocol.c`, `sim/bus_node.c`) |
+| 3 | **Vũ Thành Lâm** | `202414929` | Vai trò B — Cảm biến & lớp lõi | Chỉ tiêu SPEC, máy trạng thái ô đỗ, bộ lọc trung vị 3/5 mẫu, trễ ổn định 5 giây, MISRA-C (`sim/slot_fsm.c`, `sim/test_all.c`) |
+| 4 | **Trần Minh Hiệp** | `202414909` | Vai trò D — Phần cứng & mô hình | Khảo sát thị trường, bảng vật tư, sơ đồ nối dây ESP32/STM32, nguồn & 3 điểm khớp mức áp (`03-PHAN-CUNG.md`) |
 
-## Các tệp trong thư mục này
+## Tổng quan đề tài
 
-| Tệp | Nội dung |
-|---|---|
-| Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx | Báo cáo bảo vệ cuối kỳ, 8 chương, 8 hình (đủ 4 thành viên, Mục 7.7 kết quả mô phỏng & 28 ca kiểm thử, Hình 8 chuẩn màu HUST) |
-| Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.pdf | Bản PDF cũ (14/12 — cần xuất lại từ `.docx` nếu dùng PDF) |
-| ParkPilot-slide.pptx | Bộ slide bảo vệ, 34 trang, đồng bộ 100% tone HUST, chia 4 khối trình bày (đã sửa tràn chữ qua soi Canva) |
-| ParkPilot-slide.pdf | Bản PDF cũ (14/12 — cần xuất lại từ `.pptx` nếu dùng PDF) |
-| 01-TIEN-DO.md | Nhật ký tiến độ, cập nhật theo ngày |
-| 02-KE-HOACH.md | Kế hoạch công việc, phân công, mốc thời gian |
-| 03-PHAN-CUNG.md | Linh kiện, sơ đồ chân, cách đấu nối, mã nguồn khung |
-| 04-VIEC-CON-LAI.md | Checklist trước buổi bảo vệ 16/12 và Q&A |
-| 05-KICH-BAN-BAO-VE.md | Kịch bản thuyết trình 4 thành viên, lệnh demo & sửa code tại chỗ, tin nhắn mẫu Teams |
-| sim/ | Mã nguồn C99 chuẩn MISRA-C, mô phỏng 30 xe (`./sim`), 28 ca kiểm thử (`make test`) và `make demo` |
+Bãi đỗ xe tự biết ô nào trống bằng cảm biến tại từng ô (2 cảm biến hồng ngoại/ô phát hiện xe đỗ lệch), tự chỉ định ô hợp lý nhất bằng hàm chi phí số nguyên 4 thành phần, hiển thị trạng thái bằng đèn địa chỉ WS2812 và biển chỉ hướng, đồng thời hỗ trợ dẫn dừng đúng vị trí trong ô.
 
-## Cấu trúc báo cáo theo quy trình 9 giai đoạn
+## Kết quả mô phỏng và kiểm thử
 
-| Giai đoạn | Chương |
-|---|---|
-| 1. Ý tưởng | Chương 1 |
-| 2. Chỉ tiêu kỹ thuật và ràng buộc | Chương 2 |
-| 3. Giải pháp, kiến trúc và thuật toán | Chương 3 và chương 4 |
-| 4. Cấu trúc dữ liệu | Chương 5 |
-| 5. Sơ đồ mạch | Chương 6 |
-| 6. Lập trình | Chương 7 |
-| 7. Layout | Không áp dụng, dùng bộ kit phát triển |
-| 8. Sản xuất thử và tích hợp | Chương 7, phần kế hoạch |
-| 9. Kiểm tra và đánh giá | Chương 7, phần kế hoạch |
+- **Bộ kiểm thử đơn vị & tích hợp (`sim/test_all`):** **28/28 PASS**, biên dịch sạch không cảnh báo với `gcc -Wall -Wextra -Werror -std=c99 -O2` (thuần số nguyên, không cấp phát động, không đệ quy).
+- **Mô phỏng kịch bản cố định 30 xe (`./sim`):** So với phương án đối chứng G (*Geng & Cassandras 2013* / kho `aymanmali`), ParkPilot giảm **6%** quãng đường lái (41 vs 44 cm/xe), giảm **10%** quãng đường đi bộ (27 vs 30 cm/xe), giảm **8%** tổng hai quãng đường, lệch tải tối đa giữ nguyên **3 xe**, thời gian chờ **0 giây**.
 
-## Hai nguồn tham chiếu kỹ thuật
-
-| Nguồn | Vai trò |
-|---|---|
-| Geng và Cassandras, IEEE Trans. ITS, tập 14 số 3, trang 1129 đến 1139, tháng 9 năm 2013 | Hàm chi phí, cơ chế giữ chỗ, phương án đối chứng G |
-| Kho aymanmali/smart-parking-guidance-system, giấy phép MIT | Khung truyền RS-485, mã CRC-16, cấu trúc firmware |
-| Kho adwar1209/iot-smart-parking-esp32 | Cấu hình mô phỏng Wokwi, luồng đọc cảm biến |
+![So sánh kết quả mô phỏng ParkPilot và Đối chứng G](sim/sim_chart.png)
 
 ## Chạy nhanh mô phỏng và kiểm thử
 
 ```bash
 cd sim
 make          # biên dịch sạch -Wall -Wextra -Werror -std=c99
-make demo     # chạy trọn bộ bảo vệ: 28 test + so sánh + đổi trọng số + sweep
+make demo     # chạy trọn bộ: 28 test + so sánh 30 xe + đổi trọng số + sweep
 make test     # chạy 28 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
-./sim         # so sánh ParkPilot với phương án đối chứng G (30 xe)
+./sim         # so sánh ParkPilot với phương án đối chứng G
+./sim --log   # in nhật ký quyết định từng xe
 ./sim --sweep # quét toàn bộ tổ hợp trọng số
+./sim --w1 700 --w2 100 --w3 100 --w4 100   # thử đổi trọng số trực tiếp
 ```
 
-## Việc cần làm trước buổi bảo vệ 16/12
+## Cấu trúc kho mã nguồn
 
-1. Mời 3 thành viên còn lại (Hy, Lâm, Hiệp) làm Collaborator trên GitHub và để mỗi bạn tự chạy `make && make test && ./sim` trên máy cá nhân.
-2. Nhắn Teams đăng ký xung phong cho thầy trước 19:00 ngày 15/12 (nếu nhóm chọn xung phong).
-3. Từng sinh viên turn in file Word (`Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx`) và PowerPoint (`ParkPilot-slide.pptx`) lên Teams trước buổi học 16/12.
-4. Đặt hàng linh kiện theo danh sách trong `03-PHAN-CUNG.md` cho giai đoạn lắp ráp mô hình.
+| Tệp / Thư mục | Nội dung |
+|---|---|
+| `Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx` | Báo cáo bài tập lớn (8 chương, 8 hình, Mục 7.7 kết quả mô phỏng & kiểm thử) |
+| `ParkPilot-slide.pptx` | Bộ slide thuyết trình bảo vệ (34 trang, chia 4 khối theo 4 thành viên) |
+| `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 28 ca kiểm thử |
+| `01-TIEN-DO.md` | Nhật ký tiến độ dự án theo ngày |
+| `02-KE-HOACH.md` | Kế hoạch công việc, phân công, mốc kiểm tra |
+| `03-PHAN-CUNG.md` | Danh sách linh kiện, sơ đồ chân ESP32/STM32, cấp nguồn, khớp mức điện áp và mã khung |
+| `04-VIEC-CON-LAI.md` | Đối chiếu tiêu chí đánh giá và câu hỏi phản biện |
+| `05-KICH-BAN-BAO-VE.md` | Kịch bản trình bày 4 thành viên và hướng dẫn demo/sửa code tại chỗ |
+
+## Nguồn tham chiếu kỹ thuật
+
+| Nguồn | Vai trò |
+|---|---|
+| Geng & Cassandras, *IEEE Trans. ITS*, vol. 14, no. 3, pp. 1129–1139, 2013 | Hàm chi phí, cơ chế giữ chỗ, phương án đối chứng G |
+| `aymanmali/smart-parking-guidance-system` (MIT) | Khung truyền RS-485, mã CRC-16, cấu trúc firmware tham chiếu |
+| `adwar1209/iot-smart-parking-esp32` | Cấu hình mô phỏng Wokwi, luồng đọc cảm biến |
