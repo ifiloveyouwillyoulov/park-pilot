@@ -36,6 +36,7 @@ Hiệp nhận thêm phần khảo sát thị trường vì phần cứng chưa c
 2. [x] Hoàn thiện đủ 3 mô-đun MISRA-C + giao tiếp chủ–tớ RS-485 trong `sim/`, biên dịch sạch `-Wall -Wextra -Werror -std=c99` trên macOS, đạt **28/28 PASS** (`make test`) và mô phỏng 30 xe (`./sim`, `--log`, `--sweep`).
 3. [x] Nâng cấp báo cáo Word (`Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx`) sang bản bảo vệ cuối kỳ: đủ 4 thành viên, link GitHub, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), gỡ sạch câu chữ giữa kỳ / chưa xong phần cứng.
 4. [x] Nâng cấp & trau chuốt PowerPoint (`ParkPilot-slide.pptx`, 34 trang): bổ sung 7 slide còn thiếu, chia 4 khối trình bày rõ ràng, đưa nhãn người trình bày vào thanh Navy trên cùng, đồng bộ 100% tone màu Bách Khoa và sửa hết lỗi tràn chữ (Slide 1, 4, 11, 16, 26, 29, 30, 31, 32).
+5. [x] Thêm lệnh `make demo` trong `sim/Makefile` và soạn sẵn kịch bản bảo vệ chi tiết cho 4 thành viên kèm mẫu tin nhắn Teams tại `05-KICH-BAN-BAO-VE.md`.
 
 ### Việc còn lại bạn cần tự làm trước buổi bảo vệ 16/12
 1. [ ] **Trước 19:00 hôm nay (15/12):** Nhóm trưởng nhắn chat Teams cho thầy đăng ký xung phong (nội dung: *tên lớp `CTTT HT Nhúng và IoT 02 K69` + tên nhóm ParkPilot*).

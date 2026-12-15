@@ -27,7 +27,8 @@ Bãi đỗ xe tự biết ô nào trống, tự chỉ cho xe vào ô hợp lý n
 | 02-KE-HOACH.md | Kế hoạch công việc, phân công, mốc thời gian |
 | 03-PHAN-CUNG.md | Linh kiện, sơ đồ chân, cách đấu nối, mã nguồn khung |
 | 04-VIEC-CON-LAI.md | Checklist trước buổi bảo vệ 16/12 và Q&A |
-| sim/ | Mã nguồn C99 chuẩn MISRA-C, mô phỏng 30 xe (`./sim`) và 28 ca kiểm thử (`make test`) |
+| 05-KICH-BAN-BAO-VE.md | Kịch bản thuyết trình 4 thành viên, lệnh demo & sửa code tại chỗ, tin nhắn mẫu Teams |
+| sim/ | Mã nguồn C99 chuẩn MISRA-C, mô phỏng 30 xe (`./sim`), 28 ca kiểm thử (`make test`) và `make demo` |
 
 ## Cấu trúc báo cáo theo quy trình 9 giai đoạn
 
@@ -56,6 +57,7 @@ Bãi đỗ xe tự biết ô nào trống, tự chỉ cho xe vào ô hợp lý n
 ```bash
 cd sim
 make          # biên dịch sạch -Wall -Wextra -Werror -std=c99
+make demo     # chạy trọn bộ bảo vệ: 28 test + so sánh + đổi trọng số + sweep
 make test     # chạy 28 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
 ./sim         # so sánh ParkPilot với phương án đối chứng G (30 xe)
 ./sim --sweep # quét toàn bộ tổ hợp trọng số

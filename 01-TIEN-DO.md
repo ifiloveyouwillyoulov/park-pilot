@@ -34,6 +34,10 @@ Ghi theo ngày, mới nhất ở trên.
   - Đồng bộ 100% bảng màu theo mẫu chính thức Đại học Bách Khoa Hà Nội (Xanh Navy `#003466`, Đỏ `#C01A32`, Xanh nhạt `#ECF1F6`/`#F4F7FA`, chữ than `#1A1A1A`); gỡ bỏ các khung màu hồng và đổi 3 nhãn xanh lá trên biểu đồ `sim/sim_chart.png` sang Xanh Navy HUST, rồi đồng bộ lại vào cả Slide 30 và Hình 8 trong Word.
   - Chuyển toàn bộ **31/31 nhãn người trình bày** (`Phần X · Tên (MSSV)`) sang chữ trắng đậm căn phải nằm gọn trong thanh banner Xanh Navy trên cùng, không còn che logo Bách Khoa ở góc dưới trái.
   - *Lưu ý phiên Canva:* giao dịch nháp `7119590398670056802` trên `DAHdv79w8wI` đã hết hạn do bị ngắt mạng/chờ duyệt quá lâu, nên bản chỉnh trên Canva chưa commit; tuy nhiên toàn bộ chỉnh sửa thẩm mỹ hoàn chỉnh của cả **34/34 slide** đã được đồng bộ thẳng vào tệp cục bộ `ParkPilot-slide.pptx` và đẩy lên GitHub.
+- **Hoàn thiện công cụ bảo vệ & kịch bản 4 thành viên:**
+  - Xác nhận cờ tự cập nhật Mục lục (`<w:updateFields/>` và `w:dirty="true"`) đã bật sẵn trong `Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx` để Word tự cập nhật Mục 7.7 ngay khi mở.
+  - Thêm mục `make demo` vào `sim/Makefile` để chạy trọn bộ 28 test + so sánh 30 xe + đổi trọng số mẫu + `--sweep` chỉ bằng 1 lệnh duy nhất.
+  - Viết [05-KICH-BAN-BAO-VE.md](05-KICH-BAN-BAO-VE.md): kịch bản thuyết trình từng slide cho cả 4 thành viên (12–15 phút), hướng dẫn sửa code trực tiếp theo từng vai trò khi thầy hỏi và tin nhắn mẫu đăng ký xung phong trên Teams.
 
 ## 14/12/2026 (cập nhật tối — chuẩn bị bảo vệ 16/12)
 

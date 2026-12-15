@@ -18,7 +18,17 @@ run: sim
 test: test_all
 	./test_all
 
+demo: all
+	@echo "=== [1/4] CHAY 28 CA KIEM THU DON VI & TICH HOP (MISRA-C) ==="
+	./test_all
+	@echo "=== [2/4] SO SANH PARKPILOT VS DOI CHUNG G (30 XE, MAC DINH) ==="
+	./sim
+	@echo "=== [3/4] THU DOI TRONG SO TRUC TIEP (UU TIEN QUANG LAI 700/100/100/100) ==="
+	./sim --w1 700 --w2 100 --w3 100 --w4 100
+	@echo "=== [4/4] QUET TOAN BO KHONG GIAN TRONG SO (--sweep) ==="
+	./sim --sweep
+
 clean:
 	rm -f sim test_all
 
-.PHONY: all run test clean
+.PHONY: all run test demo clean
