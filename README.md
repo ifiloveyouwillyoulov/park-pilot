@@ -5,6 +5,7 @@ Bài tập lớn học phần **Hệ thống nhúng và thiết kế giao tiếp
 | Mục | Nội dung |
 |---|---|
 | Lớp | CTTT HT Nhúng và IoT 02 K69 |
+| Nhóm thực hiện | **Nhóm 17** |
 | Phương án đề bài | Phương án 1 — Tham chiếu sản phẩm thương mại có sẵn |
 | Quy mô trình diễn | Mô hình tỉ lệ 1:64, bãi 8 ô, 2 nhánh, xe Hot Wheels |
 | Chuẩn lập trình | C99 (`-Wall -Wextra -Werror`), phạm vi MISRA-C cho 3 mô-đun lõi |
@@ -47,8 +48,8 @@ make test     # chạy 28 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator
 
 | Tệp / Thư mục | Nội dung |
 |---|---|
-| `Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx` | Báo cáo bài tập lớn (8 chương, 8 hình, Mục 7.7 kết quả mô phỏng & kiểm thử) |
-| `ParkPilot-slide.pptx` | Bộ slide thuyết trình bảo vệ (34 trang, chia 4 khối theo 4 thành viên) |
+| `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, 8 hình, Mục 7.7 kết quả mô phỏng & kiểm thử) |
+| `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ Nhóm 17 (34 trang, chia 4 khối theo 4 thành viên) |
 | `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 28 ca kiểm thử |
 | `01-TIEN-DO.md` | Nhật ký tiến độ dự án theo ngày |
 | `02-KE-HOACH.md` | Kế hoạch công việc, phân công, mốc kiểm tra |

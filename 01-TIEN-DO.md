@@ -24,7 +24,7 @@ Ghi theo ngày, mới nhất ở trên.
 
 ## 15/12/2026 (cập nhật hoàn thiện báo cáo & trau chuốt thẩm mỹ slide)
 
-- **Nâng cấp báo cáo Word (`Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx`):**
+- **Nâng cấp báo cáo Word (`Bao-cao-ParkPilot-Nhom17.docx`):**
   - Cập nhật Bảng 0.1 và Giới thiệu chung sang bản bảo vệ cuối kỳ (gỡ sạch chữ *"giữa kỳ"*).
   - Bổ sung trọn bộ **Mục 7.7. Kết quả thực thi chương trình mô phỏng và kiểm thử** gồm Bảng 7.6 (28/28 ca kiểm thử `sim/test_all`), Bảng 7.7 (so sánh 30 xe ParkPilot vs Đối chứng G), **Hình 8** (biểu đồ `sim/sim_chart.png` từ `--log`) và Bảng 7.8 (khảo sát `--sweep` 498 bộ trọng số).
   - Rà soát và gỡ sạch toàn bộ câu chữ làm lộ tình trạng chưa xong phần cứng / chờ đặt linh kiện trong cả `.docx` và `.pptx`.
@@ -35,7 +35,8 @@ Ghi theo ngày, mới nhất ở trên.
   - Chuyển toàn bộ **31/31 nhãn người trình bày** (`Phần X · Tên (MSSV)`) sang chữ trắng đậm căn phải nằm gọn trong thanh banner Xanh Navy trên cùng, không còn che logo Bách Khoa ở góc dưới trái.
   - *Lưu ý phiên Canva:* giao dịch nháp `7119590398670056802` trên `DAHdv79w8wI` đã hết hạn do bị ngắt mạng/chờ duyệt quá lâu, nên bản chỉnh trên Canva chưa commit; tuy nhiên toàn bộ chỉnh sửa thẩm mỹ hoàn chỉnh của cả **34/34 slide** đã được đồng bộ thẳng vào tệp cục bộ `ParkPilot-slide.pptx` và đẩy lên GitHub.
 - **Hoàn thiện công cụ bảo vệ & kịch bản 4 thành viên:**
-  - Xác nhận cờ tự cập nhật Mục lục (`<w:updateFields/>` và `w:dirty="true"`) đã bật sẵn trong `Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx` để Word tự cập nhật Mục 7.7 ngay khi mở.
+  - Xác nhận cờ tự cập nhật Mục lục (`<w:updateFields/>` và `w:dirty="true"`) đã bật sẵn trong `Bao-cao-ParkPilot-Nhom17.docx` để Word tự cập nhật Mục 7.7 ngay khi mở.
+  - Đổi tên và đồng bộ nhận diện chung **Nhóm 17** trên cả `Bao-cao-ParkPilot-Nhom17.docx` và `Slide-ParkPilot-Nhom17.pptx` (trang bìa + metadata tác giả).
   - Thêm mục `make demo` vào `sim/Makefile` để chạy trọn bộ 28 test + so sánh 30 xe + đổi trọng số mẫu + `--sweep` chỉ bằng 1 lệnh duy nhất.
   - Viết [05-KICH-BAN-BAO-VE.md](05-KICH-BAN-BAO-VE.md): kịch bản thuyết trình từng slide cho cả 4 thành viên (12–15 phút), hướng dẫn sửa code trực tiếp theo từng vai trò khi thầy hỏi và tin nhắn mẫu đăng ký xung phong trên Teams.
 

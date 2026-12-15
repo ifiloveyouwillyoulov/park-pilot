@@ -27,6 +27,7 @@ typedef struct {
     uint8_t      win;                  /* kích thước cửa sổ lọc (3 hoặc 5) */
     uint8_t      idx;
     uint16_t     settle_ms;            /* bộ đếm thời gian ổn định */
+    slot_state_t pending;              /* trạng thái đang được đếm ổn định */
 } slot_t;
 
 void slot_init(slot_t *s, uint8_t win);

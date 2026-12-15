@@ -6,8 +6,8 @@ CORE_HDRS = slot_state.h park_graph.h allocator.h rs485_protocol.h slot_fsm.h bu
 
 all: sim test_all
 
-sim: sim_main.c allocator.c park_graph.c allocator.h park_graph.h slot_state.h scenario.h
-	$(CC) $(CFLAGS) sim_main.c allocator.c park_graph.c -o sim
+sim: sim_main.c sim_demo.c sim_modes.h scenario.h $(CORE_SRCS) $(CORE_HDRS)
+	$(CC) $(CFLAGS) sim_main.c sim_demo.c $(CORE_SRCS) -o sim
 
 test_all: test_all.c $(CORE_SRCS) $(CORE_HDRS)
 	$(CC) $(CFLAGS) test_all.c $(CORE_SRCS) -o test_all

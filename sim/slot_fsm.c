@@ -21,6 +21,7 @@ void slot_init(slot_t *s, uint8_t win)
     s->win       = ((win >= 3U) && (win <= SLOT_MAX_WIN) && ((win & 1U) == 1U)) ? win : 3U;
     s->idx       = 0U;
     s->settle_ms = 0U;
+    s->pending   = SLOT_FREE;
     for (uint8_t i = 0U; i < SLOT_MAX_WIN; i++) {
         s->s1_hist[i] = 0U;
         s->s2_hist[i] = 0U;
@@ -50,6 +51,13 @@ void slot_tick(slot_t *s, uint8_t s1_raw, uint8_t s2_raw)
 
     if (want == s->state) {
         s->settle_ms = 0U;
+    } else if (want != s->pending) {
+        /* Đổi ý giữa chừng thì đếm lại từ đầu. Thiếu nhánh này thì thời gian
+         * của trạng thái chờ trước bị cộng sang trạng thái chờ sau, và ngưỡng
+         * "giữ liên tục 5 giây" không còn đúng.
+         */
+        s->pending   = want;
+        s->settle_ms = SLOT_TICK_MS;
     } else {
         s->settle_ms = (uint16_t)(s->settle_ms + SLOT_TICK_MS);
         if (s->settle_ms >= SLOT_SETTLE_MS) {

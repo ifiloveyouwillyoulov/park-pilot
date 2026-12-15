@@ -34,15 +34,15 @@ Hiệp nhận thêm phần khảo sát thị trường vì phần cứng chưa c
 ### Đã hoàn thành (100% phần kỹ thuật, báo cáo & slide)
 1. [x] Khởi tạo kho Git `park-pilot` và đẩy toàn bộ mã nguồn, tài liệu lên https://github.com/ifiloveyouwillyoulov/park-pilot.
 2. [x] Hoàn thiện đủ 3 mô-đun MISRA-C + giao tiếp chủ–tớ RS-485 trong `sim/`, biên dịch sạch `-Wall -Wextra -Werror -std=c99` trên macOS, đạt **28/28 PASS** (`make test`) và mô phỏng 30 xe (`./sim`, `--log`, `--sweep`).
-3. [x] Nâng cấp báo cáo Word (`Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx`) sang bản bảo vệ cuối kỳ: đủ 4 thành viên, link GitHub, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), gỡ sạch câu chữ giữa kỳ / chưa xong phần cứng.
-4. [x] Nâng cấp & trau chuốt PowerPoint (`ParkPilot-slide.pptx`, 34 trang): bổ sung 7 slide còn thiếu, chia 4 khối trình bày rõ ràng, đưa nhãn người trình bày vào thanh Navy trên cùng, đồng bộ 100% tone màu Bách Khoa và sửa hết lỗi tràn chữ (Slide 1, 4, 11, 16, 26, 29, 30, 31, 32).
+3. [x] Nâng cấp báo cáo Word (`Bao-cao-ParkPilot-Nhom17.docx`) sang bản bảo vệ cuối kỳ của Nhóm 17: đủ 4 thành viên, link GitHub, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), gỡ sạch câu chữ giữa kỳ / chưa xong phần cứng.
+4. [x] Nâng cấp & trau chuốt PowerPoint (`Slide-ParkPilot-Nhom17.pptx`, 34 trang): bổ sung 7 slide còn thiếu, chia 4 khối trình bày rõ ràng, đưa nhãn người trình bày vào thanh Navy trên cùng, đồng bộ 100% tone màu Bách Khoa và sửa hết lỗi tràn chữ (Slide 1, 4, 11, 16, 26, 29, 30, 31, 32).
 5. [x] Thêm lệnh `make demo` trong `sim/Makefile` và soạn sẵn kịch bản bảo vệ chi tiết cho 4 thành viên kèm mẫu tin nhắn Teams tại `05-KICH-BAN-BAO-VE.md`.
 
 ### Việc còn lại bạn cần tự làm trước buổi bảo vệ 16/12
 1. [ ] **Trước 19:00 hôm nay (15/12):** Nhóm trưởng nhắn chat Teams cho thầy đăng ký xung phong (nội dung: *tên lớp `CTTT HT Nhúng và IoT 02 K69` + tên nhóm ParkPilot*).
 2. [ ] **GitHub Collaborators (BẮT BUỘC theo đề bài):** Vào Settings → Collaborators trên GitHub mời đủ 3 thành viên (Hy, Lâm, Hiệp); để mỗi bạn `git clone`, chạy thử `cd sim && make && make test && ./sim` và đẩy ít nhất 1 commit credit trước giờ bảo vệ.
-3. [ ] **Kiểm tra & cập nhật Mục lục Word:** Mở `Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx` trong Microsoft Word → chuột phải vào Mục lục → **Update Field → Update entire table** → Save (để Mục lục hiện thêm Mục 7.7 và số trang chuẩn).
-4. [ ] **Kiểm tra nhanh Slide trên PowerPoint:** Mở `ParkPilot-slide.pptx` lướt nhanh 34 trang (lưu ý: 2 tệp `.pdf` cũ từ 14/12 chưa cập nhật — chỉ nộp `.docx` và `.pptx`, hoặc bấm Export PDF lại nếu cần; nếu muốn sửa thêm trên Canva thì kéo thả file `ParkPilot-slide.pptx` mới này lên Canva vì bản nháp Canva sáng nay đã hết hạn phiên).
+3. [ ] **Kiểm tra & cập nhật Mục lục Word:** Mở `Bao-cao-ParkPilot-Nhom17.docx` trong Microsoft Word → chuột phải vào Mục lục → **Update Field → Update entire table** → Save (để Mục lục hiện thêm Mục 7.7 và số trang chuẩn).
+4. [ ] **Kiểm tra nhanh Slide trên PowerPoint:** Mở `Slide-ParkPilot-Nhom17.pptx` lướt nhanh 34 trang (lưu ý: 2 tệp `.pdf` cũ từ 14/12 chưa cập nhật — chỉ nộp `.docx` và `.pptx`, hoặc bấm Export PDF lại nếu cần).
 5. [ ] **Trước buổi học 16/12:** Nhắc **từng sinh viên** tự bấm **Turn in** cả tệp Word (`.docx`) và PowerPoint (`.pptx`) lên Teams, và đọc kỹ mục "Mỗi người cần hiểu gì về code" bên dưới.
 
 ## Mỗi người cần hiểu gì về code
