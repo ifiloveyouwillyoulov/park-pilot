@@ -19,10 +19,10 @@ Bãi đỗ xe tự biết ô nào trống, tự chỉ cho xe vào ô hợp lý n
 
 | Tệp | Nội dung |
 |---|---|
-| Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx | Báo cáo chính, 8 chương, 8 hình, đã bổ sung Mục 7.7 (kết quả mô phỏng, 28 ca kiểm thử, biểu đồ Hình 8) |
-| Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.pdf | Bản PDF của báo cáo |
-| ParkPilot-slide.pptx | Bộ slide trình bày, 34 trang, chia 4 khối theo người trình bày |
-| ParkPilot-slide.pdf | Bản PDF của slide (xuất lại từ bản .pptx mới nếu cần) |
+| Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx | Báo cáo bảo vệ cuối kỳ, 8 chương, 8 hình (đủ 4 thành viên, Mục 7.7 kết quả mô phỏng & 28 ca kiểm thử, Hình 8 chuẩn màu HUST) |
+| Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.pdf | Bản PDF cũ (14/12 — cần xuất lại từ `.docx` nếu dùng PDF) |
+| ParkPilot-slide.pptx | Bộ slide bảo vệ, 34 trang, đồng bộ 100% tone HUST, chia 4 khối trình bày (đã sửa tràn chữ qua soi Canva) |
+| ParkPilot-slide.pdf | Bản PDF cũ (14/12 — cần xuất lại từ `.pptx` nếu dùng PDF) |
 | 01-TIEN-DO.md | Nhật ký tiến độ, cập nhật theo ngày |
 | 02-KE-HOACH.md | Kế hoạch công việc, phân công, mốc thời gian |
 | 03-PHAN-CUNG.md | Linh kiện, sơ đồ chân, cách đấu nối, mã nguồn khung |

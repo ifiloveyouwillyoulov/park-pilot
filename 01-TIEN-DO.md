@@ -14,12 +14,26 @@ Ghi theo ngày, mới nhất ở trên.
 | Thiết kế kiến trúc | Xong | 4 tầng, 7 mô-đun |
 | Cấu trúc dữ liệu | Xong | Sơ đồ lớp 4 lớp |
 | Sơ đồ nối dây | Xong | Bảng 6.1, hình 6 và hình 7 |
-| Báo cáo | Xong bản nộp bảo vệ | Đã điền đủ 4 thành viên, link GitHub và kết quả mô phỏng |
-| Slide | Xong (34 trang) | Đã chia 4 khối theo người trình bày, bổ sung biểu đồ mô phỏng |
-| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong giai đoạn thiết kế | 3 mô-đun MISRA-C + bus RS-485, 28/28 test PASS, mô phỏng 30 xe (-8% tổng quãng) |
-| Kho Git | Đã tạo & đẩy lên GitHub | https://github.com/ifiloveyouwillyoulov/park-pilot (cần mời thêm 3 thành viên) |
-| Đặt hàng linh kiện | Chưa bắt đầu | Nằm trên đường tới hạn |
+| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ | Đủ 4 thành viên, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), đã gỡ sạch câu chữ giữa kỳ / chưa xong phần cứng |
+| Slide (`.pptx`) | Xong (34 trang, chuẩn HUST) | Chia 4 khối theo người trình bày, nhãn trắng trong thanh Navy trên cùng, đã sửa tràn chữ qua soi Canva |
+| Bản `.pdf` báo cáo & slide | Cũ (từ 14/12) | Cần xuất lại từ `.docx` và `.pptx` mới nếu dùng PDF (Teams yêu cầu nộp `.docx` và `.pptx`) |
+| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% giai đoạn thiết kế | 3 mô-đun MISRA-C + bus RS-485, **28/28 test PASS**, mô phỏng 30 xe (-6% lái, -10% đi bộ, -8% tổng) |
+| Kho Git | Đã tạo & đồng bộ GitHub | https://github.com/ifiloveyouwillyoulov/park-pilot (cần mời 3 thành viên làm Collaborator) |
+| Đặt hàng linh kiện | Chưa bắt đầu | Nằm trên đường tới hạn cho giai đoạn lắp ráp vật lý |
 | Lắp ráp mô hình | Chưa bắt đầu | Phụ thuộc đặt hàng |
+
+## 15/12/2026 (cập nhật hoàn thiện báo cáo & trau chuốt thẩm mỹ slide)
+
+- **Nâng cấp báo cáo Word (`Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx`):**
+  - Cập nhật Bảng 0.1 và Giới thiệu chung sang bản bảo vệ cuối kỳ (gỡ sạch chữ *"giữa kỳ"*).
+  - Bổ sung trọn bộ **Mục 7.7. Kết quả thực thi chương trình mô phỏng và kiểm thử** gồm Bảng 7.6 (28/28 ca kiểm thử `sim/test_all`), Bảng 7.7 (so sánh 30 xe ParkPilot vs Đối chứng G), **Hình 8** (biểu đồ `sim/sim_chart.png` từ `--log`) và Bảng 7.8 (khảo sát `--sweep` 498 bộ trọng số).
+  - Rà soát và gỡ sạch toàn bộ câu chữ làm lộ tình trạng chưa xong phần cứng / chờ đặt linh kiện trong cả `.docx` và `.pptx`.
+- **Trau chuốt thẩm mỹ slide qua soi trực tiếp trên Canva:**
+  - Tải slide lên Canva (`DAHdv9IFdYk`) và tạo bản sao làm việc (`DAHdv79w8wI`) để soi thumbnail từng trang.
+  - Phát hiện và sửa triệt để toàn bộ lỗi tràn khung/cắt chữ trên các Slide 1, 4, 11, 16, 26, 29, 30, 31, 32.
+  - Đồng bộ 100% bảng màu theo mẫu chính thức Đại học Bách Khoa Hà Nội (Xanh Navy `#003466`, Đỏ `#C01A32`, Xanh nhạt `#ECF1F6`/`#F4F7FA`, chữ than `#1A1A1A`); gỡ bỏ các khung màu hồng và đổi 3 nhãn xanh lá trên biểu đồ `sim/sim_chart.png` sang Xanh Navy HUST, rồi đồng bộ lại vào cả Slide 30 và Hình 8 trong Word.
+  - Chuyển toàn bộ **31/31 nhãn người trình bày** (`Phần X · Tên (MSSV)`) sang chữ trắng đậm căn phải nằm gọn trong thanh banner Xanh Navy trên cùng, không còn che logo Bách Khoa ở góc dưới trái.
+  - *Lưu ý phiên Canva:* giao dịch nháp `7119590398670056802` trên `DAHdv79w8wI` đã hết hạn do bị ngắt mạng/chờ duyệt quá lâu, nên bản chỉnh trên Canva chưa commit; tuy nhiên toàn bộ chỉnh sửa thẩm mỹ hoàn chỉnh của cả **34/34 slide** đã được đồng bộ thẳng vào tệp cục bộ `ParkPilot-slide.pptx` và đẩy lên GitHub.
 
 ## 14/12/2026 (cập nhật tối — chuẩn bị bảo vệ 16/12)
 

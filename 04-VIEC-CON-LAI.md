@@ -20,45 +20,38 @@ Hiệp nhận thêm phần khảo sát thị trường vì phần cứng chưa c
 
 ## Đối chiếu 6 tiêu chí của thầy
 
-| Tiêu chí | Trạng thái |
+| Tiêu chí | Trạng thái (cập nhật 15/12) |
 |---|---|
-| 1. Phân chia công việc, ai trình bày phần nấy | Đã có bảng trên, cần điền vào báo cáo và slide |
-| 2. Khảo sát sản phẩm, bài báo, github, ưu nhược điểm | Báo cáo đủ. Slide cần thêm trang phân tích ưu nhược |
-| 3. Mục tiêu, yêu cầu chức năng và phi chức năng, spec | Đủ, chương 2 |
-| 4. Tập trung kiến trúc đề xuất | Slide mới có 1 trang, thiếu so với trọng số thầy đặt |
-| 5. Mỗi SV chạy mô phỏng và sửa code tại chỗ | Đã có thư mục sim chạy được. Cả 4 người phải chạy thử trước |
-| 6. Điểm A và A+ | Cải tiến và tối ưu: có số liệu. Demo trên mạch và chế tạo hardware: không kịp |
+| 1. Phân chia công việc, ai trình bày phần nấy | **Xong:** Đã điền đủ 4 thành viên vào trang bìa & Bảng 7.3 báo cáo, Slide 1, 2, 32 và gắn nhãn người trình bày trên thanh Navy của cả 31 slide nội dung |
+| 2. Khảo sát sản phẩm, bài báo, github, ưu nhược điểm | **Xong:** Báo cáo (Chương 1, 3) & Slide 5–7, 12–15 có đầy đủ bảng phân tích ưu/nhược điểm |
+| 3. Mục tiêu, yêu cầu chức năng và phi chức năng, spec | **Xong:** Báo cáo Chương 2 & Slide 17–21 |
+| 4. Tập trung kiến trúc đề xuất | **Xong:** Đã mở rộng thành cụm slide kiến trúc (Slide 8–11 phần cứng & 3 điểm khớp áp, Slide 16 giao thức RS-485, Slide 24–29 kiến trúc 4 tầng, 7 mô-đun, 3 giao diện chốt & hàm chi phí) |
+| 5. Mỗi SV chạy mô phỏng và sửa code tại chỗ | **Code đã xong:** `sim/` có đủ code cả 4 phần (`make && make test` đạt 28/28 PASS, `./sim`, `--log`, `--sweep`, `--w1..--w4`). **Còn lại:** cả 4 bạn tự kéo về chạy thử trên máy cá nhân |
+| 6. Điểm A và A+ | **Đã tối đa hoá phần mềm & tài liệu:** Báo cáo cuối kỳ có Mục 7.7 + Hình 8, slide 34 trang chuẩn màu HUST, mã nguồn MISRA-C sạch cảnh báo, có số liệu cải tiến & quét tối ưu. Không kịp chế tạo mạch thật |
 
 ## Việc phải làm, xếp theo mức chặn
 
-1. [x] Tạo kho Git `park-pilot` và đẩy toàn bộ thư mục ParkPilot lên https://github.com/ifiloveyouwillyoulov/park-pilot.
-   - [ ] **Còn lại:** Mời đủ 3 thành viên (Hy, Lâm, Hiệp) làm Collaborator trên GitHub và cho mỗi bạn tự commit/push phần việc của mình.
-2. [x] Điền tên 4 thành viên vào trang bìa, bảng 7.3 của báo cáo và slide bìa/phân công.
-3. [ ] **Còn lại:** Mỗi người clone kho về máy cá nhân, chạy `cd sim && make && make test && ./sim`, thử sửa trọng số (`--w1..--w4`) và đọc kỹ phần code của mình trước khi lên bảo vệ.
-4. [x] Thêm slide kiến trúc đề xuất (7 mô-đun & 3 giao diện chốt, phần cứng & 3 điểm khớp áp, giao thức RS-485 & CRC-16, hàm chi phí số nguyên).
-5. [x] Thêm slide phân tích ưu nhược điểm các giải pháp tham khảo (Slide 7).
-6. [x] Chia toàn bộ 34 slide thành 4 khối rõ ràng theo người trình bày (Mở đầu: Minh 1–4; Phần 1: Hiệp 5–11; Phần 2: Hy 12–16; Phần 3: Lâm 17–23; Phần 4: Minh 24–34), gắn nhãn tên người trình bày trên từng slide.
-7. [x] Thêm slide kết quả so sánh kèm biểu đồ từ `--log` (Slide 30) và slide khảo sát trọng số `--sweep` (Slide 31).
-8. [ ] **Còn lại:** Mở kiểm tra nhanh 2 file `.docx` và `.pptx` trong Word/PowerPoint, nhắn Teams đăng ký xung phong trước **19:00 ngày 15/12** (nếu chọn xung phong), và nhắc cả 4 thành viên tự Turn in `.docx` + `.pptx` lên Teams trước buổi học 16/12.
+### Đã hoàn thành (100% phần kỹ thuật, báo cáo & slide)
+1. [x] Khởi tạo kho Git `park-pilot` và đẩy toàn bộ mã nguồn, tài liệu lên https://github.com/ifiloveyouwillyoulov/park-pilot.
+2. [x] Hoàn thiện đủ 3 mô-đun MISRA-C + giao tiếp chủ–tớ RS-485 trong `sim/`, biên dịch sạch `-Wall -Wextra -Werror -std=c99` trên macOS, đạt **28/28 PASS** (`make test`) và mô phỏng 30 xe (`./sim`, `--log`, `--sweep`).
+3. [x] Nâng cấp báo cáo Word (`Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx`) sang bản bảo vệ cuối kỳ: đủ 4 thành viên, link GitHub, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), gỡ sạch câu chữ giữa kỳ / chưa xong phần cứng.
+4. [x] Nâng cấp & trau chuốt PowerPoint (`ParkPilot-slide.pptx`, 34 trang): bổ sung 7 slide còn thiếu, chia 4 khối trình bày rõ ràng, đưa nhãn người trình bày vào thanh Navy trên cùng, đồng bộ 100% tone màu Bách Khoa và sửa hết lỗi tràn chữ (Slide 1, 4, 11, 16, 26, 29, 30, 31, 32).
+
+### Việc còn lại bạn cần tự làm trước buổi bảo vệ 16/12
+1. [ ] **Trước 19:00 hôm nay (15/12):** Nhóm trưởng nhắn chat Teams cho thầy đăng ký xung phong (nội dung: *tên lớp `CTTT HT Nhúng và IoT 02 K69` + tên nhóm ParkPilot*).
+2. [ ] **GitHub Collaborators (BẮT BUỘC theo đề bài):** Vào Settings → Collaborators trên GitHub mời đủ 3 thành viên (Hy, Lâm, Hiệp); để mỗi bạn `git clone`, chạy thử `cd sim && make && make test && ./sim` và đẩy ít nhất 1 commit credit trước giờ bảo vệ.
+3. [ ] **Kiểm tra & cập nhật Mục lục Word:** Mở `Bao-cao-ParkPilot-202414936-Le-Tuan-Minh.docx` trong Microsoft Word → chuột phải vào Mục lục → **Update Field → Update entire table** → Save (để Mục lục hiện thêm Mục 7.7 và số trang chuẩn).
+4. [ ] **Kiểm tra nhanh Slide trên PowerPoint:** Mở `ParkPilot-slide.pptx` lướt nhanh 34 trang (lưu ý: 2 tệp `.pdf` cũ từ 14/12 chưa cập nhật — chỉ nộp `.docx` và `.pptx`, hoặc bấm Export PDF lại nếu cần; nếu muốn sửa thêm trên Canva thì kéo thả file `ParkPilot-slide.pptx` mới này lên Canva vì bản nháp Canva sáng nay đã hết hạn phiên).
+5. [ ] **Trước buổi học 16/12:** Nhắc **từng sinh viên** tự bấm **Turn in** cả tệp Word (`.docx`) và PowerPoint (`.pptx`) lên Teams, và đọc kỹ mục "Mỗi người cần hiểu gì về code" bên dưới.
 
 ## Mỗi người cần hiểu gì về code
 
-Thầy sẽ hỏi từng người về phần của mình.
+Thầy sẽ hỏi từng người về phần của mình và yêu cầu chạy/sửa trực tiếp trên máy cá nhân.
 
-Minh: hàm alloc_cost trong sim/allocator.c. Vì sao nhân 1000 rồi giữ số nguyên.
-Vì sao phải chuẩn hoá từng thành phần trước khi cộng có trọng số. Hàm choose_g
-khác choose_parkpilot ở chỗ nào.
-
-Hy: hàm spg_crc16_modbus và spg_encode_frame trong 03-PHAN-CUNG.md mục 8.
-Vì sao đa thức là 0xA001. Vì sao byte thấp của mã kiểm tra đi trước. Kho tham
-chiếu thiếu hàm mã hoá nên nút không trả lời được.
-
-Lâm: hàm slot_tick trong 03-PHAN-CUNG.md mục 8.4. Vì sao cần bộ lọc trung vị
-trước máy trạng thái. Vì sao cần thêm bộ đếm thời gian ổn định 5 giây. Ba mô-đun
-nào nằm trong phạm vi MISRA-C và vì sao.
-
-Hiệp: bảng chân ESP32 và STM32 trong 03-PHAN-CUNG.md mục 3 và 4. Ba chỗ không
-khớp mức điện áp ở mục 6. Vì sao chọn bộ kit thay vì làm mạch in.
+- **Minh (`sim/allocator.c`, `sim/park_graph.c`, `sim/sim_main.c`):** Hàm `alloc_cost`. Vì sao nhân 1000 rồi giữ số nguyên. Vì sao phải chuẩn hoá từng thành phần trước khi cộng có trọng số. Hàm `choose_g` khác `choose_parkpilot` ở chỗ nào. Cách đổi trọng số trực tiếp `./sim --w1 ... --w2 ... --w3 ... --w4 ...` và giải thích `41 + 27 = 68` vs tổng gộp `69 cm/xe` khi chạy `--sweep`.
+- **Hy (`sim/rs485_protocol.c`, `sim/bus_node.c`):** Hàm `spg_crc16_modbus`, `spg_encode_frame`, `spg_decode_frame`, `node_on_frame` và `master_watchdog`. Vì sao đa thức là `0xA001` (vector chuẩn `"123456789"` → `0x4B37`). Vì sao byte thấp của CRC đi trước. Vì sao kho gốc thiếu hàm mã hoá nên nút không trả lời được. Cơ chế gửi kèm 3 bit màu đèn trong khung `0x11` và watchdog 15 giây.
+- **Lâm (`sim/slot_fsm.c`, `sim/test_all.c`):** Hàm `slot_init` và `slot_tick`. Vì sao cần bộ lọc trung vị 3/5 mẫu trước máy trạng thái. Vì sao cần thêm bộ đếm thời gian ổn định 5 giây (`SLOT_SETTLE_MS = 5000`). Ba mô-đun nào nằm trong phạm vi MISRA-C (`rs485_protocol`, `slot_fsm`, `allocator`) và vì sao.
+- **Hiệp (`03-PHAN-CUNG.md` mục 3, 4, 6 & Slide 5–11):** Bảng chân ESP32 và STM32 Blue Pill (vì sao loại Arduino Nano). Hai đường nguồn 5 V tách riêng tránh sụt áp servo SG90. Ba chỗ không khớp mức điện áp 5 V / 3,3 V và cách xử lý. Vì sao chọn bộ kit thay vì làm mạch in.
 
 ## Số liệu để trình bày
 
