@@ -39,7 +39,7 @@ Hiệp nhận thêm phần khảo sát thị trường vì phần cứng chưa c
 5. [x] Thêm lệnh `make demo` trong `sim/Makefile` và soạn sẵn kịch bản bảo vệ chi tiết cho 4 thành viên kèm mẫu tin nhắn Teams tại `05-KICH-BAN-BAO-VE.md`.
 
 ### Việc còn lại bạn cần tự làm trước buổi bảo vệ 16/12
-1. [ ] **Trước 19:00 hôm nay (15/12):** Nhóm trưởng nhắn chat Teams cho thầy đăng ký xung phong (nội dung: *tên lớp `CTTT HT Nhúng và IoT 02 K69` + tên nhóm ParkPilot*).
+1. [ ] **Trước 19:00 hôm nay (15/12):** Nhóm trưởng nhắn chat Teams cho thầy đăng ký xung phong (nội dung: *mã lớp `176063` + Nhóm 17 - ParkPilot*).
 2. [ ] **GitHub Collaborators (BẮT BUỘC theo đề bài):** Vào Settings → Collaborators trên GitHub mời đủ 3 thành viên (Hy, Lâm, Hiệp); để mỗi bạn `git clone`, chạy thử `cd sim && make && make test && ./sim` và đẩy ít nhất 1 commit credit trước giờ bảo vệ.
 3. [ ] **Kiểm tra & cập nhật Mục lục Word:** Mở `Bao-cao-ParkPilot-Nhom17.docx` trong Microsoft Word → chuột phải vào Mục lục → **Update Field → Update entire table** → Save (để Mục lục hiện thêm Mục 7.7 và số trang chuẩn).
 4. [ ] **Kiểm tra nhanh Slide trên PowerPoint:** Mở `Slide-ParkPilot-Nhom17.pptx` lướt nhanh 34 trang (lưu ý: 2 tệp `.pdf` cũ từ 14/12 chưa cập nhật — chỉ nộp `.docx` và `.pptx`, hoặc bấm Export PDF lại nếu cần).

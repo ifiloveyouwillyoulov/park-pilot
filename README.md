@@ -4,7 +4,7 @@ Bài tập lớn học phần **Hệ thống nhúng và thiết kế giao tiếp
 
 | Mục | Nội dung |
 |---|---|
-| Lớp | CTTT HT Nhúng và IoT 02 K69 |
+| Mã lớp | `176063` |
 | Nhóm thực hiện | **Nhóm 17** |
 | Phương án đề bài | Phương án 1 — Tham chiếu sản phẩm thương mại có sẵn |
 | Quy mô trình diễn | Mô hình tỉ lệ 1:64, bãi 8 ô, 2 nhánh, xe Hot Wheels |

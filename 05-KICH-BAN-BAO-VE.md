@@ -90,4 +90,4 @@ make test                              # chỉ chạy 28 ca kiểm thử (RS-485
 
 ## 4. Tin nhắn mẫu đăng ký xung phong trên Teams (gửi trước 19:00 ngày 15/12)
 
-> Em chào thầy ạ. Em là Lê Tuấn Minh (MSSV: 202414936), đại diện **Nhóm 17 (ParkPilot)** lớp **CTTT HT Nhúng và IoT 02 K69** (gồm 4 thành viên: Lê Tuấn Minh, Võ Phan Phượng Hy, Vũ Thành Lâm, Trần Minh Hiệp). Nhóm 17 xin đăng ký xung phong bảo vệ vào buổi học ngày 16/12 ạ. Em cảm ơn thầy!
+> Em chào thầy ạ. Em là Lê Tuấn Minh (MSSV: 202414936), đại diện **Nhóm 17 (ParkPilot)** mã lớp **176063** (gồm 4 thành viên: Lê Tuấn Minh, Võ Phan Phượng Hy, Vũ Thành Lâm, Trần Minh Hiệp). Nhóm 17 xin đăng ký xung phong bảo vệ vào buổi học ngày 16/12 ạ. Em cảm ơn thầy!
