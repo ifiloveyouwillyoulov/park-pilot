@@ -66,6 +66,12 @@ nằm trong `.gitignore`.
 **Thử khi chưa lắp cảm biến:** mở `pio device monitor -e esp32_master` rồi gõ `i`
 (giả xe vào), `o` (giả xe ra), `s` (in trạng thái), `r` (khởi động lại).
 
+**Thử servo** (SG90: cam → GPIO18 cổng vào / GPIO19 cổng ra, đỏ → 5V/VIN, nâu → GND):
+`1` / `2` mở thẳng cổng vào / ra rồi tự hạ sau 1,5 s (bỏ qua bước chọn ô, dùng được cả
+khi chưa nối nút); `3` quay cả 2 servo hết dải 0° → 180° hai lần rồi về vị trí đóng.
+Vị trí đóng 667 µs, mở 1667 µs (`SERVO_CLOSED_US`, `SERVO_OPEN_US` trong `config.h`).
+Lắp cuối nên cấp 5 V riêng cho servo, chung GND; log báo `BROWNOUT` là sụt áp.
+
 ## Biết bo còn sống không
 
 | Bo | Bình thường | Có vấn đề |

@@ -130,5 +130,35 @@ void gate_sim_car(uint8_t exit_gate)
     g->sim_until = millis() + 1000U;     /* giả một xe đứng dưới cảm biến 1 giây */
 }
 
+/* Thử servo khi chưa có nút/cảm biến: mở thẳng thanh chắn, không qua hàm chọn ô
+ * (lúc chưa nối nút thì 6 ô đều X, admit_car sẽ coi là hết chỗ và không mở).
+ * gate_auto_close tự hạ sau GATE_CLOSE_DELAY_MS. */
+void gate_test(uint8_t exit_gate, uint32_t now)
+{
+    gate_t *g = (exit_gate != 0U) ? &s_out : &s_in;
+    gate_set(g, true, now);
+    Serial.printf("[thu servo] %s GPIO%u -> %u us (mo), tu ha sau %u ms\n",
+                  (exit_gate != 0U) ? "cong ra" : "cong vao", (unsigned)g->pin_servo,
+                  (unsigned)SERVO_OPEN_US, (unsigned)GATE_CLOSE_DELAY_MS);
+}
+
+/* Lệnh '3': quay cả 2 servo hết dải 0° → 180° rồi về vị trí đóng, để xem servo
+ * quay đủ góc. Chặn ~3,5 s (WDT 8 s nên không sao); bus tạm ngừng hỏi trong lúc đó. */
+void gate_sweep_test(void)
+{
+    static const uint32_t STEP_US[] = { SERVO_MIN_US, SERVO_MAX_US, SERVO_MIN_US, SERVO_MAX_US };
+    for (uint8_t i = 0U; i < (uint8_t)(sizeof STEP_US / sizeof STEP_US[0]); i++) {
+        Serial.printf("[thu servo] ca 2 servo -> %lu us (%s)\n", (unsigned long)STEP_US[i],
+                      (STEP_US[i] == SERVO_MAX_US) ? "180 do" : "0 do");
+        servo_write_us(s_in.ch, STEP_US[i]);
+        servo_write_us(s_out.ch, STEP_US[i]);
+        delay(800);
+    }
+    const uint32_t now = millis();
+    gate_set(&s_in, false, now);
+    gate_set(&s_out, false, now);
+    Serial.println("[thu servo] ve vi tri dong");
+}
+
 bool gate_in_open(void)  { return s_in.open; }
 bool gate_out_open(void) { return s_out.open; }

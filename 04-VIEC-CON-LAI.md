@@ -25,6 +25,7 @@ Tài liệu tổng hợp danh sách việc phần cứng còn lại để các t
 4. [ ] **Đấu ngoại vi phía bộ trung tâm ESP32:**
    - Nối màn hình I2C (LCD 16x2 `0x27`/`0x3F` hoặc OLED SSD1306 `0x3C`/`0x3D`) và cảm biến khoảng cách `VL53L0X` (`0x29`) vào `GPIO21` (SDA) / `GPIO22` (SCL).
    - Nối 2 cảm biến IR cổng vào/ra (`GPIO23`, `GPIO25`, cấp 3,3 V hoặc qua chia áp) và 2 servo `SG90` (`GPIO18`, `GPIO19`) trên **đường nguồn 5 V riêng** tránh sụt áp reset ESP32.
+   - ✅ 21/12: 2 servo đã thử chạy với ESP32 (lệnh `1`/`2`/`3`), vị trí đóng 667 µs, mở 1667 µs. Còn: xác nhận chiều quay khi gắn thanh chắn, sửa Bảng 2.2 báo cáo (đang ghi 1000/2000 µs).
 5. [ ] **Chốt các chân GPIO giả định trên ESP32:**
    - Xác nhận chân thực tế cho đèn mũi tên nút giao (`GPIO26/27/32`) và đèn dẫn dừng 3 vùng (`GPIO33/13/14`) đang đánh dấu `GIẢ ĐỊNH` trong `firmware/src/esp32_master/config.h`, rồi ghi chính thức vào mục 3 của `03-PHAN-CUNG.md`.
 6. [ ] **Cấu hình MQTT & hoàn thiện mô hình 1:64:**

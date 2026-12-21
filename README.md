@@ -54,8 +54,9 @@ Bãi đỗ xe tự biết ô nào trống bằng cảm biến tại từng ô (2
 | STM32 nút Khu B (`node_b`, địa chỉ 2) | ✅ Đã nạp, chạy | Blue Pill 128 KB (nhãn **B**); đọc RAM qua SWD: địa chỉ 2, 3 ô trống, PC13 nháy, IWDG 4 s |
 | Bus ESP32 ↔ từng nút (nối thẳng UART 3,3 V) | ✅ Chạy đúng | Nút được nối chuyển `ONLINE FFF`, nút kia `OFFLINE XXX`; chu kỳ hỏi ~22,5 ms, nút nhận khung đều và đổi màu theo lệnh `SET_LED` |
 | Driver WS2812 (`PB6`, TIM4 + DMA1 kênh 7) | ✅ Viết xong, kiểm tra thanh ghi | PWM 800 kHz (`ARR=89`), bit 0/1 = 0,40/0,80 µs (`29/58` nhịp), DMA gửi trọn khung 8 bóng (2 bóng/ô + 1 bóng ngăn), làm tươi 1 Hz |
+| 2 servo thanh chắn (ESP32 GPIO18/19) | ✅ Đã thử | Lệnh `1`/`2` mở cổng vào/ra, `3` quay hết dải 0°–180°; đóng 667 µs, mở 1667 µs (90°); không sụt áp khi cấp từ USB |
 | Bus 2 nút cùng lúc qua MAX3485 / MAX485 | ⏳ Chờ linh kiện | Có sẵn cờ `-DBUS_TX_OPEN_DRAIN=1` trong `firmware/platformio.ini` nếu muốn thử gộp 2 nút tạm khi chưa có MAX3485 |
-| Cảm biến IR, WS2812 thật, servo, VL53L0X, màn hình | ⏳ Chờ linh kiện | **Lưu ý an toàn:** cảm biến IR nối vào `PA0–PA5` của STM32 **bắt buộc cấp 3,3 V** (chỉ `PA8–PA15` mới chịu 5 V) |
+| Cảm biến IR, WS2812 thật, VL53L0X, màn hình | ⏳ Chờ linh kiện | **Lưu ý an toàn:** cảm biến IR nối vào `PA0–PA5` của STM32 **bắt buộc cấp 3,3 V** (chỉ `PA8–PA15` mới chịu 5 V) |
 
 > **Lưu ý phần cứng khi làm tiếp:** Hai bo Blue Pill 128 KB (A và B) là chip clone có thanh ghi UID đọc ra toàn `0`, cần giữ nhãn dán **A / B** trên bo (nếu lẫn có thể đọc byte đầu của `g_node` qua ST-Link: `01` = Khu A, `02` = Khu B). Bo Blue Pill 64 KB cũ bị lỗi chân nhận `PA10`, để riêng làm dự phòng.
 

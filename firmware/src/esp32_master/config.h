@@ -24,8 +24,14 @@
 #define PIN_SERVO_IN      18
 #define PIN_SERVO_OUT     19
 #define GATE_IR_ACTIVE_LOW   1    /* GIẢ ĐỊNH: mô-đun LM393 kéo OUT xuống khi thấy xe */
-#define SERVO_CLOSED_US   1000U   /* 0 độ, Bảng 2.2 */
-#define SERVO_OPEN_US     2000U   /* 90 độ */
+/* SG90: ~11,1 µs/độ (500 µs = 0°, 2500 µs = 180°); tăng xung thì quay ngược chiều
+ * kim đồng hồ (nhìn từ trên trục). 21/12: vị trí đóng dời 30° theo chiều kim đồng hồ
+ * so với 1000 µs cũ (1000 − 30 × 11,1 ≈ 667), mở vẫn quay đúng 90° từ vị trí đóng.
+ * Nếu servo quay ngược với ý muốn thì đổi thành 1333U / 2333U. */
+#define SERVO_CLOSED_US    667U   /* vị trí đóng (trạng thái ban đầu) */
+#define SERVO_OPEN_US     1667U   /* đóng + 90° */
+#define SERVO_MIN_US       500U   /* 0 độ hết dải SG90, chỉ dùng cho lệnh thử '3' */
+#define SERVO_MAX_US      2500U   /* 180 độ hết dải SG90 */
 #define GATE_DEBOUNCE_MS   100U
 #define GATE_CLOSE_DELAY_MS 1500U /* xe đã qua hẳn bao lâu thì hạ thanh chắn */
 
