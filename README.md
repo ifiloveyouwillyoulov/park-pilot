@@ -32,6 +32,30 @@ Bãi đỗ xe tự biết ô nào trống bằng cảm biến tại từng ô (2
 
 ![So sánh kết quả mô phỏng ParkPilot và Đối chứng G](sim/sim_chart.png)
 
+## Tiến độ phần cứng (cập nhật 21/12/2026)
+
+| Hạng mục | Trạng thái | Kết quả kiểm chứng |
+|---|---|---|
+| ESP32 bộ trung tâm (`esp32_master`) | ✅ Đã nạp, chạy | Hỏi vòng bus 500 ms, báo mất nút sau 15 s, heap ổn định; chưa nối màn hình, VL53L0X, servo, MQTT |
+| STM32 nút Khu A (`node_a`, địa chỉ 1) | ✅ Đã nạp, chạy | Đọc RAM qua SWD: địa chỉ 1, 3 ô trống, PC13 nháy, IWDG 4 s |
+| STM32 nút Khu B (`node_b`, địa chỉ 2) | ✅ Đã nạp, chạy | Đọc RAM qua SWD: địa chỉ 2, 3 ô trống, PC13 nháy |
+| Bus ESP32 ↔ từng nút (nối thẳng UART 3,3 V) | ✅ Chạy đúng | Nút được nối chuyển `ONLINE`, nút còn lại `OFFLINE`; chu kỳ hỏi ~22,5 ms, nút nhận khung đều và đặt đèn theo lệnh `SET_LED` |
+| Driver WS2812 (PB6, TIM4 + DMA1 kênh 7) | ✅ Viết xong, kiểm tra thanh ghi | 800 kHz, bit 0/1 = 0,40/0,80 µs, DMA gửi trọn khung 8 bóng; chưa thử với thanh đèn thật |
+| Bus 2 nút cùng lúc qua MAX3485 | ⏳ Chờ linh kiện | — |
+| Cảm biến IR, WS2812, servo, VL53L0X, màn hình | ⏳ Chờ linh kiện | IR phải cấp 3,3 V (PA0–PA7 của STM32 không chịu 5 V) |
+
+Chi tiết từng ngày ở `01-TIEN-DO.md`, việc còn lại ở `04-VIEC-CON-LAI.md`, cách nạp và kiểm tra ở `firmware/README.md`.
+
+## Nạp firmware (PlatformIO)
+
+```bash
+cd firmware
+pio run -e esp32_master -t upload   # ESP32 qua cáp USB (CH340)
+pio run -e node_a -t upload         # Blue Pill Khu A qua ST-Link V2
+pio run -e node_b -t upload         # Blue Pill Khu B qua ST-Link V2
+pio device monitor -e esp32_master  # xem nhật ký ESP32, 115200
+```
+
 ## Chạy nhanh mô phỏng và kiểm thử
 
 ```bash
@@ -54,8 +78,9 @@ make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator
 |---|---|
 | `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, 8 hình, Mục 7.7 kết quả mô phỏng & kiểm thử) |
 | `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ Nhóm 17 (34 trang, chia 4 khối theo 4 thành viên) |
+| `Slide-ParkPilot-Nhom17-Canva.pptx` / `.pdf` | Bản slide thiết kế trên Canva |
 | `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 29 ca kiểm thử |
-| `firmware/` | Project PlatformIO cho phần cứng thật: `esp32_master` (ESP32) và `node_a`/`node_b` (Blue Pill), dùng chung mã lõi trong `sim/` |
+| `firmware/` | Project PlatformIO cho phần cứng thật: `esp32_master` (ESP32) và `node_a`/`node_b` (Blue Pill, có driver WS2812), dùng chung mã lõi trong `sim/` |
 | `01-TIEN-DO.md` | Nhật ký tiến độ dự án theo ngày |
 | `02-KE-HOACH.md` | Kế hoạch công việc, phân công, mốc kiểm tra |
 | `03-PHAN-CUNG.md` | Danh sách linh kiện, sơ đồ chân ESP32/STM32, cấp nguồn, khớp mức điện áp và mã khung |
