@@ -25,3 +25,6 @@ sdkconfig.old
 .vscode/
 .idea/
 *.swp
+
+# Wi-Fi / MQTT cua firmware ESP32
+firmware/src/esp32_master/secrets.h

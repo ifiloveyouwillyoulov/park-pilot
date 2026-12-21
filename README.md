@@ -7,7 +7,7 @@ Bài tập lớn học phần **Hệ thống nhúng và thiết kế giao tiếp
 | Mã lớp | `176063` |
 | Nhóm thực hiện | **Nhóm 17** |
 | Phương án đề bài | Phương án 1 — Tham chiếu sản phẩm thương mại có sẵn |
-| Quy mô trình diễn | Mô hình tỉ lệ 1:64, bãi 8 ô, 2 nhánh, xe Hot Wheels |
+| Quy mô trình diễn | Mô hình tỉ lệ 1:64, bãi 6 ô, 2 nhánh (3 ô/nhánh), 12 cảm biến IR, xe Hot Wheels |
 | Chuẩn lập trình | C99 (`-Wall -Wextra -Werror`), phạm vi MISRA-C cho 3 mô-đun lõi |
 | Kho mã nguồn | https://github.com/ifiloveyouwillyoulov/park-pilot |
 
@@ -27,8 +27,8 @@ Bãi đỗ xe tự biết ô nào trống bằng cảm biến tại từng ô (2
 ## Kết quả mô phỏng và kiểm thử
 
 - **Bộ kiểm thử đơn vị & tích hợp (`sim/test_all`):** **29/29 PASS**, biên dịch sạch không cảnh báo với `gcc -Wall -Wextra -Werror -std=c99 -O2` (thuần số nguyên, không cấp phát động, không đệ quy).
-- **Kiểm chứng truyền thông (`./sim --bus`) & máy trạng thái (`./sim --fsm`):** vét cạn đảo 1–2 bit khung 11 byte bắt **3916/3916 (100%)**; ổn định 2 giây (trống/có xe) & 5 giây (đỗ lệch) cho trễ trung bình **2005 ms** (đạt SPEC ≤ 3 giây) và **0,0%** báo sai ở nhiễu 2%.
-- **Mô phỏng điều phối (`./sim`, `--random 1000`, `--sweep`):** trên kịch bản cố định 30 xe, ParkPilot giảm **6,6%** quãng lái (41,8 vs 44,7 cm/xe), **8,3%** đi bộ (27,7 vs 30,2 cm/xe), **7,3%** tổng quãng (69,5 vs 74,9 cm/xe), lệch tải giữ nguyên **3 xe**. Trên **1000 kịch bản ngẫu nhiên**, ParkPilot thắng **934**, hoà **7**, thua **59** (cộng dồn giảm **2,5%**); trên **1771 bộ trọng số**, cả **1771/1771 bộ đều thắng G** (46 bộ đạt tối ưu 69,0 cm/xe).
+- **Kiểm chứng truyền thông (`./sim --bus`) & máy trạng thái (`./sim --fsm`):** vét cạn đảo 1–2 bit khung 10 byte (3 ô/nút) bắt **3240/3240 (100%)**; ổn định 2 giây (trống/có xe) & 5 giây (đỗ lệch) cho trễ trung bình **2005 ms** (đạt SPEC ≤ 3 giây) và **0,0%** báo sai ở nhiễu 2%.
+- **Mô phỏng điều phối (`./sim`, `--random 1000`, `--sweep`):** trên bãi 6 ô (kịch bản cố định 30 xe), ParkPilot giảm **4,7%** quãng lái (44,8 vs 47,0 cm/xe), **1,7%** đi bộ (30,5 vs 31,0 cm/xe), **3,5%** tổng quãng (75,3 vs 78,0 cm/xe), thời gian chờ giảm từ 61 s xuống 54 s, lệch tải giữ nguyên **2 xe**. Trên **1000 kịch bản ngẫu nhiên**, ParkPilot thắng **579**, hoà **163**, thua **258** (cộng dồn giảm **0,3%**); trên **1771 bộ trọng số**, **1390/1771 bộ thắng G**, trong đó bộ mặc định `350/350/150/150` đạt đúng mức tối ưu **75,3 cm/xe** (262 bộ đồng hạng).
 
 ![So sánh kết quả mô phỏng ParkPilot và Đối chứng G](sim/sim_chart.png)
 
@@ -40,7 +40,7 @@ make          # biên dịch sạch -Wall -Wextra -Werror -std=c99
 make demo     # chạy trọn bộ 6 bước: 29 test + --bus + --fsm + 30 xe + --random 1000 + --sweep
 make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
 ./sim         # so sánh ParkPilot với phương án đối chứng G (kịch bản cố định 30 xe)
-./sim --bus   # trình diễn khung hex RS-485, giải nghĩa bit & vét cạn 3916 lỗi 1-2 bit
+./sim --bus   # trình diễn khung hex RS-485 (10 byte), giải nghĩa bit & vét cạn 3240 lỗi 1-2 bit
 ./sim --fsm   # trình diễn lọc trung vị 3/5 mẫu, 5 tình huống & 1000 lượt có nhiễu
 ./sim --random 1000   # 1000 kịch bản ngẫu nhiên kiểm chứng tính tổng quát
 ./sim --peak  # kịch bản giờ cao điểm (đợt 5 xe cách nhau 2 s, kích hoạt w4)
@@ -54,7 +54,8 @@ make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator
 |---|---|
 | `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, 8 hình, Mục 7.7 kết quả mô phỏng & kiểm thử) |
 | `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ Nhóm 17 (34 trang, chia 4 khối theo 4 thành viên) |
-| `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 28 ca kiểm thử |
+| `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 29 ca kiểm thử |
+| `firmware/` | Project PlatformIO cho phần cứng thật: `esp32_master` (ESP32) và `node_a`/`node_b` (Blue Pill), dùng chung mã lõi trong `sim/` |
 | `01-TIEN-DO.md` | Nhật ký tiến độ dự án theo ngày |
 | `02-KE-HOACH.md` | Kế hoạch công việc, phân công, mốc kiểm tra |
 | `03-PHAN-CUNG.md` | Danh sách linh kiện, sơ đồ chân ESP32/STM32, cấp nguồn, khớp mức điện áp và mã khung |

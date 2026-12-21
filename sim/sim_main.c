@@ -321,8 +321,9 @@ int main(int argc, char **argv)
     if (sweep)     { return do_sweep(csv); }
     if (n_random > 0) { return do_random(&w, n_random); }
 
-    printf("\nMo phong bai do ParkPilot: 8 o, 2 nhanh, %u xe, %d giay, kich ban %s.\n",
-           (unsigned)N_CAR, SIM_SEC, peak ? "gio cao diem" : "co dinh");
+    printf("\nMo phong bai do ParkPilot: %u o, %u nhanh, %u xe, %d giay, kich ban %s.\n",
+           (unsigned)N_SLOT, (unsigned)N_BRANCH, (unsigned)N_CAR, SIM_SEC,
+           peak ? "gio cao diem" : "co dinh");
     printf("Trong so dang dung: w1=%d w2=%d w3=%d w4=%d\n\n", w.w1, w.w2, w.w3, w.w4);
 
     if (log) { printf("Nhat ky quyet dinh cua ParkPilot:\n"); }

@@ -1,5 +1,5 @@
 /* bus_node.h — hai đầu của bus: nút cảm biến (tớ) và bộ trung tâm (chủ).
- * Một nút quản 4 ô. Bộ trung tâm hỏi từng nút mỗi 500 mi li giây.
+ * Một nút quản 3 ô (6 ô tổng, 2 nút). Bộ trung tâm hỏi từng nút mỗi 500 mi li giây.
  */
 #ifndef BUS_NODE_H
 #define BUS_NODE_H
@@ -9,7 +9,7 @@
 #include "park_graph.h"
 #include "rs485_protocol.h"
 
-#define SLOT_PER_NODE    4U
+#define SLOT_PER_NODE    3U
 #define N_NODE           (N_SLOT / SLOT_PER_NODE)
 #define POLL_MS        500U
 #define OFFLINE_MS   15000U    /* im lặng quá mức này thì coi là mất liên lạc */

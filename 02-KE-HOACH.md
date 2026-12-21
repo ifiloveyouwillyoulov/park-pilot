@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 1 | Đặt hàng và nhận linh kiện | Đủ linh kiện theo bảng vật tư | 1 đến 2 tuần |
 | 2 | Dựng nền phần mềm trên mô phỏng | Firmware chạy được trên Wokwi, bộ kiểm thử đơn vị qua hết | 2 tuần |
-| 3 | Chế tạo sàn mô hình | Sàn 8 ô, 2 khu, cổng vào và cổng ra | 1 tuần |
+| 3 | Chế tạo sàn mô hình | Sàn 6 ô (2 khu × 3 ô), cổng vào và cổng ra | 1 tuần |
 | 4 | Tích hợp phần cứng với phần mềm | Hệ thống chạy thông từ cảm biến tới đèn | 2 tuần |
 | 5 | Cải tiến thuật toán và đo số liệu | Bảng so sánh với phương án đối chứng G | 1 tuần |
 | 6 | Nghiệm thu và trình diễn | Bảng số liệu, video, buổi trình diễn | 1 tuần |

@@ -40,14 +40,14 @@ int demo_bus(void)
     printf("  Do dai %u byte = 7 + 0. Hai byte cuoi la CRC, byte thap %02X di truoc.\n",
            (unsigned)np, poll[np - 2U]);
 
-    printf("\n3. Nut 1 tra loi (lenh 0x%02X, 4 byte, moi byte mot o)\n", (unsigned)CMD_STATUS);
+    printf("\n3. Nut 1 tra loi (lenh 0x%02X, %u byte, moi byte mot o)\n",
+           (unsigned)CMD_STATUS, (unsigned)SLOT_PER_NODE);
     node_t n;
     node_init(&n, 1U, 3U);
-    for (int k = 0; k < 15; k++) {           /* o 0 co xe, o 2 do lech */
+    for (int k = 0; k < 15; k++) {           /* o 0 co xe, o 1 trong, o 2 do lech */
         (void)slot_tick(&n.slot[0], 1U, 1U);
         (void)slot_tick(&n.slot[1], 0U, 0U);
         (void)slot_tick(&n.slot[2], 1U, 0U);
-        (void)slot_tick(&n.slot[3], 0U, 0U);
     }
     for (int k = 0; k < 15; k++) { (void)slot_tick(&n.slot[2], 1U, 0U); }
     uint8_t rep[SPG_MAX_FRAME_LEN];

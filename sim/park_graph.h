@@ -1,5 +1,5 @@
 /* park_graph.h — mô hình đồ thị bãi đỗ ParkPilot
- * Bãi mô hình: 8 ô, 2 nhánh lối đi, 1 cổng vào xe, 1 cửa ra cho người.
+ * Bãi mô hình: 6 ô, 2 nhánh lối đi (3 ô/nhánh), 1 cổng vào xe, 1 cửa ra cho người.
  * Mọi khoảng cách tính bằng xen ti mét, đo trên mặt bằng mô hình tỉ lệ 1:64.
  * Toàn bộ số liệu là số nguyên, theo phạm vi MISRA-C của đề tài.
  */
@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include "slot_state.h"
 
-#define N_SLOT    8U
+#define N_SLOT    6U
 #define N_BRANCH  2U
 
 typedef struct {

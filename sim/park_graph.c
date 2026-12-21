@@ -1,20 +1,19 @@
 #include "park_graph.h"
 
-/* Mặt bằng mô hình, đo trực tiếp trên bản vẽ sàn.
- * Nhánh 0 gồm ô 0 đến ô 3: lối đi gần cổng vào.
- * Nhánh 1 gồm ô 4 đến ô 7: lối đi phía trong.
- * Cửa ra cho người nằm giữa sàn, nên ô ở giữa mỗi nhánh có quãng đi bộ ngắn
- * nhất, còn ô ở hai đầu thì xa. Khoảng cách không theo cấp số cộng, vì sàn
- * thật có cột và lối rẽ.
+/* Mặt bằng mô hình 6 ô (2 khu x 3 ô), đo trực tiếp trên bản vẽ sàn.
+ * Nhánh 0 (Khu A) gồm ô 0 đến ô 2: lối đi gần cổng vào.
+ * Nhánh 1 (Khu B) gồm ô 3 đến ô 5: lối đi phía trong.
+ * Cửa ra cho người nằm giữa sàn, nên ô gần giữa (ô 2, ô 3) có quãng đi bộ
+ * ngắn nhất, còn ô ở hai đầu (ô 0, ô 5) xa và sát cột (hard = 1).
  *
  * Nhánh 0 tốt hơn nhánh 1 trên cả hai mặt. Đó là lý do bài toán chỉ định ô
  * có ý nghĩa: phải cân giữa việc dồn xe vào nhánh tốt và việc giữ cho hai
  * nhánh không lệch tải.
  */
-static const int32_t D_DRIVE[N_SLOT] = { 18, 24, 33, 41, 56, 63, 71, 80 };
-static const int32_t D_WALK [N_SLOT] = { 44, 35, 24, 20, 16, 26, 38, 52 };
-static const uint8_t HARD   [N_SLOT] = {  1,  0,  0,  0,  0,  0,  0,  1 };
-static const uint8_t BRANCH [N_SLOT] = {  0,  0,  0,  0,  1,  1,  1,  1 };
+static const int32_t D_DRIVE[N_SLOT] = { 18, 28, 38, 54, 66, 78 };
+static const int32_t D_WALK [N_SLOT] = { 44, 30, 18, 16, 30, 48 };
+static const uint8_t HARD   [N_SLOT] = {  1,  0,  0,  0,  0,  1 };
+static const uint8_t BRANCH [N_SLOT] = {  0,  0,  0,  1,  1,  1 };
 
 void pg_init(park_graph_t *g)
 {
@@ -26,9 +25,9 @@ void pg_init(park_graph_t *g)
         g->state[j]       = SLOT_FREE;
         g->reserve_left[j]= 0;
     }
-    g->d_drive_max = 80;
-    g->d_walk_max  = 52;
-    g->load_max    = 4;
+    g->d_drive_max = 78;
+    g->d_walk_max  = 48;
+    g->load_max    = 3;
     g->branch_load[0] = 0;
     g->branch_load[1] = 0;
 }

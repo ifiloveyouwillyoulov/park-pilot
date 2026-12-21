@@ -118,7 +118,7 @@ spg_status_t master_on_reply(master_t *m, park_graph_t *g, uint8_t node,
     return SPG_OK;
 }
 
-/* Nút im lặng quá 15 giây thì loại cả 4 ô của nó khỏi mọi tính toán. */
+/* Nút im lặng quá 15 giây thì loại cả 3 ô của nó khỏi mọi tính toán. */
 void master_watchdog(master_t *m, park_graph_t *g, uint32_t now_ms)
 {
     for (uint8_t i = 0U; i < N_NODE; i++) {

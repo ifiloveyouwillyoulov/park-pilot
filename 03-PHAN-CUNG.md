@@ -2,23 +2,21 @@
 
 Tài liệu làm việc. Số chân ở đây là phương án đề xuất, chốt lại sau khi lắp thử.
 
-## 1. Kiến trúc phần cứng
+## 1. Kiến trúc phần cứng (chốt 6 ô: 2 khu × 3 ô)
 
-Một bộ điều khiển trung tâm, 2 nút cảm biến, nối với nhau bằng bus RS-485 nửa song công.
+Một bộ điều khiển trung tâm (ESP32), 2 nút cảm biến (STM32F103C8T6 Khu A và Khu B), nối chung trên **1 trục bus RS-485 nửa song công** (`A`, `B`, `GND`).
 
 ```
-                    ESP32 (chủ bus)
-                          |
-                    MAX3485 / SN65HVD72
-                          |
-        +----------- bus A/B xoắn đôi -----------+
-        |                                        |
-   MAX485 + STM32 nút A                   MAX485 + STM32 nút B
-   8 cảm biến khu A                       8 cảm biến khu B
-   1 thanh đèn WS2812                     1 thanh đèn WS2812
+   STM32F Khu A (addr=1)            ESP32 (chủ bus)            STM32F Khu B (addr=2)
+   6 cảm biến IR (PA0–PA5)          Cổng IR + 2 Servo          6 cảm biến IR (PA0–PA5)
+   1 thanh LED WS2812 (PB6)         OLED + VL53L0X (I2C)       1 thanh LED WS2812 (PB6)
+          |                                |                                |
+      MAX485 #1 (5V)                 MAX3485 (3,3V)                    MAX485 #2 (5V)
+          |                                |                                |
+  [120Ω]--+---------- bus RS-485 A/B xoắn đôi + GND chung -----------------+--[120Ω]
 ```
 
-Điện trở kết cuối 120 ôm đặt ở 2 đầu xa nhất của bus, không đặt ở giữa. Tất cả các nút nối chung điểm đất với bộ điều khiển. Thiếu 1 trong 2 điều kiện này thì triệu chứng là dữ liệu sai ngẫu nhiên chứ không mất hẳn tín hiệu, rất khó chẩn đoán.
+Điện trở kết cuối **120 ôm** đặt ở **2 đầu xa nhất của bus** (tại MAX485 Khu A và MAX485 Khu B nếu ESP32 nằm giữa), **không đặt cái thứ 3 ở giữa**. Tất cả các nút nối chung điểm đất (`GND`) với bộ điều khiển. Thiếu 1 trong 2 điều kiện này thì triệu chứng là dữ liệu sai ngẫu nhiên chứ không mất hẳn tín hiệu, rất khó chẩn đoán.
 
 ## 2. Danh sách linh kiện
 
@@ -28,7 +26,7 @@ Một bộ điều khiển trung tâm, 2 nút cảm biến, nối với nhau b�
 | STM32F103C8T6 Blue Pill | Nút cảm biến khu A và khu B | 2 | Đang khảo giá |  |
 | Mô-đun MAX485 (Nshop I4SM) | Thu phát bus cho 2 nút | 2 | 8.000 | Đã khảo |
 | Mô-đun MAX3485 hoặc SN65HVD72 | Thu phát bus cho ESP32, mức 3,3 vôn | 1 | Đang khảo giá | Xem mục 6 |
-| Mô-đun hồng ngoại LM393 chỉnh được (MH-IR01) | Phát hiện xe trong ô, 2 cái mỗi ô | 16 | 35.000 | banlinhkien |
+| Mô-đun hồng ngoại LM393 chỉnh được (MH-IR01) | Phát hiện xe trong ô, 2 cái mỗi ô (6 ô tổng) | 12 | 35.000 | banlinhkien |
 | Mô-đun hồng ngoại cho cổng | Đếm xe qua cổng | 2 | Đang khảo giá |  |
 | Thanh đèn WS2812 8 bóng | Báo trạng thái ô | 2 | 11.500 | Nshop |
 | Cảm biến khoảng cách VL53L0X (HS000201) | Dẫn dừng ở ô trình diễn | 1 | 41.000 | hshop |
@@ -39,7 +37,7 @@ Một bộ điều khiển trung tâm, 2 nút cảm biến, nối với nhau b�
 | Điện trở 120 ôm | Kết cuối bus | 2 | Không đáng kể |  |
 | Dây xoắn đôi | Bus A và B | 1 | Không đáng kể |  |
 
-Phần đã xác nhận giá: 421.000 đồng. Dự kiến tổng 800.000 đến 1.200.000 đồng.
+Phần đã có đơn giá (quy mô 6 ô / 12 cảm biến IR): 763.000 đồng. Dự kiến tổng cả mô hình 900.000 đến 1.200.000 đồng (cần thêm 1 mạch nạp ST-Link V2 cho 2 bo Blue Pill nếu chưa có).
 
 Lý do chọn STM32 Blue Pill thay Arduino Nano: Nano chỉ có 1 cổng nối tiếp phần cứng và cổng đó dùng chung với cổng nạp USB, nên vừa nạp vừa chạy bus là không được. Blue Pill có 3 cổng USART và 37 chân vào ra.
 
@@ -70,25 +68,25 @@ Chân phải tránh trên ESP32:
 
 Chọn UART2 chứ không dùng UART0, vì UART0 là cổng nạp và cổng in nhật ký. Dùng UART0 cho bus thì mỗi dòng in ra sẽ phát thẳng lên bus.
 
-## 4. Sơ đồ chân STM32 Blue Pill, nút cảm biến
+## 4. Sơ đồ chân STM32 Blue Pill, nút cảm biến (Khu A `addr=1` & Khu B `addr=2`)
 
-Mỗi nút phụ trách 1 khu gồm 4 ô, mỗi ô 2 cảm biến, tổng 8 chân vào.
+Hai nút Khu A và Khu B đấu dây **giống hệt nhau**, chỉ khác hằng số `NODE_ADDR` (`1` và `2`). Mỗi nút phụ trách **1 khu gồm 3 ô**, mỗi ô 2 cảm biến IR (`S1`, `S2`), tổng **6 chân vào** (`PA6`–`PA7` để dự phòng nếu mở rộng lên 4 ô/khu).
 
 | Chân | Chức năng | Nối tới |
 |---|---|---|
-| PA0 | Ô 1, cảm biến S1 | Chân OUT mô-đun hồng ngoại |
-| PA1 | Ô 1, cảm biến S2 | Chân OUT |
-| PA2 | Ô 2, cảm biến S1 | Chân OUT |
-| PA3 | Ô 2, cảm biến S2 | Chân OUT |
-| PA4 | Ô 3, cảm biến S1 | Chân OUT |
-| PA5 | Ô 3, cảm biến S2 | Chân OUT |
-| PA6 | Ô 4, cảm biến S1 | Chân OUT |
-| PA7 | Ô 4, cảm biến S2 | Chân OUT |
+| PA0 | Ô 1 của khu, cảm biến S1 | Chân OUT mô-đun hồng ngoại |
+| PA1 | Ô 1 của khu, cảm biến S2 | Chân OUT |
+| PA2 | Ô 2 của khu, cảm biến S1 | Chân OUT |
+| PA3 | Ô 2 của khu, cảm biến S2 | Chân OUT |
+| PA4 | Ô 3 của khu, cảm biến S1 | Chân OUT |
+| PA5 | Ô 3 của khu, cảm biến S2 | Chân OUT |
+| PA6, PA7 | *(Dự phòng cho ô 4 nếu mở rộng 8 ô)* | Để trống ở bản 6 ô |
 | PA9 | USART1 TX | Chân DI của MAX485 |
-| PA10 | USART1 RX | Chân RO của MAX485 |
-| PA8 | Điều khiển hướng DE và RE | Chân DE và RE nối chung |
-| PB6 | Dữ liệu thanh đèn WS2812 | Qua mạch nâng mức, xem mục 6 |
-| GND | Đất chung | Nối chung toàn hệ thống |
+| PA10 | USART1 RX | Chân RO của MAX485 (5V-tolerant, nối thẳng) |
+| PA8 | Điều khiển hướng DE và RE | Chân DE và RE nối chập chung |
+| PB6 | Dữ liệu thanh đèn WS2812 | Qua mạch nâng mức `74AHCT125`, xem mục 6 |
+| PB10 | USART3 TX (tùy chọn) | Nhật ký gỡ lỗi 115200 bps qua USB-UART |
+| GND | Đất chung | Nối chung toàn hệ thống (Khu A – ESP32 – Khu B) |
 
 Chọn PB6 cho thanh đèn vì đó là kênh 1 của bộ định thời TIM4, có hỗ trợ truy nhập bộ nhớ trực tiếp. WS2812 đòi hỏi định thời chính xác tới hàng trăm na nô giây, nên bắt buộc phát bằng bộ định thời và truy nhập bộ nhớ trực tiếp, không phát bằng vòng lặp chờ.
 
@@ -132,7 +130,7 @@ Cách xử lý, theo thứ tự ưu tiên:
 1. Dùng MAX3485 hoặc SN65HVD72 chạy ở 3,3 vôn cho phía ESP32. Kho tham chiếu thứ hai dùng SN65HVD72DR ở mức 3,3 vôn.
 2. Nếu chỉ có MAX485, đặt mạch chia áp trên đường RO về ESP32: điện trở 1 ki lô ôm nối tiếp và 2 ki lô ôm xuống đất, cho ra khoảng 3,3 vôn.
 
-Phía STM32 không có vấn đề này, vì các chân PA chịu được 5 vôn.
+Phía STM32 không có vấn đề này, vì chân nhận RO là PA10, thuộc nhóm chân chịu được 5 vôn (FT). Lưu ý: không phải mọi chân PA đều chịu 5 vôn, xem mục 6.3.
 
 ### 6.2. STM32 với thanh đèn WS2812
 
@@ -143,13 +141,13 @@ Cách xử lý:
 1. Dùng mạch nâng mức, ví dụ 74AHCT125, một cổng đệm cho đường dữ liệu.
 2. Hoặc cấp cho thanh đèn khoảng 4,5 vôn thay vì 5 vôn, bằng cách mắc nối tiếp 1 đi ốt trên đường nguồn của thanh đèn, hạ ngưỡng xuống khoảng 3,15 vôn.
 
-### 6.3. Mô-đun hồng ngoại với ESP32
+### 6.3. Mô-đun hồng ngoại với ESP32 và với STM32
 
 Mô-đun LM393 cấp nguồn 5 vôn thì chân OUT xuất 5 vôn.
 
 Cách xử lý: cấp cho mô-đun 3,3 vôn thay vì 5 vôn. LM393 làm việc được trong dải 3 đến 5 vôn, tầm phát hiện giảm chút ít, bù lại bằng cách vặn biến trở.
 
-Hai nút STM32 không cần xử lý vì chân PA chịu được 5 vôn.
+**Hai nút STM32 cũng phải xử lý** (sửa ngày 20/12). Bản trước ghi "chân PA chịu được 5 vôn" là sai: theo datasheet STM32F103, **PA0–PA7 không chịu được 5 vôn**, vì đây là các chân có ADC. Chỉ PA8–PA15 và phần lớn chân PB mới chịu được 5 vôn (FT). Cảm biến ô đỗ đang nối vào PA0–PA5, nên cấp 3,3 vôn cho mô-đun LM393 như phía ESP32, hoặc chuyển sang chân FT như PB12–PB15, PB8, PB9.
 
 ## 7. Giao thức trên bus
 
@@ -336,7 +334,7 @@ Toàn bộ mã ở mục 8.2, 8.3 và 8.4 đã biên dịch bằng gcc với 3 t
 | Phép kiểm | Kết quả |
 |---|---|
 | CRC-16 với vector chuẩn chuỗi 123456789 | 0x4B37, đúng giá trị chuẩn |
-| Độ dài khung khi dữ liệu 4 byte | 11 byte, đúng công thức 7 cộng độ dài |
+| Độ dài khung trả lời `0x11` khi dữ liệu 3 byte (3 ô/nút) | 10 byte, đúng công thức 7 cộng độ dài |
 | Mã kiểm tra ghi trong khung so với tính lại | Trùng khớp |
 | Máy trạng thái với 2 chuỗi đầu vào mẫu | Chuyển đúng sang trạng thái có xe và trạng thái đỗ lệch sau thời gian ổn định |
 
@@ -351,7 +349,7 @@ Lắp theo thứ tự này để mỗi bước đều kiểm được trước k
 3. Nối bus giữa ESP32 và 1 nút, chưa gắn cảm biến. Gửi khung hỏi, xác nhận nhận được khung trả lời đúng mã kiểm tra.
 4. Nối nút thứ hai vào bus, đặt điện trở kết cuối ở 2 đầu. Chạy vòng quét 2 nút.
 5. Gắn 1 cảm biến hồng ngoại, vặn biến trở tới khi phát hiện đúng ở khoảng 7 cm. Ghi lại vị trí biến trở.
-6. Gắn nốt 15 cảm biến còn lại, vặn theo vị trí đã ghi, kiểm từng cái.
+6. Gắn nốt 11 cảm biến còn lại (tổng 12 cái cho 6 ô), vặn theo vị trí đã ghi, kiểm từng cái.
 7. Gắn thanh đèn, kiểm mạch nâng mức trước khi cấp nguồn thanh đèn.
 8. Gắn servo, kiểm trên đường nguồn tách riêng, quan sát điện áp đường 1 lúc servo khởi động.
 9. Gắn VL53L0X và màn hình lên giao tiếp 2 dây, quét địa chỉ xác nhận thấy cả 2 thiết bị. Địa chỉ mặc định của VL53L0X là 0x29.

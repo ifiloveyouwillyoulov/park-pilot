@@ -28,10 +28,10 @@ Tài liệu dùng chung cho 4 thành viên. Tổng thời lượng trình bày d
 - **Slide 7 (Ưu/nhược điểm):** Nhấn mạnh lý do không dùng camera LPR (quá đắt, vượt tài nguyên MCU) và vì sao phải nâng từ 1 lên **2 cảm biến IR/ô** (để bắt xe đỗ lệch).
 - **Slide 8–10 (Phần cứng & bố trí):**
   - Giải thích chọn **dev kit** thay gia công PCB (giới hạn thời gian & ngân sách).
-  - Mặt bằng 8 ô, 2 khu, 2 nút STM32 Blue Pill nối bus RS-485 về Vietduino ESP32.
+  - Mặt bằng **6 ô, 2 khu (3 ô/khu, 12 cảm biến IR)**, 2 nút STM32 Blue Pill (`PA0–PA5`) nối chung trục bus RS-485 với Vietduino ESP32.
   - Ô sâu 7,5 cm nên đổi cảm biến IR cố định 2–5 cm sang loại chỉnh được **2–30 cm** (vặn ~7 cm); 2 cảm biến cách nhau 2,4 cm bắt đỗ lệch ngang.
 - **Slide 11 (Tài nguyên & 3 điểm khớp áp — HAY BỊ HỎI):**
-  - Loại Arduino Nano vì chỉ có 1 UART dùng chung cổng nạp USB; chọn **STM32 Blue Pill** (3 USART, 37 GPIO, chân PA chịu 5 V, TIM4+DMA lái WS2812).
+  - Loại Arduino Nano vì chỉ có 1 UART dùng chung cổng nạp USB; chọn **STM32 Blue Pill** (3 USART, 37 GPIO, PA8–PA15 chịu 5 V (PA0–PA7 thì không, nên cảm biến IR cấp 3,3 V), TIM4+DMA lái WS2812).
   - Tách **2 đường nguồn 5 V riêng** (đường 2 nuôi 2 servo SG90 dòng khởi động ~700 mA kèm tụ 470–1000 µF tránh sụt áp reset MCU).
   - Nêu gọn 3 chỗ lệch mức áp 5 V / 3,3 V: (1) MAX485→ESP32 dùng MAX3485 hoặc chia áp 1k/2k, (2) STM32→WS2812 dùng 74AHCT125 hoặc hạ nguồn LED còn ~4,5 V, (3) IR cổng→ESP32 cấp 3,3 V.
 
@@ -40,8 +40,8 @@ Tài liệu dùng chung cho 4 thành viên. Tổng thời lượng trình bày d
 - **Slide 14–15 (3 khoảng trống & SPEC bổ sung):** Chỉ ra 3 lỗ hổng làm cơ sở cải tiến B4: (1) kho chỉ chọn khu không chọn ô/không hàm chi phí, (2) **thiếu hàm mã hoá khung** nên nút không bao giờ trả lời được, (3) thiếu lọc nhiễu/trễ trạng thái.
 - **Slide 16 (Giao thức RS-485 & CRC-16):**
   - Đọc cấu trúc khung `7 + N` byte (`0xAA 0x55 | ADDR | CMD | LEN | PAYLOAD | CRC_LO | CRC_HI`), 115200 bps 8N1, kết cuối 120 Ω, quét 500 ms.
-  - Nêu 2 cơ chế nổi bật: khung `0x11` gửi kèm 3 bit màu đèn để trung tâm **tự gửi lại lệnh `0x02`** nếu khung đèn trước bị hỏng; và **watchdog 15 giây** tự bật đèn trắng mờ + loại 4 ô khỏi tính toán khi đứt bus.
-  - Chốt kết quả: `make test` đạt **16/16 PASS** cho `rs485_protocol` và `bus_node`, và chạy `./sim --bus` vét cạn mọi cách đảo 1–2 bit khung 11 byte bắt được **3916/3916 (100%)**.
+  - Nêu 2 cơ chế nổi bật: khung `0x11` gửi kèm 3 bit màu đèn để trung tâm **tự gửi lại lệnh `0x02`** nếu khung đèn trước bị hỏng; và **watchdog 15 giây** tự bật đèn trắng mờ + loại 3 ô của khu đó khỏi tính toán khi đứt bus.
+  - Chốt kết quả: `make test` đạt **16/16 PASS** cho `rs485_protocol` và `bus_node`, và chạy `./sim --bus` vét cạn mọi cách đảo 1–2 bit khung 10 byte bắt được **3240/3240 (100%)**.
 
 ### D. Phần 3 — Vũ Thành Lâm (Slide 17 – 23)
 - **Slide 17–19 (Chức năng & vòng lặp 500 ms):** Trình bày ngắn 4 nhóm đầu vào, 5 nhóm đầu ra và lưu đồ 5 bước của vòng lặp 500 ms (H.1).
@@ -55,8 +55,8 @@ Tài liệu dùng chung cho 4 thành viên. Tổng thời lượng trình bày d
   - Kế thừa bài báo *Geng & Cassandras (IEEE Trans. ITS 2013)* (có sẵn đối chứng G trùng với `backend/state.py` của kho `aymanmali`).
   - Rút gọn MILP thành hàm chi phí 4 thành phần chuẩn hoá `[0..1000]` nhân 1000 giữ số nguyên (`int32_t`, không float), trọng số mặc định `350/350/150/150`, kèm giữ chỗ `pg_reserve` 60 giây.
 - **Slide 30–31 (Kết quả mô phỏng & `--sweep` — ĐỈNH CAO ĂN ĐIỂM):**
-  - Chỉ vào **Hình H.8**: trên kịch bản cố định 30 xe, ParkPilot giảm **6,6%** quãng lái (41,8 vs 44,7 cm), giảm **8,3%** quãng đi bộ (27,7 vs 30,2 cm), **tổng giảm 7,3%** (69,5 vs 74,9 cm), lệch tải giữ nguyên 3 xe, chờ 0 giây. Trên **1000 kịch bản ngẫu nhiên** (`--random 1000`), ParkPilot thắng **934**, hoà **7**, thua **59** (cộng dồn giảm 2,5%) — chứng minh không phải ăn may kịch bản.
-  - Chỉ vào **Bảng `--sweep`**: **1771/1771 bộ trọng số đều thắng G** (từ -1,7% đến -7,9%), 46 bộ đạt tối ưu 69,0 cm/xe; bộ mặc định chỉ kém tối ưu +0,7% nhưng giữ lệch tải 3 xe. Nếu thầy hỏi về `w4`: mở `./sim --peak` cho thấy khi 5 xe tới dồn cách nhau 2 giây thì `w4` kích hoạt giúp giảm dồn tải nhánh.
+  - Chỉ vào kết quả mô phỏng **bãi 6 ô (30 xe)**: ParkPilot giảm **4,7%** quãng lái (44,8 vs 47,0 cm), giảm **1,7%** quãng đi bộ (30,5 vs 31,0 cm), **tổng giảm 3,5%** (75,3 vs 78,0 cm), giảm thời gian chờ từ 61 s xuống 54 s, lệch tải giữ nguyên 2 xe. Trên **1000 kịch bản ngẫu nhiên** (`--random 1000`), ParkPilot thắng **579**, hoà **163**, thua **258**.
+  - Chỉ vào **Bảng `--sweep`**: **1390/1771 bộ trọng số thắng G**, **262 bộ** đạt tối ưu 75,3 cm/xe — trong đó có ngay bộ mặc định `350/350/150/150` (**+0,0%** so với tốt nhất). Nếu thầy hỏi về `w4`: mở `./sim --peak`.
 - **Slide 32–34:** Tóm tắt phân công 4 thành viên, kho Git `park-pilot`, 4 gạch đầu dòng kết luận và mở phần hỏi đáp + demo trực tiếp trên máy.
 
 ---
@@ -69,11 +69,11 @@ Cả 4 bạn mở sẵn Terminal tại thư mục `ParkPilot/sim`:
 make demo                              # chạy trọn bộ 6 bước: 29 test + --bus + --fsm + 30 xe + --random 1000 + --sweep
 make test                              # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
 ./sim                                  # Minh: so sánh ParkPilot vs Đối chứng G (30 xe)
-./sim --random 1000                    # Minh: 1000 kịch bản ngẫu nhiên (thắng 934/1000)
+./sim --random 1000                    # Minh: 1000 kịch bản ngẫu nhiên (thắng 579 / hoà 163 / thua 258)
 ./sim --peak                           # Minh: kịch bản giờ cao điểm (thấy tác dụng của w4)
 ./sim --w1 700 --w2 100 --w3 100 --w4 100   # Minh: đổi trọng số trực tiếp theo yêu cầu của thầy
 ./sim --sweep                          # Minh: quét toàn bộ 1771 tổ hợp trọng số
-./sim --bus                            # Hy: khung hex RS-485 & vét cạn 3916 lỗi 1-2 bit
+./sim --bus                            # Hy: khung hex RS-485 (10 byte) & vét cạn 3240 lỗi 1-2 bit
 ./sim --fsm --noise 20                 # Lâm: 5 tình huống & 1000 lượt nhiễu 2% (lọc 3 vs 5 mẫu)
 ```
 

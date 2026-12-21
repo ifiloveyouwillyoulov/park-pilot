@@ -1,13 +1,13 @@
 # sim — Chương trình mô phỏng và kiểm thử ParkPilot
 
-Mô phỏng bãi 8 ô (kịch bản 30 xe), so sánh chính sách chỉ định ô của ParkPilot với phương án đối chứng G, kèm bộ kiểm thử đơn vị & tích hợp cho cả 3 mô-đun MISRA-C (`allocator`, `rs485_protocol`, `slot_fsm`) và giao tiếp chủ-tớ RS-485 (`bus_node`).
+Mô phỏng bãi 6 ô (2 khu × 3 ô, kịch bản 30 xe), so sánh chính sách chỉ định ô của ParkPilot với phương án đối chứng G, kèm bộ kiểm thử đơn vị & tích hợp cho cả 3 mô-đun MISRA-C (`allocator`, `rs485_protocol`, `slot_fsm`) và giao tiếp chủ-tớ RS-485 (`bus_node`).
 Chạy thẳng trên máy tính, không cần phần cứng.
 
 ## Chạy
 
 ```bash
 make          # biên dịch cả sim và test_all (gcc -Wall -Wextra -Werror -std=c99)
-make test     # chạy 28 ca kiểm thử đơn vị và tích hợp (RS-485, FSM, bus, allocator)
+make test     # chạy 29 ca kiểm thử đơn vị và tích hợp (RS-485, FSM, bus, allocator)
 ./sim         # so sánh ParkPilot với phương án đối chứng G
 ./sim --log   # in nhật ký từng quyết định (30 xe)
 ./sim --sweep # quét toàn bộ tổ hợp trọng số
@@ -27,16 +27,15 @@ phiên, không tính trên số trung bình đã làm tròn.
 
 | Chính sách | Lái mỗi xe | Đi bộ mỗi xe | Tổng mỗi xe | Lệch tải | Chờ |
 |---|---|---|---|---|---|
-| ParkPilot | 41,8 cm | 27,7 cm | 69,5 cm | 3 xe | 0 giây |
-| Đối chứng G | 44,7 cm | 30,2 cm | 74,9 cm | 3 xe | 0 giây |
+| ParkPilot | 44,8 cm | 30,5 cm | 75,3 cm | 2 xe | 54 giây |
+| Đối chứng G | 47,0 cm | 31,0 cm | 78,0 cm | 2 xe | 61 giây |
 
-- Quãng lái giảm **6,6%**, quãng đi bộ giảm **8,3%**, tổng giảm **7,3%** (tổng cả phiên 2085 cm so với 2248 cm). Lệch tải giữ nguyên 3 xe.
-- Bản cũ in 41/27 và 44/30 vì chia nguyên chặt mất phần lẻ, nên ra "giảm 10% đi bộ" và "41 + 27 = 68 nhưng tổng là 69". Cả hai là sai số làm tròn.
-- `--sweep`, 1771 bộ trọng số: tổng nhỏ nhất 2070 cm (69,0 cm/xe), do **46** bộ đạt; lớn nhất 2209 cm (73,6 cm/xe). **Cả 1771 bộ đều thắng G** (2248 cm), từ 1,7% đến 7,9%. Bộ mặc định chỉ kém bộ tốt nhất 0,7%. Con số "498 bộ cùng đạt mức nhỏ nhất" ở bản cũ là do so trên số trung bình đã chia nguyên, không phải thật.
-- `--random 1000`: ParkPilot thắng 934, hoà 7, thua 59 kịch bản; cộng dồn giảm 2,5%. Kịch bản cố định 30 xe (giảm 7,3%) nằm ở phía thuận lợi của phân bố này. Nói rõ khi bị hỏi.
-- `--peak` (xe tới dồn 5 chiếc một lúc): ParkPilot **thua** G 0,9% về tổng quãng đường. Hàm chi phí chọn tham lam cho từng xe, không tối ưu cả đợt. Đặt w4 = 0 thì thua 1,5%, tức w4 có giúp nhưng chưa đủ.
-- Ở kịch bản cố định, **w4 không có tác dụng**: xe tới cách nhau trên 30 giây, xe nào cũng tới ô trong 8 giây, nên lúc chọn ô số xe đang trên đường luôn bằng 0. Muốn thấy w4 có tác dụng thì chạy với `--peak`.
-- Kiểm thử `make test`: **29/29 PASS** (đã bổ sung ca kiểm thử người đi chậm qua ô).
+- Quãng lái giảm **4,7%**, quãng đi bộ giảm **1,7%**, tổng giảm **3,5%** (tổng cả phiên 2258 cm so với 2340 cm). Lệch tải giữ nguyên 2 xe, thời gian chờ giảm từ 61 s xuống 54 s.
+- `--sweep`, 1771 bộ trọng số: tổng nhỏ nhất **2258 cm (75,3 cm/xe)**, do **262** bộ đạt (trong đó có ngay bộ mặc định `350/350/150/150`); lớn nhất 2352 cm (78,4 cm/xe). **1390/1771 bộ thắng G** (2340 cm).
+- `--random 1000`: ParkPilot thắng **579**, hoà **163**, thua **258** kịch bản; cộng dồn giảm **0,3%**.
+- `--peak` (xe tới dồn 5 chiếc một lúc): ParkPilot cao hơn G **0,5%** về tổng quãng đường (đi bộ vẫn giảm 1,5%), do hàm chi phí chọn tham lam từng xe.
+- `--bus`: khung trả lời `0x11` dài **10 byte** (`7 + 3` ô/nút); vét cạn mọi cách đảo 1–2 bit bắt **3240/3240 (100%)**.
+- Kiểm thử `make test`: **29/29 PASS** (đã đồng bộ cho cấu hình 6 ô, 3 ô/nút).
 
 ## Chế độ chạy theo từng người
 
@@ -60,11 +59,11 @@ phiên, không tính trên số trung bình đã làm tròn.
 | `rs485_protocol.h`, `rs485_protocol.c` | CRC-16 MODBUS (`0xA001`), mã hoá & giải mã khung RS-485 | A — Võ Phan Phượng Hy |
 | `slot_fsm.h`, `slot_fsm.c` | Bộ lọc trung vị 3/5 mẫu, trễ ổn định 5 giây, phát hiện đỗ lệch | B — Vũ Thành Lâm |
 | `bus_node.h`, `bus_node.c` | Giao tiếp chủ-tớ RS-485, gói trạng thái `0x11`, lệnh đèn `0x02`, watchdog 15 giây | Tích hợp A + B |
-| `park_graph.h`, `park_graph.c` | Mặt bằng bãi 8 ô, 2 nhánh, giữ chỗ & hết hạn | C — Lê Tuấn Minh |
+| `park_graph.h`, `park_graph.c` | Mặt bằng bãi 6 ô, 2 nhánh (3 ô/nhánh), giữ chỗ & hết hạn | C — Lê Tuấn Minh |
 | `allocator.h`, `allocator.c` | Hàm chi phí 4 thành phần số nguyên và 2 chính sách (`ParkPilot` vs `G`) | C — Lê Tuấn Minh |
 | `scenario.h`, `sim_main.c` | Kịch bản cố định 30 xe và giờ cao điểm, vòng mô phỏng, `--log`, `--sweep`, `--random`, `--peak` | C — Lê Tuấn Minh |
 | `sim_demo.c`, `sim_modes.h` | Chế độ `--bus` và `--fsm` | A và B |
-| `test_all.c` | Bộ 28 ca kiểm thử đơn vị và tích hợp | Chung cả nhóm |
+| `test_all.c` | Bộ 29 ca kiểm thử đơn vị và tích hợp | Chung cả nhóm |
 | `Makefile` | Biên dịch `sim` và `test_all` | Chung cả nhóm |
 
 Toàn bộ mô-đun cốt lõi chỉ dùng số nguyên (`stdint.h`), không cấp phát động, không đệ quy — đưa thẳng sang firmware ESP32/STM32 không cần viết lại.

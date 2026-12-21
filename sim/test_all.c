@@ -137,7 +137,7 @@ static void test_bus_node(void)
     /* Trung tâm gửi CMD_POLL cho nút 1 */
     const uint16_t poll_len = spg_encode_frame(wire, (uint16_t)sizeof(wire), 1U, CMD_POLL, NULL, 0U);
     const uint16_t rep_len  = node_on_frame(&n1, wire, poll_len, reply, (uint16_t)sizeof(reply), 1000U);
-    CHECK("Nut 1 tra loi khung CMD_STATUS hop le", rep_len == (4U + SPG_FRAME_OVERHEAD));
+    CHECK("Nut 1 tra loi khung CMD_STATUS hop le", rep_len == (SLOT_PER_NODE + SPG_FRAME_OVERHEAD));
 
     const spg_status_t st = master_on_reply(&m, &g, 0U, reply, rep_len, 1000U);
     CHECK("Trung tam giai ma phan hoi thanh cong", st == SPG_OK);
@@ -159,8 +159,8 @@ static void test_bus_node(void)
     node_watchdog(&n1, 17000U);
     master_watchdog(&m, &g, 17000U);
     CHECK("Dut bus > 15 giay: nut tu chuyen den sang trang mo (LED_DIM_WHITE)",
-          (n1.led[0] == LED_DIM_WHITE) && (n1.led[3] == LED_DIM_WHITE));
-    CHECK("Dut bus > 15 giay: trung tam danh dau 4 o nut 1 la SLOT_OFFLINE va bo cho giu",
+          (n1.led[0] == LED_DIM_WHITE) && (n1.led[SLOT_PER_NODE - 1U] == LED_DIM_WHITE));
+    CHECK("Dut bus > 15 giay: trung tam danh dau 3 o nut 1 la SLOT_OFFLINE va bo cho giu",
           (m.online[0] == 0U) && (g.state[0] == SLOT_OFFLINE) && (g.branch_load[0] == 0));
 }
 
@@ -173,10 +173,10 @@ static void test_allocator(void)
     pg_init(&g);
     const weights_t w = { 350, 350, 150, 150 };
 
-    /* Kiểm tra tính tay alloc_cost cho ô 2: d_drive=33/80=412, d_walk=24/52=461, hard=0, load=0
-     * cost = (350*412 + 350*461) / 1000 = (144200 + 161350) / 1000 = 305 */
+    /* Kiểm tra tính tay alloc_cost cho ô 2: d_drive=38/78=487, d_walk=18/48=375, hard=0, load=0
+     * cost = (350*487 + 350*375) / 1000 = (170450 + 131250) / 1000 = 301 */
     const int32_t c2 = alloc_cost(&g, &w, 2U);
-    CHECK("alloc_cost(o 2) khop phep tinh so nguyen (305)", c2 == 305);
+    CHECK("alloc_cost(o 2) khop phep tinh so nguyen (301)", c2 == 301);
 
     /* Khi bãi trống hoàn toàn:
      * Đối chứng G lấy ô đầu tiên nhánh 0 -> ô 0 (dù ô 0 sát cột, đi bộ xa)

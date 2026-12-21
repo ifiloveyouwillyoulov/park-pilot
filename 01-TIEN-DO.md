@@ -17,10 +17,91 @@ Ghi theo ngày, mới nhất ở trên.
 | Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ | Đủ 4 thành viên, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), đã gỡ sạch câu chữ giữa kỳ / chưa xong phần cứng |
 | Slide (`.pptx`) | Xong (34 trang, chuẩn HUST) | Chia 4 khối theo người trình bày, nhãn trắng trong thanh Navy trên cùng, đã sửa tràn chữ qua soi Canva |
 | Bản `.pdf` báo cáo & slide | Cũ (từ 14/12) | Cần xuất lại từ `.docx` và `.pptx` mới nếu dùng PDF (Teams yêu cầu nộp `.docx` và `.pptx`) |
-| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% giai đoạn thiết kế | 3 mô-đun MISRA-C + bus RS-485 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3916/3916 CRC, thắng 934/1000 kịch bản ngẫu nhiên |
+| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun MISRA-C + bus RS-485 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường (bộ mặc định đạt tối ưu) |
+| Firmware phần cứng (`firmware/`) | Đã dựng PlatformIO (bản 6 ô), build sạch cả 3 bản | `esp32_master` + `node_a`/`node_b` (STM32F `PA0–PA5`), dùng chung mã lõi `sim/`; đã có driver WS2812 TIM4 + DMA trên `PB6` (21/12), chưa thử với thanh đèn thật |
+| Nạp thử phần cứng | Xong phần nạp, còn phần lắp | **Đã nạp cả 3 bo (21/12): ESP32 `esp32_master`, bo A `node_a`, bo B `node_b`.** Bus ESP32 ↔ từng nút (nối thẳng UART, 1 nút một lúc) chạy đúng. Bo 64 KB cũ hỏng PA10, để dự phòng. Còn: MAX3485 để nối 2 nút cùng lúc, cảm biến IR, WS2812, servo, màn hình |
 | Kho Git | Đã tạo & đồng bộ GitHub | https://github.com/ifiloveyouwillyoulov/park-pilot (cần mời 3 thành viên làm Collaborator) |
-| Đặt hàng linh kiện | Chưa bắt đầu | Nằm trên đường tới hạn cho giai đoạn lắp ráp vật lý |
+| Đặt hàng linh kiện | Đã có một phần | Có Vietduino ESP32, Blue Pill, ST-Link V2. Còn thiếu cảm biến, MAX485/MAX3485, WS2812, servo, VL53L0X, màn hình, mạch USB-UART |
 | Lắp ráp mô hình | Chưa bắt đầu | Phụ thuộc đặt hàng |
+
+## 21/12/2026 (nạp xong cả 3 bo, bus ESP32 ↔ từng nút chạy đúng)
+
+**Danh sách bo sau ngày 21/12:**
+
+| Nhãn | Flash | Code đã nạp | Thử bus với ESP32 | Ghi chú |
+|---|---|---|---|---|
+| **A** | 128 KB | `node_a` (địa chỉ 1) | ✅ `nut 1 ONLINE FFF` | Bo mới, thay cho bo 64 KB |
+| **B** | 128 KB | `node_b` (địa chỉ 2) | ✅ `nut 2 ONLINE FFF` | |
+| Dự phòng | 64 KB | `node_a` (bản cũ) | ❌ PA10 không nhận được byte nào | Chưa rõ do dây hay chân hỏng; không lắp vào mô hình |
+| ESP32 | (chưa đọc) | `esp32_master` | ✅ hỏi vòng, đặt đèn, báo mất nút đều đúng | Vietduino, CH340, MAC `8C:94:DF:6D:90:D4` |
+
+- 2 bo A và B **trông giống hệt nhau** và đều là chip clone: thanh ghi UID (`0x1FFFF7E8`) đọc ra toàn 0, nên không phân biệt được bằng số hiệu chip. **Phải dán nhãn A/B lên bo** để không lẫn.
+- Lẫn bo thì cắm ST-Link và đọc byte địa chỉ nút (`g_node`, ở `0x20000258` trong bản build hiện tại): `01` là A, `02` là B.
+
+**Chi tiết:**
+
+
+- Mac nhận bo qua chip CH340 (`/dev/cu.usbserial-120`). esptool đọc được: **ESP32-D0WD-V3 rev 3.1**, 2 nhân, 240 MHz, thạch anh 40 MHz, MAC `8C:94:DF:6D:90:D4`.
+- `pio run -e esp32_master -t upload`: SUCCESS, hash verified.
+- Log khởi động qua cổng nối tiếp đúng như thiết kế:
+  - in lý do khởi động (POWERON) và thông tin chip;
+  - không thấy màn hình I2C, không thấy VL53L0X (đúng, vì chưa cắm), nên chỉ in ra cổng nối tiếp và tắt dẫn đỗ;
+  - MQTT tắt vì chưa có `secrets.h`;
+  - hỏi vòng bus đều, ~40,5 ms/chu kỳ (2 nút × 20 ms chờ, vì chưa có nút nào trả lời), bộ đếm lỗi tăng đều;
+  - **sau 15 s báo `nut 1 MAT LIEN LAC`, `nut 2 MAT LIEN LAC`**, 6 ô chuyển `X`: cơ chế phát hiện mất nút chạy đúng;
+  - heap ổn định 344888 byte, không rò bộ nhớ.
+- Sửa nhỏ: log in MAC bị ngược thứ tự byte, đã sửa cho khớp esptool.
+- **STM32F Khu B: đã nạp `node_b`.**
+  - `st-info --probe`: STM32F1xx_MD, chipid `0x410`, bo này báo 128 KB flash (Khu A là 64 KB; cả 2 đều đủ vì chương trình ~16 KB), 3254 mV.
+  - `pio run -e node_b -t upload`: Programming Finished, **Verified OK**.
+  - Đọc RAM qua SWD lúc đang chạy: `uwTick` tăng đều; **địa chỉ nút = 2**; 3 ô *trống*, cửa sổ lọc 3; trước 15 s đèn tắt, sau 15 s không nghe ESP32 thì đèn 3 ô chuyển *trắng mờ* (đúng thiết kế); PC13 nháy nhanh.
+- **Thử bus thật lần đầu: ESP32 ↔ STM32 Khu B, nối thẳng UART 3,3 V** (GPIO17→PA10, GPIO16←PA9, GND chung; STM32 lấy nguồn từ ST-Link, chưa qua MAX3485).
+  - Chu kỳ hỏi vòng giảm từ ~40,5 ms xuống **~22,5 ms**: nút 2 trả lời trong ~2,5 ms, chỉ còn nút 1 (chưa nối) chờ hết 20 ms.
+  - Sau 15 s: **`nut 1 OFFLINE XXX | nut 2 ONLINE FFF`**. Chỉ nút 1 bị báo mất, bộ đếm lỗi tăng 1 lần/chu kỳ (chỉ do nút 1).
+  - Phía STM32 (đọc RAM qua SWD): khung gần nhất nhận cách đây ~350 ms (< 500 ms chu kỳ hỏi); đèn 3 ô = `LED_GREEN` (ô trống) theo lệnh `SET_LED` của ESP32, không còn trắng mờ.
+  - Kết luận: khung, CRC16, hỏi vòng, lệnh đặt đèn và cơ chế mất liên lạc **chạy đúng trên phần cứng thật**, khớp với mô phỏng.
+- **Thử bus ESP32 ↔ Khu A:**
+  - Bo Khu A cũ (64 KB) **không nhận được byte nào trên PA10**: sau 30 s, `last_rx` = 0, USART1 không có RXNE, không có lỗi FE/NE/ORE; cấu hình USART1 (115200, TE/RE) và chân PA9/PA10 đều đúng. Chưa rõ do dây hay chân PA10 của bo hỏng. **Đã thay bằng một Blue Pill mới (128 KB)** và để bo cũ riêng ra.
+  - Bo Khu A mới: nạp `node_a`, Verified OK. Kết quả ngược đúng với Khu B: **`nut 1 ONLINE FFF | nut 2 OFFLINE XXX`**, chu kỳ ~22,5 ms; phía STM32 nhận khung đều (gần nhất cách ~380 ms), đèn 3 ô xanh theo lệnh ESP32.
+  - **Kết luận: cả 2 nút đều giao tiếp được với ESP32 (thử từng nút một, nối thẳng UART).**
+- **Driver WS2812 (TIM4 + DMA1 kênh 7, PB6)**: viết xong, nạp bo A. Đọc thanh ghi qua SWD: TIM4 chạy PWM 800 kHz (ARR = 89), độ rộng bit 0/1 = 29/58 nhịp (0,40/0,80 µs), DMA chép xong 195 phần tử vào `TIM4->CCR1`, bộ đệm đúng mã GRB (ô 1 xanh = G 40), gửi lại 1 khung/giây. Chưa có thanh đèn thật để xem màu.
+- Nạp `node_b` bản có driver WS2812 cho 1 bo 128 KB (trước đó đang chạy `node_a` bản cũ, chưa rõ là bo nào trong số đã dùng). Kiểm tra: địa chỉ 2, TIM4/DMA đúng, 1 khung/giây. **Dán nhãn B cho bo này.** Nếu còn bo nào khác đang mang `node_b` bản cũ (địa chỉ 2) thì không nối chung bus, nạp lại hoặc để dự phòng.
+- Việc tiếp theo: mua MAX3485 để nối cả 2 nút cùng lúc (nối thẳng UART chỉ được 1 nút, vì 2 chân PA9 sẽ đè nhau); gắn 2 cảm biến IR (cấp 3,3 V) vào PA0/PA1 bo A để thử ô 0.
+
+## 20/12/2026 (nạp thử phần cứng: STM32F Khu A chạy, ESP32 chưa nhận USB)
+
+- **Dựng project PlatformIO `firmware/`** dùng chung 5 mô-đun lõi trong `sim/` qua `add_core.py` (không chép mã). 3 môi trường: `esp32_master`, `node_a` (địa chỉ 1), `node_b` (địa chỉ 2). Build sạch, không cảnh báo trong mã của nhóm.
+- **Firmware ESP32 viết đủ theo báo cáo Chương 2 và 4:**
+  - Chủ bus RS-485, quét 500 ms, watchdog 15 s.
+  - Chỉ định ô theo hàm chi phí, giữ chỗ 60 s, servo cổng vào và cổng ra, mũi tên nút giao.
+  - Biển cổng tự nhận LCD 16x2 hoặc OLED SSD1306.
+  - Dẫn dừng 3 vùng bằng VL53L0X.
+  - MQTT JSON gửi khi có thay đổi, cảnh báo đỗ lệch hoặc mất nút, Last Will `parkpilot/online`.
+  - Lệnh `i`/`o`/`s` trên cổng nối tiếp để giả xe khi chưa lắp cảm biến.
+- **Cách biết bo còn sống:**
+  - ESP32: đèn nhịp tim 1 Hz, task watchdog 8 s, in lý do khởi động lại (`BROWNOUT`, `TASK_WDT`...), nhật ký mỗi 5 s.
+  - Blue Pill: đèn PC13 nháy 1 Hz khi bình thường, 5 Hz khi quá 15 s không nghe ESP32 hỏi, IWDG 4 s.
+- **STM32F Khu A: đã nạp `node_a` qua ST-Link V2, `Verified OK`.**
+  - `st-info --probe`: STM32F1xx Medium-density, chip ID `0x410`, 64 KB flash, 20 KB SRAM, 3,24 V.
+  - Đọc RAM qua SWD lúc đang chạy: `uwTick` tăng đều (vòng lặp không treo); địa chỉ nút = 1; 3 ô *trống*, cửa sổ lọc 3; đèn 3 ô = *trắng mờ* (đúng, vì chưa có ESP32); PC13 nháy nhanh.
+  - Chưa thử: cảm biến hồng ngoại thật, trả lời khung trên bus, WS2812.
+- **ESP32 Vietduino (cổng USB-C): chưa nạp được** (21/12: đã nhận USB và nạp xong, xem mục trên).
+  - Đèn nguồn đỏ sáng, nhưng Mac không thấy thiết bị USB nào, kể cả khi cắm qua hub mà ST-Link chạy được. Windows báo "USB device not recognized".
+  - Kết luận tạm: đường USB trên bo có vấn đề (chip USB-serial hoặc dây D+/D− của cổng USB-C), chip ESP32 có thể vẫn tốt.
+  - Hướng xử lý: thử cáp A→C đã chắc truyền dữ liệu, cắm cả 2 chiều. Nếu vẫn lỗi thì nạp qua mạch USB-UART rời (TX→GPIO3, RX→GPIO1, giữ BOOT), hoặc đổi bo.
+- **Phát hiện sai sót trong tài liệu:** `03-PHAN-CUNG.md` ghi "chân PA chịu 5 V". Theo datasheet STM32F103, **PA0–PA7 không chịu được 5 V** (chỉ PA8–PA15 chịu được). Đã sửa mục 6: mô-đun hồng ngoại nối vào nút STM32 cũng phải cấp 3,3 V.
+
+## 20/12/2026 (chốt quy mô 6 ô: 2 khu × 3 ô & đồng bộ sơ đồ chân / code / firmware)
+
+- **Chốt mặt bằng 6 ô đỗ xe (Khu A: Ô 0–2, Khu B: Ô 3–5):** giảm từ 8 ô (16 IR) xuống **6 ô (12 cảm biến IR, 6 cái/khu)** cho giai đoạn lắp ráp mô hình thật.
+- **Cập nhật sơ đồ chân & đấu dây bus RS-485 (`03-PHAN-CUNG.md`):**
+  - Trục bus chung `A–A–A`, `B–B–B`, `GND` nối song song **STM32F Khu A (`addr=1`) ↔ ESP32 (chủ bus) ↔ STM32F Khu B (`addr=2`)**, 2 điện trở kết cuối `120 Ω` đặt ở 2 đầu mút xa nhất (Khu A và Khu B, không gắn ở ESP32).
+  - Mỗi nút STM32F dùng `PA0–PA5` cho 6 cảm biến IR (`PA6–PA7` dự phòng), `PA9/PA10/PA8` nối `DI/RO/DE+RE` của MAX485, `PB6` qua `74AHCT125` tới WS2812.
+  - Phía ESP32 dùng `GPIO17/16/4` nối `DI/RO/DE+RE` của `MAX3485` (3,3 V) hoặc `MAX485` (5 V + chia áp `1 kΩ / 2 kΩ` trên `RO`).
+- **Đồng bộ mã nguồn lõi `sim/` và `firmware/`:**
+  - Cập nhật `N_SLOT = 6U`, `SLOT_PER_NODE = 3U`, `load_max = 3`, bảng khoảng cách 6 ô trong `sim/park_graph.c` (`D_DRIVE = {18, 28, 38, 54, 66, 78}`, `D_WALK = {44, 30, 18, 16, 30, 48}`), cập nhật `SENSOR_PIN` (`PA0–PA5`) trong `firmware/src/bluepill_node/main.cpp`.
+  - Biên dịch sạch `-Wall -Wextra -Werror -std=c99`, `make test` đạt **29/29 PASS**; `--bus` bắt **3240/3240 (100%)** lỗi 1–2 bit trên khung 10 byte; kịch bản 30 xe giảm **4,7%** quãng lái, **1,7%** đi bộ, **3,5%** tổng quãng đường (`75,3` vs `78,0 cm/xe`), bộ mặc định `350/350/150/150` đạt đúng mức tối ưu toàn cục (`1390/1771` bộ thắng G).
+  - Đã vẽ lại `sim/sim_chart.png` cùng 5 hình minh họa liên quan (Hình 1, 2, 3, 5, 6) và đồng bộ 100% số liệu/hình ảnh bản 6 ô vào `Bao-cao-ParkPilot-Nhom17.docx` và `Slide-ParkPilot-Nhom17.pptx`.
 
 ## 15/12/2026 (cập nhật hoàn thiện báo cáo & trau chuốt thẩm mỹ slide)
 
