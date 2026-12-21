@@ -15,10 +15,10 @@ Bài tập lớn học phần **Hệ thống nhúng và thiết kế giao tiếp
 
 | STT | Họ và tên | MSSV | Vai trò | Phạm vi phụ trách & tệp mã nguồn |
 |---|---|---|---|---|
-| 1 | **Lê Tuấn Minh** *(Nhóm trưởng)* | `202414936` | Vai trò C — Thuật toán điều phối & tích hợp | Kiến trúc hệ thống, đồ thị bãi, hàm chi phí 4 thành phần (`sim/park_graph.c`, `sim/allocator.c`, `sim/sim_main.c`), quản lý kho Git |
-| 2 | **Võ Phan Phượng Hy** | `202414919` | Vai trò A — Truyền thông | Bus RS-485 nửa song công, khung truyền, CRC-16 MODBUS & watchdog 15 giây (`sim/rs485_protocol.c`, `sim/bus_node.c`) |
-| 3 | **Vũ Thành Lâm** | `202414929` | Vai trò B — Cảm biến & lớp lõi | Chỉ tiêu SPEC, máy trạng thái ô đỗ, bộ lọc trung vị 3/5 mẫu, trễ ổn định 5 giây, MISRA-C (`sim/slot_fsm.c`, `sim/test_all.c`) |
-| 4 | **Trần Minh Hiệp** | `202414909` | Vai trò D — Phần cứng & mô hình | Khảo sát thị trường, bảng vật tư, sơ đồ nối dây ESP32/STM32, nguồn & 3 điểm khớp mức áp (`03-PHAN-CUNG.md`) |
+| 1 | **Lê Tuấn Minh** *(Nhóm trưởng)* | `202414936` | Vai trò C — Thuật toán điều phối & tích hợp | Kiến trúc hệ thống, đồ thị bãi, hàm chi phí 4 thành phần (`sim/park_graph.c`, `sim/allocator.c`, `sim/sim_main.c`, `firmware/src/esp32_master/gate.cpp`), quản lý kho Git |
+| 2 | **Võ Phan Phượng Hy** | `202414919` | Vai trò A — Truyền thông | Bus RS-485 nửa song công, khung truyền, CRC-16 MODBUS & watchdog 15 giây (`sim/rs485_protocol.c`, `sim/bus_node.c`, `firmware/src/esp32_master/bus_master.cpp`) |
+| 3 | **Vũ Thành Lâm** | `202414929` | Vai trò B — Cảm biến & lớp lõi | Chỉ tiêu SPEC, máy trạng thái ô đỗ, bộ lọc trung vị 3/5 mẫu, trễ ổn định 2s/5s, MISRA-C, driver WS2812 & dẫn dừng (`sim/slot_fsm.c`, `sim/test_all.c`, `firmware/src/bluepill_node/`, `firmware/src/esp32_master/guide.cpp`) |
+| 4 | **Trần Minh Hiệp** | `202414909` | Vai trò D — Phần cứng & mô hình | Khảo sát thị trường, bảng vật tư, sơ đồ nối dây ESP32/STM32, nguồn & 3 điểm khớp mức áp, hiển thị & MQTT (`03-PHAN-CUNG.md`, `firmware/src/esp32_master/display.cpp`, `telemetry.cpp`) |
 
 ## Tổng quan đề tài
 
@@ -32,19 +32,43 @@ Bãi đỗ xe tự biết ô nào trống bằng cảm biến tại từng ô (2
 
 ![So sánh kết quả mô phỏng ParkPilot và Đối chứng G](sim/sim_chart.png)
 
-## Tiến độ phần cứng (cập nhật 21/12/2026)
+## Tiến trình dự án (cập nhật 21/12/2026)
+
+### 1. Tổng quan các giai đoạn
+
+| Giai đoạn | Hạng mục | Trạng thái | Kết quả đạt được |
+|---|---|---|---|
+| 1 | Khảo sát & chốt chỉ tiêu SPEC | ✅ Hoàn thành | 9 sản phẩm thương mại, 3 bài báo (chính: Geng & Cassandras 2013), 2 kho GitHub, 12 ngưỡng kỹ thuật |
+| 2 | Thiết kế kiến trúc & mã lõi C99/MISRA-C (`sim/`) | ✅ Hoàn thành | Kiến trúc 4 tầng / 7 mô-đun, quy mô 6 ô (2 khu × 3 ô), **29/29 test PASS**, giảm 3,5% tổng quãng đường |
+| 3 | Báo cáo cuối kỳ & Slide thuyết trình | ✅ Hoàn thành | Báo cáo Word 8 chương (có Mục 7.7 + Hình 8), Slide PowerPoint 34 trang & bản Canva đồng bộ bản 6 ô |
+| 4 | Firmware PlatformIO (`firmware/`) | ✅ Hoàn thành | 3 môi trường (`esp32_master`, `node_a`, `node_b`) dùng chung trực tiếp mã lõi `sim/`, có driver WS2812 TIM4+DMA |
+| 5 | Nạp mạch & kiểm chứng giao tiếp trên bo thật | ✅ Hoàn thành | Đã nạp cả 3 bo (1 ESP32 + 2 STM32 128 KB), nối thử UART 3,3 V từng nút lên `ONLINE` (~22,5 ms), kiểm tra PWM WS2812 qua SWD |
+| 6 | Đấu ngoại vi, bus RS-485 đa nút & dựng sàn mô hình | 🔄 Đang thực hiện | Chờ lắp MAX3485/MAX485, 12 cảm biến IR ô + 2 IR cổng, thanh WS2812, servo SG90, VL53L0X, màn hình I2C |
+
+### 2. Trạng thái phần cứng chi tiết
 
 | Hạng mục | Trạng thái | Kết quả kiểm chứng |
 |---|---|---|
-| ESP32 bộ trung tâm (`esp32_master`) | ✅ Đã nạp, chạy | Hỏi vòng bus 500 ms, báo mất nút sau 15 s, heap ổn định; chưa nối màn hình, VL53L0X, servo, MQTT |
-| STM32 nút Khu A (`node_a`, địa chỉ 1) | ✅ Đã nạp, chạy | Đọc RAM qua SWD: địa chỉ 1, 3 ô trống, PC13 nháy, IWDG 4 s |
-| STM32 nút Khu B (`node_b`, địa chỉ 2) | ✅ Đã nạp, chạy | Đọc RAM qua SWD: địa chỉ 2, 3 ô trống, PC13 nháy |
-| Bus ESP32 ↔ từng nút (nối thẳng UART 3,3 V) | ✅ Chạy đúng | Nút được nối chuyển `ONLINE`, nút còn lại `OFFLINE`; chu kỳ hỏi ~22,5 ms, nút nhận khung đều và đặt đèn theo lệnh `SET_LED` |
-| Driver WS2812 (PB6, TIM4 + DMA1 kênh 7) | ✅ Viết xong, kiểm tra thanh ghi | 800 kHz, bit 0/1 = 0,40/0,80 µs, DMA gửi trọn khung 8 bóng; chưa thử với thanh đèn thật |
-| Bus 2 nút cùng lúc qua MAX3485 | ⏳ Chờ linh kiện | — |
-| Cảm biến IR, WS2812, servo, VL53L0X, màn hình | ⏳ Chờ linh kiện | IR phải cấp 3,3 V (PA0–PA7 của STM32 không chịu 5 V) |
+| ESP32 bộ trung tâm (`esp32_master`) | ✅ Đã nạp, chạy | Vietduino CH340 (`8C:94:DF:6D:90:D4`); hỏi vòng bus 500 ms, báo mất nút sau 15 s, heap ổn định (344888 byte), hỗ trợ lệnh giả xe `i`/`o`/`s`/`r` qua Serial |
+| STM32 nút Khu A (`node_a`, địa chỉ 1) | ✅ Đã nạp, chạy | Blue Pill 128 KB (nhãn **A**); đọc RAM qua SWD: địa chỉ 1, 3 ô trống, PC13 nháy 1 Hz / 5 Hz, IWDG 4 s |
+| STM32 nút Khu B (`node_b`, địa chỉ 2) | ✅ Đã nạp, chạy | Blue Pill 128 KB (nhãn **B**); đọc RAM qua SWD: địa chỉ 2, 3 ô trống, PC13 nháy, IWDG 4 s |
+| Bus ESP32 ↔ từng nút (nối thẳng UART 3,3 V) | ✅ Chạy đúng | Nút được nối chuyển `ONLINE FFF`, nút kia `OFFLINE XXX`; chu kỳ hỏi ~22,5 ms, nút nhận khung đều và đổi màu theo lệnh `SET_LED` |
+| Driver WS2812 (`PB6`, TIM4 + DMA1 kênh 7) | ✅ Viết xong, kiểm tra thanh ghi | PWM 800 kHz (`ARR=89`), bit 0/1 = 0,40/0,80 µs (`29/58` nhịp), DMA gửi trọn khung 8 bóng (2 bóng/ô + 1 bóng ngăn), làm tươi 1 Hz |
+| Bus 2 nút cùng lúc qua MAX3485 / MAX485 | ⏳ Chờ linh kiện | Có sẵn cờ `-DBUS_TX_OPEN_DRAIN=1` trong `firmware/platformio.ini` nếu muốn thử gộp 2 nút tạm khi chưa có MAX3485 |
+| Cảm biến IR, WS2812 thật, servo, VL53L0X, màn hình | ⏳ Chờ linh kiện | **Lưu ý an toàn:** cảm biến IR nối vào `PA0–PA5` của STM32 **bắt buộc cấp 3,3 V** (chỉ `PA8–PA15` mới chịu 5 V) |
 
-Chi tiết từng ngày ở `01-TIEN-DO.md`, việc còn lại ở `04-VIEC-CON-LAI.md`, cách nạp và kiểm tra ở `firmware/README.md`.
+> **Lưu ý phần cứng khi làm tiếp:** Hai bo Blue Pill 128 KB (A và B) là chip clone có thanh ghi UID đọc ra toàn `0`, cần giữ nhãn dán **A / B** trên bo (nếu lẫn có thể đọc byte đầu của `g_node` qua ST-Link: `01` = Khu A, `02` = Khu B). Bo Blue Pill 64 KB cũ bị lỗi chân nhận `PA10`, để riêng làm dự phòng.
+
+### 3. Việc cần làm tiếp (Checklist bàn giao)
+
+- [ ] **Đấu bus RS-485 cả 2 nút cùng lúc:** Dùng `MAX3485` (3,3 V) cho ESP32 (`GPIO17/16/4`) và 2 module `MAX485` cho 2 nút STM32 (`PA9/PA10/PA8`), nối chung `GND`, gắn đúng 2 điện trở kết cuối `120 Ω` tại 2 đầu dây (Khu A và Khu B).
+- [ ] **Thử cảm biến hồng ngoại IR trên nút STM32:** Cấp **3,3 V** cho module IR, nối thử 1 cảm biến vào `PA0` của nút A để kiểm tra mức tích cực (`SENSOR_ACTIVE_LOW` trong `firmware/src/bluepill_node/main.cpp`) và vặn biến trở phát hiện ở ~7 cm, sau đó nhân rộng ra 12 cảm biến (`PA0–PA5` mỗi nút).
+- [ ] **Thử thanh đèn WS2812 8 bóng thật:** Đấu `PB6` qua đệm nâng mức `74AHCT125` (5 V) + tụ `1000 µF` vào chân `DIN` của thanh đèn, kiểm tra 5 trạng thái màu (xanh, xanh nháy 2 Hz, đỏ, vàng, trắng mờ).
+- [ ] **Đấu cụm ngoại vi trên ESP32:** Màn hình I2C (LCD 16x2 hoặc OLED SSD1306) + cảm biến `VL53L0X` trên `GPIO21/22`; 2 cảm biến IR cổng (`GPIO23/25`); 2 servo `SG90` (`GPIO18/19`) cấp từ **đường nguồn 5 V tách riêng**.
+- [ ] **Chốt các chân GPIO đang đánh dấu `GIẢ ĐỊNH`:** Kiểm tra thực tế đèn mũi tên (`GPIO26/27/32`) và đèn dẫn dừng 3 vùng (`GPIO33/13/14`) trong `firmware/src/esp32_master/config.h`, sau đó cập nhật chính thức vào Mục 3 của `03-PHAN-CUNG.md`.
+- [ ] **Bật MQTT & lắp mô hình 1:64:** Tạo `firmware/src/esp32_master/secrets.h` từ `secrets.example.h` để kiểm tra bản tin JSON MQTT, hoàn thiện sàn mô hình 6 ô và đo kiểm thực nghiệm.
+
+Chi tiết nhật ký từng ngày ở `01-TIEN-DO.md`, kế hoạch ở `02-KE-HOACH.md`, việc còn lại & câu hỏi phản biện ở `04-VIEC-CON-LAI.md`, hướng dẫn nạp & chẩn đoán mạch ở `firmware/README.md`.
 
 ## Nạp firmware (PlatformIO)
 

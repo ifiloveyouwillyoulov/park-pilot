@@ -1,13 +1,42 @@
-# Việc còn lại trước buổi bảo vệ 16/12
+# Việc còn lại & Cẩm nang bàn giao / bảo vệ (cập nhật 21/12/2026)
 
-Thầy yêu cầu nộp file word và power point lên Teams trước buổi học 16/12.
-Hạn nhắn thầy xin xung phong: 19:00 ngày 15/12, nhắn qua chat Teams, nội dung
-gồm tên lớp và tên nhóm.
+Tài liệu tổng hợp danh sách việc phần cứng còn lại để các thành viên trong nhóm kéo Git về làm tiếp, kèm bảng phân công trình bày, đối chiếu tiêu chí đánh giá và câu hỏi phản biện.
 
-Xung phong được cộng điểm nếu trình bày tốt, không bị trừ nếu chưa hoàn thiện
-100 phần trăm. Nhóm đang mạnh thiết kế, yếu phần cứng, nên điều khoản này có lợi.
+## 1. Checklist phần cứng & tích hợp (cập nhật 21/12/2026)
 
-## Phân công trình bày
+### Đã hoàn thành
+1. [x] Khởi tạo kho Git `park-pilot` và đồng bộ toàn bộ mã nguồn, báo cáo, slide, firmware lên nhánh `main` tại https://github.com/ifiloveyouwillyoulov/park-pilot.
+2. [x] Hoàn thiện mã lõi C99 chuẩn MISRA-C + giao tiếp chủ–tớ RS-485 trong `sim/` (quy mô 6 ô: 2 khu × 3 ô), biên dịch sạch `-Wall -Wextra -Werror -std=c99`, đạt **29/29 PASS** (`make test`), đầy đủ chế độ `--bus`, `--fsm`, `--random`, `--peak`, `--sweep` và `make demo`.
+3. [x] Hoàn thiện báo cáo Word (`Bao-cao-ParkPilot-Nhom17.docx`) và bộ Slide (`Slide-ParkPilot-Nhom17.pptx` 34 trang + `Slide-ParkPilot-Nhom17-Canva.pptx`/`.pdf`) đồng bộ 100% sang số liệu bản 6 ô.
+4. [x] Dựng project PlatformIO `firmware/` dùng chung trực tiếp 5 mô-đun lõi từ `sim/`, build sạch cả 3 môi trường (`esp32_master`, `node_a`, `node_b`).
+5. [x] Nạp thành công cả 3 mạch thật: **Vietduino ESP32** (`esp32_master`), **STM32 Blue Pill Khu A** (`node_a`, địa chỉ 1, 128 KB) và **STM32 Blue Pill Khu B** (`node_b`, địa chỉ 2, 128 KB). *(Bo 64 KB cũ lỗi chân nhận `PA10` đã tách riêng làm dự phòng).*
+6. [x] Kiểm chứng giao tiếp bus thật giữa ESP32 và từng nút STM32 (nối thẳng UART 3,3 V): nút được nối lên `ONLINE FFF`, chu kỳ quét ~22,5 ms, nhận lệnh `SET_LED` đổi màu đúng; nút tháo ra sau 15 s chuyển `OFFLINE XXX` đúng thiết kế watchdog.
+7. [x] Viết và nạp driver WS2812 trên `PB6` (TIM4 + DMA1 kênh 7) cho cả `node_a` và `node_b`; kiểm tra thanh ghi qua SWD xác nhận đúng PWM 800 kHz (`ARR=89`, bit 0/1 = `29/58` nhịp), DMA truyền đủ khung 8 bóng (2 bóng/ô + 1 bóng vạch ngăn), làm tươi 1 khung/giây.
+
+### Việc cần làm tiếp (cho thành viên nhận bàn giao)
+1. [ ] **Đấu bus RS-485 chạy song song cả 2 nút cùng lúc:**
+   - Lắp `MAX3485` (3,3 V) cho ESP32 (`GPIO17`→DI, `GPIO16`←RO, `GPIO4`→DE+RE) và 2 module `MAX485` cho 2 nút STM32 (`PA9`→DI, `PA10`←RO, `PA8`→DE+RE), nối chung `GND`, đặt 2 trở kết cuối `120 Ω` ở 2 đầu mút bus (Khu A và Khu B).
+   - *Mẹo thử tạm khi chưa có MAX3485:* đặt `-DBUS_TX_OPEN_DRAIN=1` trong `firmware/platformio.ini` để cấu hình `PA9` dạng open-drain tránh 2 nút kéo đè nhau.
+2. [ ] **Đấu và thử cảm biến hồng ngoại IR trên nút STM32:**
+   - **BẮT BUỘC cấp nguồn 3,3 V** cho module IR (các chân `PA0–PA7` của STM32F103 không chịu được 5 V).
+   - Cắm thử 1 cảm biến vào `PA0` của bo **A**, kiểm tra chiều tín hiệu (`SENSOR_ACTIVE_LOW` trong `firmware/src/bluepill_node/main.cpp`), vặn biến trở nhận xe ở ~7 cm, đọc trạng thái qua log ESP32 hoặc ST-Link; sau đó đấu đủ 12 cảm biến (`PA0–PA5` trên mỗi bo).
+3. [ ] **Thử thanh đèn WS2812 8 bóng thật:**
+   - Nối `PB6` → đệm mức `74AHCT125` (cấp 5 V) → `DIN` thanh đèn, kèm tụ `1000 µF` sát nguồn thanh đèn; kiểm tra đủ 5 trạng thái màu (xanh, xanh nháy 2 Hz, đỏ, vàng, trắng mờ).
+4. [ ] **Đấu ngoại vi phía bộ trung tâm ESP32:**
+   - Nối màn hình I2C (LCD 16x2 `0x27`/`0x3F` hoặc OLED SSD1306 `0x3C`/`0x3D`) và cảm biến khoảng cách `VL53L0X` (`0x29`) vào `GPIO21` (SDA) / `GPIO22` (SCL).
+   - Nối 2 cảm biến IR cổng vào/ra (`GPIO23`, `GPIO25`, cấp 3,3 V hoặc qua chia áp) và 2 servo `SG90` (`GPIO18`, `GPIO19`) trên **đường nguồn 5 V riêng** tránh sụt áp reset ESP32.
+5. [ ] **Chốt các chân GPIO giả định trên ESP32:**
+   - Xác nhận chân thực tế cho đèn mũi tên nút giao (`GPIO26/27/32`) và đèn dẫn dừng 3 vùng (`GPIO33/13/14`) đang đánh dấu `GIẢ ĐỊNH` trong `firmware/src/esp32_master/config.h`, rồi ghi chính thức vào mục 3 của `03-PHAN-CUNG.md`.
+6. [ ] **Cấu hình MQTT & hoàn thiện mô hình 1:64:**
+   - Chép `firmware/src/esp32_master/secrets.example.h` thành `secrets.h` để thử Wi-Fi/MQTT (`parkpilot/status`, `parkpilot/alert`, `parkpilot/online`).
+   - Lắp toàn bộ lên sàn mô hình 6 ô (tỉ lệ 1:64, xe Hot Wheels) và đo kiểm thực nghiệm.
+7. [ ] **Quản trị kho Git & hồ sơ nhóm:**
+   - Đảm bảo đã mời đủ 3 thành viên (Hy, Lâm, Hiệp) vào **Settings → Collaborators** trên GitHub để mỗi bạn tự `git pull` / `git push` phần việc của mình.
+   - Giữ nhãn dán **A** và **B** trên 2 bo STM32 128 KB (chip clone có UID = 0 nên không phân biệt được qua UID; nếu lẫn thì đọc byte đầu biến `g_node` qua ST-Link: `01` = A, `02` = B).
+
+---
+
+## 2. Phân công trình bày
 
 | Thành viên | MSSV | Vai trò | Trình bày phần |
 |---|---|---|---|
@@ -16,47 +45,18 @@ Xung phong được cộng điểm nếu trình bày tốt, không bị trừ n�
 | Vũ Thành Lâm | 202414929 | Cảm biến và lớp lõi | Máy trạng thái, lọc nhiễu, MISRA-C |
 | Trần Minh Hiệp | 202414909 | Phần cứng và mô hình | Khảo sát thị trường, linh kiện, sơ đồ mạch |
 
-Hiệp nhận thêm phần khảo sát thị trường vì phần cứng chưa có gì để demo.
+## 3. Đối chiếu 6 tiêu chí đánh giá
 
-## Đối chiếu 6 tiêu chí của thầy
-
-| Tiêu chí | Trạng thái (cập nhật 15/12) |
+| Tiêu chí | Trạng thái (cập nhật 21/12) |
 |---|---|
 | 1. Phân chia công việc, ai trình bày phần nấy | **Xong:** Đã điền đủ 4 thành viên vào trang bìa & Bảng 7.3 báo cáo, Slide 1, 2, 32 và gắn nhãn người trình bày trên thanh Navy của cả 31 slide nội dung |
 | 2. Khảo sát sản phẩm, bài báo, github, ưu nhược điểm | **Xong:** Báo cáo (Chương 1, 3) & Slide 5–7, 12–15 có đầy đủ bảng phân tích ưu/nhược điểm |
 | 3. Mục tiêu, yêu cầu chức năng và phi chức năng, spec | **Xong:** Báo cáo Chương 2 & Slide 17–21 |
-| 4. Tập trung kiến trúc đề xuất | **Xong:** Đã mở rộng thành cụm slide kiến trúc (Slide 8–11 phần cứng & 3 điểm khớp áp, Slide 16 giao thức RS-485, Slide 24–29 kiến trúc 4 tầng, 7 mô-đun, 3 giao diện chốt & hàm chi phí) |
-| 5. Mỗi SV chạy mô phỏng và sửa code tại chỗ | **Code đã xong:** `sim/` có chế độ trình diễn riêng cho từng bạn (`--bus` cho Hy, `--fsm` cho Lâm, `./sim`/`--random`/`--peak`/`--sweep` cho Minh; `make test` đạt **29/29 PASS**). **Còn lại:** cả 4 bạn tự kéo về chạy thử trên máy cá nhân |
-| 6. Điểm A và A+ | **Đã tối đa hoá phần mềm & tài liệu:** Báo cáo cuối kỳ có Mục 7.7 + Hình 8, slide 34 trang chuẩn màu HUST, mã nguồn MISRA-C sạch cảnh báo, có số liệu cải tiến & quét tối ưu. Không kịp chế tạo mạch thật |
+| 4. Tập trung kiến trúc đề xuất | **Xong:** Cụm slide kiến trúc (Slide 8–11 phần cứng & 3 điểm khớp áp, Slide 16 giao thức RS-485, Slide 24–29 kiến trúc 4 tầng, 7 mô-đun, 3 giao diện chốt & hàm chi phí) |
+| 5. Mỗi SV chạy mô phỏng và sửa code tại chỗ | **Xong mã nguồn:** `sim/` có chế độ trình diễn riêng cho từng bạn (`--bus` cho Hy, `--fsm` cho Lâm, `./sim`/`--random`/`--peak`/`--sweep` cho Minh; `make test` đạt **29/29 PASS**) |
+| 6. Phần cứng & tích hợp thực tế | **Đã nạp & chạy 3 bo vi điều khiển:** `firmware/` PlatformIO dùng chung mã lõi `sim/`, đã nạp ESP32 + 2 nút STM32, chạy thông giao tiếp bus UART & driver WS2812 TIM4+DMA; đang chờ lắp ngoại vi còn lại |
 
-## Việc phải làm, xếp theo mức chặn
-
-### Đã hoàn thành (100% phần kỹ thuật, báo cáo & slide)
-1. [x] Khởi tạo kho Git `park-pilot` và đẩy toàn bộ mã nguồn, tài liệu lên https://github.com/ifiloveyouwillyoulov/park-pilot.
-2. [x] Hoàn thiện đủ 3 mô-đun MISRA-C + giao tiếp chủ–tớ RS-485 trong `sim/`, biên dịch sạch `-Wall -Wextra -Werror -std=c99` trên macOS, đạt **29/29 PASS** (`make test`) và mô phỏng 30 xe (`./sim`, `--log`, `--sweep`).
-3. [x] Nâng cấp báo cáo Word (`Bao-cao-ParkPilot-Nhom17.docx`) sang bản bảo vệ cuối kỳ của Nhóm 17: đủ 4 thành viên, link GitHub, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), gỡ sạch câu chữ giữa kỳ / chưa xong phần cứng.
-4. [x] Nâng cấp & trau chuốt PowerPoint (`Slide-ParkPilot-Nhom17.pptx`, 34 trang): bổ sung 7 slide còn thiếu, chia 4 khối trình bày rõ ràng, đưa nhãn người trình bày vào thanh Navy trên cùng, đồng bộ 100% tone màu Bách Khoa và sửa hết lỗi tràn chữ (Slide 1, 4, 11, 16, 26, 29, 30, 31, 32).
-5. [x] Thêm lệnh `make demo` trong `sim/Makefile` và soạn sẵn kịch bản bảo vệ chi tiết cho 4 thành viên kèm mẫu tin nhắn Teams tại `05-KICH-BAN-BAO-VE.md`.
-
-### Việc còn lại bạn cần tự làm trước buổi bảo vệ 16/12
-1. [ ] **Trước 19:00 hôm nay (15/12):** Nhóm trưởng nhắn chat Teams cho thầy đăng ký xung phong (nội dung: *mã lớp `176063` + Nhóm 17 - ParkPilot*).
-2. [ ] **GitHub Collaborators (BẮT BUỘC theo đề bài):** Vào Settings → Collaborators trên GitHub mời đủ 3 thành viên (Hy, Lâm, Hiệp); để mỗi bạn `git clone`, chạy thử `cd sim && make && make test && ./sim` và đẩy ít nhất 1 commit credit trước giờ bảo vệ.
-3. [ ] **Kiểm tra & cập nhật Mục lục Word:** Mở `Bao-cao-ParkPilot-Nhom17.docx` trong Microsoft Word → chuột phải vào Mục lục → **Update Field → Update entire table** → Save (để Mục lục hiện thêm Mục 7.7 và số trang chuẩn).
-4. [ ] **Kiểm tra nhanh Slide trên PowerPoint:** Mở `Slide-ParkPilot-Nhom17.pptx` lướt nhanh 34 trang (lưu ý: 2 tệp `.pdf` cũ từ 14/12 chưa cập nhật — chỉ nộp `.docx` và `.pptx`, hoặc bấm Export PDF lại nếu cần).
-5. [ ] **Trước buổi học 16/12:** Nhắc **từng sinh viên** tự bấm **Turn in** cả tệp Word (`.docx`) và PowerPoint (`.pptx`) lên Teams, và đọc kỹ mục "Mỗi người cần hiểu gì về code" bên dưới.
-
-### Việc phần cứng còn lại (cập nhật 20/12)
-1. [x] Dựng `firmware/` PlatformIO, build sạch `esp32_master`, `node_a`, `node_b` (bản 6 ô).
-2. [x] Nạp `node_a` vào Blue Pill Khu A qua ST-Link V2. Kiểm tra qua SWD thấy đang chạy (địa chỉ 1, 3 ô trống, tự báo mất ESP32 sau 15 s).
-3. [x] ~~ESP32 không nhận USB~~. 21/12: máy đã nhận (CH340), đã nạp `esp32_master`, log chạy đúng, sau 15 s báo mất 2 nút.
-4. [ ] Thử 1 cảm biến hồng ngoại vào PA0 của nút A, **cấp 3,3 V** (PA0–PA7 không chịu 5 V), đọc trạng thái ô qua ST-Link.
-5. [x] Thử bus ESP32 ↔ STM32 (nối thẳng UART 3,3 V, chưa qua RS-485). 21/12: Khu B trả lời đúng, ESP32 giữ nút 2 `ONLINE`, đèn nút chuyển xanh theo lệnh. Khu A (thay bo mới, bo cũ không nhận trên PA10) cũng chạy đúng. Còn: thử cả 2 nút cùng lúc qua MAX3485.
-6. [x] Nạp `node_b` cho Blue Pill thứ hai. 21/12: đã nạp, đọc RAM thấy địa chỉ 2, chạy đúng.
-7. [x] Viết driver WS2812 trên PB6 (TIM4 + DMA1 kênh 7), 21/12, build sạch, nạp bo A và kiểm tra thanh ghi qua SWD đúng hết (TIM4 90 nhịp/bit, bit 0/1 = 29/58 nhịp, DMA gửi xong khung, 1 khung/giây). Mỗi ô 2 bóng (0–1, 3–4, 6–7). **Còn: thử với thanh đèn thật.**
-8. [ ] Chốt các chân ESP32 đang giả định: mũi tên GPIO26/27/32, đèn dẫn dừng GPIO33/13/14, rồi ghi vào `03-PHAN-CUNG.md` mục 3.
-9. [x] Cập nhật các số liệu bản 8 ô còn sót trong `04-VIEC-CON-LAI.md`, `05-KICH-BAN-BAO-VE.md`, `README.md`, `sim/README.md` và đồng bộ 27 slide Canva (`DAHd4W0szYg`) sang bản 6 ô.
-
-## Mỗi người cần hiểu gì về code
+## 4. Mỗi người cần hiểu gì về code
 
 Thầy sẽ hỏi từng người về phần của mình và yêu cầu chạy/sửa trực tiếp trên máy cá nhân.
 
@@ -65,7 +65,7 @@ Thầy sẽ hỏi từng người về phần của mình và yêu cầu chạy/
 - **Lâm (`sim/slot_fsm.c`, `sim/test_all.c`):** Hàm `slot_init` và `slot_tick`. Vì sao cần bộ lọc trung vị 3/5 mẫu trước máy trạng thái. Vì sao cần thêm bộ đếm thời gian ổn định 5 giây (`SLOT_SETTLE_MS = 5000`). Ba mô-đun nào nằm trong phạm vi MISRA-C (`rs485_protocol`, `slot_fsm`, `allocator`) và vì sao.
 - **Hiệp (`03-PHAN-CUNG.md` mục 3, 4, 6 & Slide 5–11):** Bảng chân ESP32 và STM32 Blue Pill (vì sao loại Arduino Nano). Hai đường nguồn 5 V tách riêng tránh sụt áp servo SG90. Ba chỗ không khớp mức điện áp 5 V / 3,3 V và cách xử lý. Vì sao chọn bộ kit thay vì làm mạch in.
 
-## Số liệu để trình bày (đã cập nhật quy mô 6 ô: 2 khu × 3 ô)
+## 5. Số liệu để trình bày (đã cập nhật quy mô 6 ô: 2 khu × 3 ô)
 
 Chạy `./sim` trong thư mục `sim` (in 1 chữ số thập phân, tính `%` trên tổng cả phiên) cho ra:
 
@@ -82,12 +82,10 @@ Chạy `./sim` trong thư mục `sim` (in 1 chữ số thập phân, tính `%` t
 - `--fsm`: ổn định 2 s (vào/ra) & 5 s (đỗ lệch) → trễ TB **2005 ms ≤ 3 s**, báo sai **0,0%** ở nhiễu 2%.
 - `make test`: **29/29 PASS**.
 
-## Câu hỏi khó có thể gặp, và câu trả lời thật
+## 6. Câu hỏi khó có thể gặp, và câu trả lời thật
 
-Hỏi: sao chưa có phần cứng.
-Trả lời: nhóm chọn làm xong thiết kế và kiểm chứng phần lô-gic trước, vì nhánh
-phần mềm không phụ thuộc thời gian giao hàng. Bảng 7.5 trong báo cáo đã tách rõ
-phần nào kiểm được trên máy và phần nào phải đo trên mô hình.
+Hỏi: phần cứng hiện đã chạy được đến đâu.
+Trả lời: nhóm đã dựng `firmware/` trên PlatformIO dùng chung trực tiếp 5 mô-đun lõi C99/MISRA-C từ `sim/`, đã nạp chạy trên cả 3 bo vi điều khiển thật (Vietduino ESP32 và 2 nút STM32 Blue Pill Khu A, Khu B), kiểm chứng giao tiếp khung + CRC-16 + lệnh đèn + watchdog 15 s trên đường UART thật (~22,5 ms/chu kỳ) và kiểm chứng xung PWM 800 kHz TIM4+DMA của driver WS2812 qua SWD. Phần còn lại chỉ là đấu thu phát MAX3485/MAX485 và gắn nốt các cảm biến/cơ cấu chấp hành lên sàn mô hình.
 
 Hỏi: số liệu so sánh lấy ở đâu ra.
 Trả lời: từ chương trình mô phỏng, kịch bản cố định 30 xe, chạy lại bao nhiêu

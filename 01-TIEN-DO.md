@@ -14,15 +14,15 @@ Ghi theo ngày, mới nhất ở trên.
 | Thiết kế kiến trúc | Xong | 4 tầng, 7 mô-đun |
 | Cấu trúc dữ liệu | Xong | Sơ đồ lớp 4 lớp |
 | Sơ đồ nối dây | Xong | Bảng 6.1, hình 6 và hình 7 |
-| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ | Đủ 4 thành viên, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), đã gỡ sạch câu chữ giữa kỳ / chưa xong phần cứng |
-| Slide (`.pptx`) | Xong (34 trang, chuẩn HUST) | Chia 4 khối theo người trình bày, nhãn trắng trong thanh Navy trên cùng, đã sửa tràn chữ qua soi Canva |
-| Bản `.pdf` báo cáo & slide | Cũ (từ 14/12) | Cần xuất lại từ `.docx` và `.pptx` mới nếu dùng PDF (Teams yêu cầu nộp `.docx` và `.pptx`) |
+| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ | Đủ 4 thành viên, đồng bộ bản 6 ô, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), đã gỡ sạch câu chữ giữa kỳ |
+| Slide (`.pptx`) | Xong (34 trang, chuẩn HUST) | Chia 4 khối theo người trình bày, nhãn trắng trong thanh Navy trên cùng, đồng bộ số liệu 6 ô |
+| Bản Slide Canva (`.pptx` / `.pdf`) | Xong (đồng bộ bản 6 ô) | Đã xuất `Slide-ParkPilot-Nhom17-Canva.pptx` & `.pdf`, đồng thời dọn bỏ 2 tệp PDF cũ từ 14/12 |
 | Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun MISRA-C + bus RS-485 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường (bộ mặc định đạt tối ưu) |
-| Firmware phần cứng (`firmware/`) | Đã dựng PlatformIO (bản 6 ô), build sạch cả 3 bản | `esp32_master` + `node_a`/`node_b` (STM32F `PA0–PA5`), dùng chung mã lõi `sim/`; đã có driver WS2812 TIM4 + DMA trên `PB6` (21/12), chưa thử với thanh đèn thật |
-| Nạp thử phần cứng | Xong phần nạp, còn phần lắp | **Đã nạp cả 3 bo (21/12): ESP32 `esp32_master`, bo A `node_a`, bo B `node_b`.** Bus ESP32 ↔ từng nút (nối thẳng UART, 1 nút một lúc) chạy đúng. Bo 64 KB cũ hỏng PA10, để dự phòng. Còn: MAX3485 để nối 2 nút cùng lúc, cảm biến IR, WS2812, servo, màn hình |
-| Kho Git | Đã tạo & đồng bộ GitHub | https://github.com/ifiloveyouwillyoulov/park-pilot (cần mời 3 thành viên làm Collaborator) |
-| Đặt hàng linh kiện | Đã có một phần | Có Vietduino ESP32, Blue Pill, ST-Link V2. Còn thiếu cảm biến, MAX485/MAX3485, WS2812, servo, VL53L0X, màn hình, mạch USB-UART |
-| Lắp ráp mô hình | Chưa bắt đầu | Phụ thuộc đặt hàng |
+| Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch cả 3 bản | `esp32_master` + `node_a`/`node_b` (STM32F `PA0–PA5`), dùng chung mã lõi `sim/`; đã có driver WS2812 TIM4 + DMA trên `PB6` (21/12), chưa thử với thanh đèn thật |
+| Nạp thử phần cứng | Xong phần nạp 3 bo & kiểm bus UART | **Đã nạp cả 3 bo (21/12): ESP32 `esp32_master`, bo A `node_a`, bo B `node_b`.** Bus ESP32 ↔ từng nút (nối thẳng UART 3,3 V) chạy đúng (~22,5 ms). Bo 64 KB cũ hỏng PA10 để dự phòng. Còn: MAX3485 nối 2 nút cùng lúc, cảm biến IR, WS2812, servo, VL53L0X, màn hình |
+| Kho Git | Đã đồng bộ lên `main` (21/12) | https://github.com/ifiloveyouwillyoulov/park-pilot — đã gộp nhánh `hardware-bringup` vào `main` và đẩy đầy đủ `firmware/`, `sim/` 6 ô, README & tiến độ (lưu ý mời đủ Collaborator cho cả nhóm) |
+| Đặt hàng linh kiện | Đã có cụm vi điều khiển & mạch nạp | Đã có 1 Vietduino ESP32, 2 Blue Pill 128 KB (nhãn A, B) + 1 Blue Pill 64 KB dự phòng, 1 ST-Link V2. Còn thiếu: MAX3485/MAX485, cảm biến IR, thanh WS2812 + 74AHCT125, servo SG90, VL53L0X, màn hình I2C, nguồn 5 V 3 A |
+| Lắp ráp mô hình | Đang chuẩn bị (đã xong phần vi điều khiển) | Chờ lắp nốt cảm biến, thu phát RS-485, đèn/servo và dựng sàn tỉ lệ 1:64 |
 
 ## 21/12/2026 (nạp xong cả 3 bo, bus ESP32 ↔ từng nút chạy đúng)
 
@@ -66,7 +66,8 @@ Ghi theo ngày, mới nhất ở trên.
   - **Kết luận: cả 2 nút đều giao tiếp được với ESP32 (thử từng nút một, nối thẳng UART).**
 - **Driver WS2812 (TIM4 + DMA1 kênh 7, PB6)**: viết xong, nạp bo A. Đọc thanh ghi qua SWD: TIM4 chạy PWM 800 kHz (ARR = 89), độ rộng bit 0/1 = 29/58 nhịp (0,40/0,80 µs), DMA chép xong 195 phần tử vào `TIM4->CCR1`, bộ đệm đúng mã GRB (ô 1 xanh = G 40), gửi lại 1 khung/giây. Chưa có thanh đèn thật để xem màu.
 - Nạp `node_b` bản có driver WS2812 cho 1 bo 128 KB (trước đó đang chạy `node_a` bản cũ, chưa rõ là bo nào trong số đã dùng). Kiểm tra: địa chỉ 2, TIM4/DMA đúng, 1 khung/giây. **Dán nhãn B cho bo này.** Nếu còn bo nào khác đang mang `node_b` bản cũ (địa chỉ 2) thì không nối chung bus, nạp lại hoặc để dự phòng.
-- Việc tiếp theo: mua MAX3485 để nối cả 2 nút cùng lúc (nối thẳng UART chỉ được 1 nút, vì 2 chân PA9 sẽ đè nhau); gắn 2 cảm biến IR (cấp 3,3 V) vào PA0/PA1 bo A để thử ô 0.
+- Việc tiếp theo: mua MAX3485 để nối cả 2 nút cùng lúc (nối thẳng UART chỉ được 1 nút, vì 2 chân PA9 sẽ đè nhau; nếu cần thử gấp khi chưa có MAX3485 có thể bật `-DBUS_TX_OPEN_DRAIN=1` trong `firmware/platformio.ini`); gắn 2 cảm biến IR (cấp 3,3 V) vào PA0/PA1 bo A để thử ô 0.
+- **Đồng bộ GitHub (`origin/main`):** đã gộp nhánh `hardware-bringup` sang `main`, cập nhật đầy đủ `README.md`, nhật ký tiến độ và checklist bàn giao lên GitHub để các thành viên khác kéo về làm tiếp.
 
 ## 20/12/2026 (nạp thử phần cứng: STM32F Khu A chạy, ESP32 chưa nhận USB)
 
