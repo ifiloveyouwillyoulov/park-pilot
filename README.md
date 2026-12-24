@@ -20,9 +20,22 @@ Bài tập lớn học phần **Hệ thống nhúng và thiết kế giao tiếp
 | 3 | **Vũ Thành Lâm** | `202414929` | Vai trò B — Cảm biến & lớp lõi | Chỉ tiêu SPEC, máy trạng thái ô đỗ, bộ lọc trung vị 3/5 mẫu, trễ ổn định 2s/5s, MISRA-C, driver WS2812 & dẫn dừng (`sim/slot_fsm.c`, `sim/test_all.c`, `firmware/src/bluepill_node/`, `firmware/src/esp32_master/guide.cpp`) |
 | 4 | **Trần Minh Hiệp** | `202414909` | Vai trò D — Phần cứng & mô hình | Khảo sát thị trường, bảng vật tư, sơ đồ nối dây ESP32/STM32, nguồn & 3 điểm khớp mức áp, hiển thị & MQTT (`03-PHAN-CUNG.md`, `firmware/src/esp32_master/display.cpp`, `telemetry.cpp`) |
 
-## Tổng quan đề tài
+## Tổng quan đề tài & Cấu trúc Quy trình thiết kế 9 bước
 
 Bãi đỗ xe tự biết ô nào trống bằng cảm biến tại từng ô (2 cảm biến hồng ngoại/ô phát hiện xe đỗ lệch), tự chỉ định ô hợp lý nhất bằng hàm chi phí số nguyên 4 thành phần, hiển thị trạng thái bằng đèn địa chỉ WS2812 và biển chỉ hướng, đồng thời hỗ trợ dẫn dừng đúng vị trí trong ô.
+
+Toàn bộ hồ sơ thiết kế, hai bộ Slide thuyết trình và kịch bản bảo vệ đã được chuẩn hóa theo **Quy trình thiết kế hệ thống nhúng 9 bước** (chi tiết tại [`06-QUY-TRINH-9-BUOC.md`](06-QUY-TRINH-9-BUOC.md)):
+
+| Bước | Giai đoạn quy trình | Trọng tâm & Kết quả trong dự án ParkPilot |
+|---|---|---|
+| **Bước 1** | **Xác định nhu cầu & Khảo sát** | Khảo sát sâu **3 phân khúc sản phẩm thương mại** (9 SP), **3 bài báo quốc tế** (*Geng & Cassandras 2013*, *Mohandes 2019*, *Bo Li 2017*) và **2 kho GitHub** (`adwar1209`, `aymanmali` MIT — biên dịch `3/3 PASS`); chỉ ra 3 khoảng trống cốt lõi |
+| **Bước 2** | **Xác định yêu cầu kỹ thuật (SPEC)** | Đặc tả tín hiệu Đầu vào (`3,3 V`), Đầu ra, yêu cầu phi chức năng và **12 ngưỡng SPEC định lượng** kế thừa từ Bước 1 |
+| **Bước 3** | **Lập kế hoạch & Phân công** | Khung SMART (`< 1,2 triệu`, `7 tuần`), 2 nhánh song song, 3 giao diện chốt sớm và **phân công chi tiết 4 thành viên** theo ranh giới module |
+| **Bước 4** | **Thiết kế sơ đồ khối** | Sơ đồ khối phần cứng phân tán, luồng dữ liệu, kiến trúc 4 tầng / 7 mô-đun, khung RS-485 CRC-16, FSM 5 trạng thái & cấu trúc dữ liệu (`< 300 B` RAM tĩnh) |
+| **Bước 5** | **Tính toán thiết kế & Chọn linh kiện** | Tính hình học ô `1:64` (IR `7 cm`), dòng đỉnh `2,43 A → nguồn 5V–3A` tách 2 nhánh, bus `115.200 bps` & trở `120 Ω`, **3 mạch khớp áp** (`14 IR cấp 3,3 V`), `TIM4+DMA` `800 kHz` & BOM `974.000 đ` |
+| **Bước 6** | **Chọn phương án tối ưu** | Bảng so sánh đa tiêu chí tối ưu phần cứng (`STM32 Blue Pill`, `2×IR MH-IR01`, `VL53L0X`, `RS-485`) & quét **`1.771` bộ trọng số (`--sweep`)** chốt bộ tối ưu `350/350/150/150` (`-3,5%` vs G) |
+| **Bước 7** | **Chế tạo mẫu & Kiểm thử** | Mã lõi `sim/` đạt **`29/29 PASS`**, `--bus` bắt **`3.240/3.240`** lỗi bit, `--fsm` trễ **`2.005 ms`** (`0,0%` sai); đã nạp chạy thật **3 bo MCU (`ESP32 + 2 STM32 128 KB`)**, UART `~22,5 ms`, watchdog `15 s`, SWD WS2812 & 2 servo |
+| **Bước 8–9** | **Thương mại hóa & Triển khai B2B** | Định hướng ngoài phạm vi học phần: lộ trình lên PCB công nghiệp `12–24 V` (TVS `SM712/SMBJ28A`, đầu đo `IP65`, giá SMT `< 15–25 USD/ô`) và giải pháp B2B cho bãi đỗ vừa `50–300 chỗ` |
 
 ## Kết quả mô phỏng và kiểm thử
 
@@ -102,15 +115,16 @@ make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator
 | Tệp / Thư mục | Nội dung |
 |---|---|
 | `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, 8 hình, Mục 7.7 kết quả mô phỏng & kiểm thử) |
-| `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ Nhóm 17 (34 trang, chia 4 khối theo 4 thành viên) |
-| `Slide-ParkPilot-Nhom17-Canva.pptx` / `.pdf` | Bản slide thiết kế trên Canva |
+| `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ chuẩn HUST (36 trang, tái cấu trúc theo **Quy trình thiết kế 9 bước**) |
+| `Slide-ParkPilot-Nhom17-Canva.pptx` / `.pdf` | Bản slide thiết kế trên Canva (31 trang, đồng bộ **Quy trình thiết kế 9 bước**) |
 | `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 29 ca kiểm thử |
 | `firmware/` | Project PlatformIO cho phần cứng thật: `esp32_master` (ESP32) và `node_a`/`node_b` (Blue Pill, có driver WS2812), dùng chung mã lõi trong `sim/` |
 | `01-TIEN-DO.md` | Nhật ký tiến độ dự án theo ngày |
 | `02-KE-HOACH.md` | Kế hoạch công việc, phân công, mốc kiểm tra |
 | `03-PHAN-CUNG.md` | Danh sách linh kiện, sơ đồ chân ESP32/STM32, cấp nguồn, khớp mức điện áp và mã khung |
 | `04-VIEC-CON-LAI.md` | Đối chiếu tiêu chí đánh giá và câu hỏi phản biện |
-| `05-KICH-BAN-BAO-VE.md` | Kịch bản trình bày 4 thành viên và hướng dẫn demo/sửa code tại chỗ |
+| `05-KICH-BAN-BAO-VE.md` | Kịch bản trình bày 4 thành viên theo Quy trình 9 bước và hướng dẫn demo/sửa code tại chỗ |
+| `06-QUY-TRINH-9-BUOC.md` | Hồ sơ thiết kế tổng hợp đầy đủ theo **Quy trình 9 bước** (khảo sát sâu 3 phân khúc SP + 3 bài báo + 2 kho GitHub, phân công chi tiết, tính toán chọn linh kiện, tối ưu & kiểm thử) |
 
 ## Nguồn tham chiếu kỹ thuật
 

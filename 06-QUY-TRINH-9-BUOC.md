@@ -466,16 +466,16 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 
 | Vị trí / Gói việc | Họ và tên — MSSV *(điền chốt)* | Chức danh / Mảng phụ trách chính | Mô-đun phần mềm & Khối phần cứng chịu trách nhiệm | Công cụ / Lệnh kiểm chứng độc lập |
 |---|---|---|---|---|
-| **Thành viên 1** | `[Điền tên & MSSV: ........................]` | **Điều phối thuật toán, Kiến trúc tổng thể & Tích hợp hệ thống** *(Nhóm trưởng)* | `sim/park_graph.c/.h`, `sim/allocator.c/.h`, `sim/sim_main.c`, `sim/scenario.h`, `firmware/src/esp32_master/main.cpp`, `gate.cpp`; quản trị kho Git | `./sim`, `./sim --random 1000`, `./sim --peak`, `./sim --sweep`, điều khiển cổng vào/ra ESP32 |
-| **Thành viên 2** | `[Điền tên & MSSV: ........................]` | **Giao thức truyền thông nối tiếp & Mạng chủ–tớ RS-485** | `sim/rs485_protocol.c/.h`, `sim/bus_node.c/.h`, `firmware/src/esp32_master/bus_master.cpp`; mạch thu phát MAX3485 / MAX485 & trở kết cuối 120 Ω | `make test` (nhóm RS-485 & bus_node: 16/16 ca), `./sim --bus` (vét cạn 3.240 lỗi bit), log bus thật |
-| **Thành viên 3** | `[Điền tên & MSSV: ........................]` | **Xử lý tín hiệu cảm biến, Máy trạng thái FSM, Driver định thời & MISRA-C** | `sim/slot_state.h`, `sim/slot_fsm.c/.h`, `sim/test_all.c`, `firmware/src/bluepill_node/*` (`main.cpp`, `ws2812.cpp/.h`), `firmware/src/esp32_master/guide.cpp` (VL53L0X) | `make test` (nhóm FSM: 7/7 ca), `./sim --fsm --noise 20`, kiểm tra SWD/ST-Link & thanh đèn WS2812 |
-| **Thành viên 4** | `[Điền tên & MSSV: ........................]` | **Thiết kế phần cứng, Nguồn & Khớp mức áp, Mô hình cơ khí 1:64, Hiển thị & MQTT** | `03-PHAN-CUNG.md`, `firmware/src/esp32_master/config.h`, `display.cpp` (OLED/LCD I2C), `telemetry.cpp` (Wi-Fi/MQTT); mạng nguồn 5 V tách nhánh & sàn mô hình 6 ô | Đo đồng hồ vạn năng (nguồn/sụt áp/chia áp), quét bus I2C, kiểm tra bản tin JSON trên MQTT Broker |
+| **Thành viên 1** | **Lê Tuấn Minh** — `202414936` *(Nhóm trưởng)* | **Điều phối thuật toán, Kiến trúc tổng thể & Tích hợp hệ thống** *(Vai trò C)* | `sim/park_graph.c/.h`, `sim/allocator.c/.h`, `sim/sim_main.c`, `sim/scenario.h`, `firmware/src/esp32_master/main.cpp`, `gate.cpp`; quản trị kho Git | `./sim`, `./sim --random 1000`, `./sim --peak`, `./sim --sweep`, điều khiển cổng vào/ra ESP32 |
+| **Thành viên 2** | **Võ Phan Phượng Hy** — `202414919` | **Giao thức truyền thông nối tiếp & Mạng chủ–tớ RS-485** *(Vai trò A)* | `sim/rs485_protocol.c/.h`, `sim/bus_node.c/.h`, `firmware/src/esp32_master/bus_master.cpp`; mạch thu phát MAX3485 / MAX485 & trở kết cuối 120 Ω | `make test` (nhóm RS-485 & bus_node: 16/16 ca), `./sim --bus` (vét cạn 3.240 lỗi bit), log bus thật |
+| **Thành viên 3** | **Vũ Thành Lâm** — `202414929` | **Xử lý tín hiệu cảm biến, Máy trạng thái FSM, Driver định thời & MISRA-C** *(Vai trò B)* | `sim/slot_state.h`, `sim/slot_fsm.c/.h`, `sim/test_all.c`, `firmware/src/bluepill_node/*` (`main.cpp`, `ws2812.cpp/.h`), `firmware/src/esp32_master/guide.cpp` (VL53L0X) | `make test` (nhóm FSM: 7/7 ca), `./sim --fsm --noise 20`, kiểm tra SWD/ST-Link & thanh đèn WS2812 |
+| **Thành viên 4** | **Trần Minh Hiệp** — `202414909` | **Thiết kế phần cứng, Nguồn & Khớp mức áp, Mô hình cơ khí 1:64, Hiển thị & MQTT** *(Vai trò D)* | `03-PHAN-CUNG.md`, `firmware/src/esp32_master/config.h`, `display.cpp` (OLED/LCD I2C), `telemetry.cpp` (Wi-Fi/MQTT); mạng nguồn 5 V tách nhánh & sàn mô hình 6 ô | Đo đồng hồ vạn năng (nguồn/sụt áp/chia áp), quét bus I2C, kiểm tra bản tin JSON trên MQTT Broker |
 
 ---
 
 ### 3.3.2. Danh sách gạch đầu việc cụ thể của từng thành viên (Checklist chi tiết)
 
-#### 1. Gói công việc Thành viên 1 — `[Người phụ trách: ........................................]`
+#### 1. Gói công việc Thành viên 1 — **Lê Tuấn Minh (`202414936` — Nhóm trưởng · Vai trò C)**
 *(Mảng: Kiến trúc hệ thống, Đồ thị bãi đỗ, Thuật toán phân bổ & giữ chỗ, Điều khiển cổng trung tâm và Quản lý tích hợp)*
 
 - **Khảo sát & Yêu cầu kỹ thuật (Bước 1 – 2):**
@@ -497,7 +497,7 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 
 ---
 
-#### 2. Gói công việc Thành viên 2 — `[Người phụ trách: ........................................]`
+#### 2. Gói công việc Thành viên 2 — **Võ Phan Phượng Hy (`202414919` — Vai trò A)**
 *(Mảng: Giao thức khung nhị phân RS-485, Kiểm lỗi CRC-16 MODBUS, Cơ chế hỏi đáp Chủ–Tớ và An toàn mất liên lạc)*
 
 - **Khảo sát & Yêu cầu kỹ thuật (Bước 1 – 2):**
@@ -518,7 +518,7 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 
 ---
 
-#### 3. Gói công việc Thành viên 3 — `[Người phụ trách: ........................................]`
+#### 3. Gói công việc Thành viên 3 — **Vũ Thành Lâm (`202414929` — Vai trò B)**
 *(Mảng: Xử lý cảm biến hồng ngoại, Lọc nhiễu trung vị, Máy trạng thái ô đỗ FSM, Driver định thời WS2812/VL53L0X và Tuân thủ MISRA-C)*
 
 - **Khảo sát & Yêu cầu kỹ thuật (Bước 1 – 2):**
@@ -539,7 +539,7 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 
 ---
 
-#### 4. Gói công việc Thành viên 4 — `[Người phụ trách: ........................................]`
+#### 4. Gói công việc Thành viên 4 — **Trần Minh Hiệp (`202414909` — Vai trò D)**
 *(Mảng: Khảo sát sản phẩm & linh kiện, Tính toán nguồn & khớp mức áp, Lắp ráp cơ khí mô hình 1:64, Màn hình cổng I2C và Giám sát MQTT)*
 
 - **Khảo sát & Yêu cầu kỹ thuật (Bước 1 – 2):**
@@ -564,7 +564,7 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 
 *(Quy ước: **R — Responsible**: Trực tiếp thực hiện chính; **A — Accountable**: Chịu trách nhiệm rà soát/chốt đầu ra; **C — Consulted**: Phối hợp cung cấp thông số; **I — Informed**: Nhận kết quả để dùng)*
 
-| Hạng mục công việc theo quy trình | Thành viên 1 | Thành viên 2 | Thành viên 3 | Thành viên 4 |
+| Hạng mục công việc theo quy trình | Lê Tuấn Minh (C) | Võ Phan Phượng Hy (A) | Vũ Thành Lâm (B) | Trần Minh Hiệp (D) |
 |---|---|---|---|---|
 | **Bước 1:** Khảo sát 3 phân khúc sản phẩm thương mại & BOM tham chiếu | C | I | C | **R / A** |
 | **Bước 1:** Khảo sát 3 bài báo khoa học & 2 kho mã nguồn mở (biên dịch tái hiện) | **R / A** *(Bài 1, 3)* | **R** *(Kho 2 RS-485)* | **R** *(Bài 2, Kho 1)* | C |

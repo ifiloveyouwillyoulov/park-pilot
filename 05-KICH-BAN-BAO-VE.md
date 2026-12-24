@@ -1,96 +1,82 @@
-# Kịch bản bảo vệ ParkPilot — Nhóm 17 (16/12/2026)
+# Kịch bản bảo vệ ParkPilot — Nhóm 17 (Theo Quy trình thiết kế 9 bước)
 
-Tài liệu dùng chung cho 4 thành viên. Tổng thời lượng trình bày dự kiến **12–15 phút** (mỗi slide nói khoảng 20–30 giây, tập trung ý chính, không đọc lại chữ trên slide).
-
----
-
-## 1. Phân chia thời lượng và thứ tự nói
-
-| Thứ tự | Thành viên (MSSV) | Slide phụ trách | Thời lượng | Trọng tâm |
-|---|---|---|---|---|
-| Mở đầu | **Lê Tuấn Minh** (202414936) | Slide 1 – 4 | ~1,5 phút | Giới thiệu nhóm, mục tiêu bài toán, phân biệt dẫn đường vs đỗ tự động |
-| Phần 1 | **Trần Minh Hiệp** (202414909) | Slide 5 – 11 | ~3 phút | Khảo sát 9 sản phẩm thương mại, ưu/nhược điểm, phần cứng & 3 điểm khớp áp |
-| Phần 2 | **Võ Phan Phượng Hy** (202414919) | Slide 12 – 16 | ~2,5 phút | Khảo sát 2 kho GitHub, tái hiện B3, 3 khoảng trống, giao thức RS-485 & CRC-16 |
-| Phần 3 | **Vũ Thành Lâm** (202414929) | Slide 17 – 23 | ~3 phút | SPEC chức năng/phi chức năng, 12 ngưỡng, máy trạng thái ô đỗ & MISRA-C |
-| Phần 4 | **Lê Tuấn Minh** (202414936) | Slide 24 – 34 | ~4,5 phút | Kiến trúc 4 tầng & 7 mô-đun, hàm chi phí 4 thành phần, kết quả mô phỏng 30 xe, `--sweep` & kết luận |
+Tài liệu dùng chung cho 4 thành viên, đồng bộ cả 2 bộ Slide (**PowerPoint chuẩn HUST 36 trang** `Slide-ParkPilot-Nhom17.pptx` và **bản Canva 31 trang** `Slide-ParkPilot-Nhom17-Canva.pptx`/`.pdf`). Tổng thời lượng trình bày dự kiến **13–15 phút** (tập trung rõ **2 trọng tâm: Khảo sát & Phân công công việc**).
 
 ---
 
-## 2. Gợi ý lời trình bày theo từng thành viên
+## 1. Phân chia thời lượng và thứ tự trình bày theo Quy trình 9 bước
 
-### A. Mở đầu — Lê Tuấn Minh (Slide 1 – 4)
-- **Slide 1–2:** Giới thiệu đề tài **ParkPilot** (Phương án 1, mô hình 1:64 xe Hot Wheels), giới thiệu 4 thành viên và thứ tự trình bày 4 phần rõ ràng.
-- **Slide 3:** Tóm tắt 1 câu: bãi đỗ xe tự biết ô nào trống bằng cảm biến từng ô (không dùng camera), tự chỉ ô hợp lý nhất bằng đèn/biển chỉ hướng và dẫn dừng đúng vị trí.
-- **Slide 4:** Nhấn mạnh ranh giới đề tài: ParkPilot là **hệ dẫn đường bãi đỗ** (người tự lái), không phải hệ đỗ xe tự động dùng pallet/robot.
-
-### B. Phần 1 — Trần Minh Hiệp (Slide 5 – 11)
-- **Slide 5–6:** Điểm nhanh 5 hãng dẫn đường bãi đỗ (Park Agility, INDECT, Entry2Exit, Kyosis, Omnitec) + 3 sản phẩm dẫn dừng; chốt 2 bài học lớn: hồng ngoại không phụ thuộc ánh sáng và đổi đèn trong 2–3 giây.
-- **Slide 7 (Ưu/nhược điểm):** Nhấn mạnh lý do không dùng camera LPR (quá đắt, vượt tài nguyên MCU) và vì sao phải nâng từ 1 lên **2 cảm biến IR/ô** (để bắt xe đỗ lệch).
-- **Slide 8–10 (Phần cứng & bố trí):**
-  - Giải thích chọn **dev kit** thay gia công PCB (giới hạn thời gian & ngân sách).
-  - Mặt bằng **6 ô, 2 khu (3 ô/khu, 12 cảm biến IR)**, 2 nút STM32 Blue Pill (`PA0–PA5`) nối chung trục bus RS-485 với Vietduino ESP32.
-  - Ô sâu 7,5 cm nên đổi cảm biến IR cố định 2–5 cm sang loại chỉnh được **2–30 cm** (vặn ~7 cm); 2 cảm biến cách nhau 2,4 cm bắt đỗ lệch ngang.
-- **Slide 11 (Tài nguyên & 3 điểm khớp áp — HAY BỊ HỎI):**
-  - Loại Arduino Nano vì chỉ có 1 UART dùng chung cổng nạp USB; chọn **STM32 Blue Pill** (3 USART, 37 GPIO, PA8–PA15 chịu 5 V (PA0–PA7 thì không, nên cảm biến IR cấp 3,3 V), TIM4+DMA lái WS2812).
-  - Tách **2 đường nguồn 5 V riêng** (đường 2 nuôi 2 servo SG90 dòng khởi động ~700 mA kèm tụ 470–1000 µF tránh sụt áp reset MCU).
-  - Nêu gọn 3 chỗ lệch mức áp 5 V / 3,3 V: (1) MAX485→ESP32 dùng MAX3485 hoặc chia áp 1k/2k, (2) STM32→WS2812 dùng 74AHCT125 hoặc hạ nguồn LED còn ~4,5 V, (3) IR cổng→ESP32 cấp 3,3 V.
-
-### C. Phần 2 — Võ Phan Phượng Hy (Slide 12 – 16)
-- **Slide 12–13 (Survey GitHub & Tái hiện B3):** Giới thiệu 2 kho (`aymanmali` về RS-485/CRC-16, `adwar1209` về luồng cảm biến/Wokwi). Nhấn mạnh nhóm đã tải, biên dịch sạch kho `aymanmali` với `-Wall -Wextra -Werror` và chạy đạt **3/3 ca kiểm thử**.
-- **Slide 14–15 (3 khoảng trống & SPEC bổ sung):** Chỉ ra 3 lỗ hổng làm cơ sở cải tiến B4: (1) kho chỉ chọn khu không chọn ô/không hàm chi phí, (2) **thiếu hàm mã hoá khung** nên nút không bao giờ trả lời được, (3) thiếu lọc nhiễu/trễ trạng thái.
-- **Slide 16 (Giao thức RS-485 & CRC-16):**
-  - Đọc cấu trúc khung `7 + N` byte (`0xAA 0x55 | ADDR | CMD | LEN | PAYLOAD | CRC_LO | CRC_HI`), 115200 bps 8N1, kết cuối 120 Ω, quét 500 ms.
-  - Nêu 2 cơ chế nổi bật: khung `0x11` gửi kèm 3 bit màu đèn để trung tâm **tự gửi lại lệnh `0x02`** nếu khung đèn trước bị hỏng; và **watchdog 15 giây** tự bật đèn trắng mờ + loại 3 ô của khu đó khỏi tính toán khi đứt bus.
-  - Chốt kết quả: `make test` đạt **16/16 PASS** cho `rs485_protocol` và `bus_node`, và chạy `./sim --bus` vét cạn mọi cách đảo 1–2 bit khung 10 byte bắt được **3240/3240 (100%)**.
-
-### D. Phần 3 — Vũ Thành Lâm (Slide 17 – 23)
-- **Slide 17–19 (Chức năng & vòng lặp 500 ms):** Trình bày ngắn 4 nhóm đầu vào, 5 nhóm đầu ra và lưu đồ 5 bước của vòng lặp 500 ms (H.1).
-- **Slide 20–21 (Phi chức năng & 12 ngưỡng SPEC):** Nhấn mạnh mọi ngưỡng đều có đơn vị và lý do chọn (500 ms chu kỳ quét, 2–3 s đổi đèn theo Park Agility, 2 s ổn định vào/ra & 5 s cho đỗ lệch, 15 s watchdog mất nút).
-- **Slide 22 (Máy trạng thái — H.4):** Giải thích 2 lớp chống nhiễu nối tiếp trong `sim/slot_fsm.c`: (1) **bộ lọc trung vị 3/5 mẫu**, (2) **bộ đếm ổn định 2 giây (trống/có xe) và 5 giây (đỗ lệch)** kèm cơ chế reset `pending` tránh cộng dồn khi người đi chậm qua ô.
-- **Slide 23 (Chuẩn MISRA-C):** Nêu rõ 3 mô-đun lõi áp dụng MISRA-C (`rs485_protocol`, `slot_fsm`, `allocator`), chạy `./sim --fsm` cho độ trễ TB **2005 ms ≤ 3 giây** và **0,0%** báo sai ở nhiễu 2%; riêng `slot_fsm` đạt **7/7 ca test**.
-
-### E. Phần 4 — Lê Tuấn Minh (Slide 24 – 34)
-- **Slide 24–27 (Kiến trúc & cấu trúc dữ liệu):** Đi nhanh qua đường dữ liệu (H.2), kiến trúc 4 tầng (H.3), bảng **7 mô-đun & 3 giao diện chốt** (`slot_state.h`, `rs485_protocol.h`, sơ đồ chân) cho phép phát triển song song, và sơ đồ lớp 4 lớp (H.5).
-- **Slide 28–29 (Bài báo chính & Hàm chi phí):**
-  - Kế thừa bài báo *Geng & Cassandras (IEEE Trans. ITS 2013)* (có sẵn đối chứng G trùng với `backend/state.py` của kho `aymanmali`).
-  - Rút gọn MILP thành hàm chi phí 4 thành phần chuẩn hoá `[0..1000]` nhân 1000 giữ số nguyên (`int32_t`, không float), trọng số mặc định `350/350/150/150`, kèm giữ chỗ `pg_reserve` 60 giây.
-- **Slide 30–31 (Kết quả mô phỏng & `--sweep` — ĐỈNH CAO ĂN ĐIỂM):**
-  - Chỉ vào kết quả mô phỏng **bãi 6 ô (30 xe)**: ParkPilot giảm **4,7%** quãng lái (44,8 vs 47,0 cm), giảm **1,7%** quãng đi bộ (30,5 vs 31,0 cm), **tổng giảm 3,5%** (75,3 vs 78,0 cm), giảm thời gian chờ từ 61 s xuống 54 s, lệch tải giữ nguyên 2 xe. Trên **1000 kịch bản ngẫu nhiên** (`--random 1000`), ParkPilot thắng **579**, hoà **163**, thua **258**.
-  - Chỉ vào **Bảng `--sweep`**: **1390/1771 bộ trọng số thắng G**, **262 bộ** đạt tối ưu 75,3 cm/xe — trong đó có ngay bộ mặc định `350/350/150/150` (**+0,0%** so với tốt nhất). Nếu thầy hỏi về `w4`: mở `./sim --peak`.
-- **Slide 32–34:** Tóm tắt phân công 4 thành viên, kho Git `park-pilot`, 4 gạch đầu dòng kết luận và mở phần hỏi đáp + demo trực tiếp trên máy.
+| Thứ tự / Bước | Thành viên (MSSV) | Slide PPTX (36 tr) | Slide Canva (31 tr) | Thời lượng | Trọng tâm trình bày |
+|---|---|---|---|---|---|
+| **Mở đầu & Bước 1A** | **Lê Tuấn Minh** (202414936) | Slide 1 – 4 | Slide 1 – 3 | ~1,5 phút | Đặt vấn đề tầng hầm, mục tiêu bài toán, phân biệt dẫn đường PGS vs. đỗ tự động |
+| **Bước 1B (Survey SP & Báo)** | **Trần Minh Hiệp** (202414909) | Slide 5 – 7 | Slide 4 – 7 | ~2,5 phút | Khảo sát kỹ **3 phân khúc sản phẩm thương mại** (9 SP) & **bảng so sánh 3 bài báo quốc tế** |
+| **Bước 1C (Survey GitHub)** | **Võ Phan Phượng Hy** (202414919) | Slide 8 – 10 | Slide 8 – 10 | ~2 phút | Bảng so sánh **2 kho GitHub**, kết quả biên dịch tái hiện (`3/3 PASS`) & **3 khoảng trống** |
+| **Bước 2 (SPEC)** | **Vũ Thành Lâm** (202414929) | Slide 11 – 14 | Slide 11 – 14 | ~2 phút | Đặc tả tín hiệu I/O (`3,3 V`), yêu cầu phi chức năng & **12 ngưỡng SPEC** rút từ Bước 1 |
+| **Bước 3 (Kế hoạch & Phân công)** | **Lê Tuấn Minh** (202414936) | Slide 15 – 16 | Slide 15 | ~1,5 phút | Ràng buộc SMART, WBS 7 tuần (2 nhánh), 3 giao diện chốt & **bảng phân công 4 thành viên** |
+| **Bước 4 (Sơ đồ khối & Thiết kế)** | **Minh · Lâm · Hy** | Slide 17 – 24 | Slide 16 – 22 | ~2,5 phút | Sơ đồ khối luồng dữ liệu, 4 tầng / 7 module, vòng lặp 500 ms, khung RS-485, FSM & MISRA-C |
+| **Bước 5 – 6 (Tính toán & Tối ưu)** | **Trần Minh Hiệp · Lê Tuấn Minh** | Slide 25 – 31 | Slide 23 – 27 | ~2 phút | Tính hình học IR, nguồn `5V–3A` tách nhánh, **3 mạch khớp áp** (`14 IR cấp 3,3 V`), BOM `974k`, so sánh tối ưu phần cứng & quét `1.771` trọng số `--sweep` |
+| **Bước 7 – 9 (Kiểm thử & Mở rộng)** | **Lê Tuấn Minh** (202414936) | Slide 32 – 36 | Slide 28 – 31 | ~1,5 phút | Kết quả mô phỏng 30 xe / 1.000 kịch bản, `29/29 test PASS`, **thực nghiệm nạp 3 bo MCU thật** & định hướng Thương mại hóa / B2B (Bước 8–9) |
 
 ---
 
-## 3. Lệnh demo & sửa code trực tiếp trên máy (Tiêu chí 5)
+## 2. Gợi ý điểm nhấn trình bày theo từng bước
 
-Cả 4 bạn mở sẵn Terminal tại thư mục `ParkPilot/sim`:
+### A. Bước 1 — Xác định nhu cầu & Khảo sát hiện trạng *(Trọng tâm số 1)*
+- **Minh (Mở đầu & Bước 1A):** Nêu gọn nhu cầu bãi đỗ tầng hầm (>80% lấp đầy, mất GPS, xe đi lòng vòng & đỗ đè vạch); chốt rõ ParkPilot là **hệ dẫn đường & điều phối chỗ đỗ (người tự lái)**, không phải hệ cơ khí pallet/robot.
+- **Hiệp (3 phân khúc sản phẩm & 3 bài báo khoa học):**
+  - Chỉ vào **bảng 3 phân khúc sản phẩm**:
+    1. *Cao cấp (150–300 USD/ô — Park Agility, INDECT, Hikvision):* Học ngưỡng đổi đèn `2–3 s` và tính năng bắt đỗ lệch, nhưng không gộp 6 ô như INDECT và không dùng Camera AI tốn Server.
+    2. *Tầm trung (60–150 USD/ô — Entry2Exit, Kyosis, Omnitec):* Học lọc nhiễu tại đầu đo (`< 1%` sai), hiển thị phân cấp 3 lớp và phân loại xe, nhưng khắc phục việc để tài xế tự chọn ô.
+    3. *Phổ thông dân dụng (15–50 USD — Swann, Hella PDC, Mazda 3):* Học dẫn dừng 3 vùng `Xanh – Cam – Đỏ` (`90 / 60 / 30 cm`), đưa cảm biến cố định lên vách ô bằng `VL53L0X`.
+  - Chỉ vào **bảng so sánh 3 bài báo quốc tế**:
+    1. *Geng & Cassandras (IEEE Trans. ITS 2013):* Giảm thời gian đỗ `70,85 → 35,34 (-50,1%)` so với đối chứng **G**; kế thừa chuẩn hóa + giữ chỗ (co từ `1 giờ` xuống `60 s`) + baseline **G**, thay MILP số thực bằng duyệt số nguyên `×1000` chuẩn MISRA-C.
+    2. *Mohandes et al. (IET ITS 2019):* Thực nghiệm chứng minh cảm biến vật lý từng ô ổn định vượt camera; thay HC-SR04 (`45 mm > ô 1:64 rộng 42 mm`) bằng `2 × IR MH-IR01 (14 mm)` + `STM32 (3 USART)`.
+    3. *Bo Li et al. (PLOS ONE 2017):* Mở rộng khung MADM 3 yếu tố thành **hàm chi phí MADM 4 thành phần** cấp từng ô đỗ nội bộ.
+- **Hy (2 kho mã nguồn mở GitHub & Tái hiện):**
+  - Đối chiếu kỹ 2 kho: `adwar1209` (7 tệp, 380 dòng ESP-IDF, 4×HC-SR04 `< 50 cm`, timeout `30 ms`, gửi MQTT định kỳ `2 s`, không license, thiếu lọc nhiễu & cổng) vs. `aymanmali` (MIT, 63 tệp, khung RS-485 `0xAA 0x55` `115.200 bps`, CRC-16 `0xA001`, watchdog `15 s`, PCB `12–24 V`).
+  - Nhấn mạnh đã tải & biên dịch sạch `clang -Wall -Wextra -Werror -std=c99` (`0 cảnh báo`, `3/3 PASS`, vector `"123456789" → 0x4B37`), phát hiện **3 khoảng trống cốt lõi**: (1) `backend/state.py` chỉ chọn khu nhiều ô trống nhất (= **Đối chứng G**), (2) thiếu hàm `encode` ở MCU nên nút không trả lời được, (3) thiếu lọc nhiễu & bắt đỗ lệch.
+
+### B. Bước 2 — Yêu cầu kỹ thuật (SPEC) *(Lâm)*
+- Trình bày 4 nhóm đầu vào (nhấn mạnh **12 cảm biến IR ô + 2 IR cổng đều cấp 3,3 V**), 5 nhóm đầu ra và 12 ngưỡng SPEC — chỉ rõ mọi con số đều có nguồn gốc từ khảo sát Bước 1 (`≤ 3 s`, `115.200 bps`, `120 Ω`, ổn định `2 s / 5 s`, giữ chỗ `60 s`, watchdog `15 s`).
+
+### C. Bước 3 — Lập kế hoạch & Phân công công việc *(Trọng tâm số 2 — Minh)*
+- Nêu chiến lược **2 nhánh song song** (Phần mềm `sim/` chạy ngay Tuần 1 không chờ linh kiện; Phần cứng nằm trên đường tới hạn 7 tuần) nhờ chốt cứng **3 hợp đồng giao diện** (`rs485_protocol.h`, `slot_state.h`, sơ đồ chân `03-PHAN-CUNG.md`).
+- Chỉ rõ trên **Bảng phân công 4 thành viên**: ranh giới phân công trùng khít ranh giới module mã nguồn và khối mạch, mỗi người đều có đầu việc khảo sát, tính toán, tệp code C/C++ và bộ lệnh kiểm chứng độc lập.
+
+### D. Bước 4 — Thiết kế sơ đồ khối *(Minh, Lâm, Hy)*
+- **Minh:** Sơ đồ khối luồng dữ liệu (H.2), kiến trúc 4 tầng (H.3), bảng 7 module và sơ đồ lớp `< 300 byte` RAM tĩnh không dùng `malloc` (H.5).
+- **Hy:** Khung nhị phân RS-485 `7 + N` byte (khung trạng thái `10 byte`), tự viết `spg_encode_frame`, kèm 3 bit phản hồi màu đèn để trung tâm tự phát lại `0x02` khi nhiễu và watchdog `15 s`.
+- **Lâm:** Vòng lặp `500 ms` (H.1), FSM 5 trạng thái với 2 lớp chống nhiễu nối tiếp (`lọc trung vị 3/5 mẫu` + `bộ đếm ổn định 2 s / 5 s` có xóa `pending`) và tuân thủ **MISRA-C** trên 3 module lõi.
+
+### E. Bước 5 & Bước 6 — Tính toán chọn linh kiện & Chọn phương án tối ưu *(Hiệp, Minh)*
+- **Hiệp (Tính toán & Tối ưu phần cứng):**
+  - Hình học ô `75 × 42 mm` → chọn IR chỉnh được `2–30 cm` vặn `~7 cm`, đặt 2 mắt cách nhau `24 mm` bắt đỗ lệch.
+  - Tổng dòng đỉnh xấu nhất `~2,43 A` (riêng 2 servo SG90 khởi động `~1,4 A`) → chọn nguồn `5 V – 3 A (dự phòng 1,23×)`, **tách 2 nhánh 5 V riêng chung Star-GND** + tụ `470 / 1.000 µF`.
+  - **3 điểm khớp mức áp 5 V ↔ 3,3 V** (HAY ĐƯỢC HỎI): (1) `MAX3485 3,3 V` (hoặc chia áp `1k/2k`) cho ESP32 `GPIO16`, trong khi `PA10` STM32 chịu 5 V; (2) Đệm `74AHCT125` nâng `3,3 V → 5 V` cho WS2812; (3) **`PA0–PA7` STM32F103 tích hợp ADC không chịu 5 V** → cấp đồng bộ `3,3 V` cho cả 14 cảm biến IR LM393. Tổng BOM `974.000 đ < 1,2 triệu`.
+  - Bảng so sánh chọn phương án tối ưu: vì sao chọn `STM32 Blue Pill` (loại Arduino Nano 1 UART), `2×IR MH-IR01` (loại HC-SR04 `45 mm`), `VL53L0X I2C`, `RS-485 + WS2812 đúc sẵn`, và `Dev Kit + Shield` (kèm đối chiếu PCB công nghiệp `aymanmali`).
+- **Minh (Tối ưu thuật toán & Trọng số):**
+  - Rút gọn MILP thành hàm chi phí số nguyên 4 thành phần nhân `1000` (`int32_t`, MISRA-C).
+  - Quét vét cạn **`1.771` bộ trọng số (`./sim --sweep`)**: `1.390/1.771` bộ thắng G, chốt bộ `350/350/150/150` chạm đúng cực tiểu toàn cục **`75,3 cm/xe (-3,5% vs G)`**, giữ lệch tải `2 xe`, giảm chờ `61 s → 54 s`.
+
+### F. Bước 7, 8, 9 — Kiểm thử (Mô phỏng + 3 bo thật) & Định hướng Thương mại hóa *(Minh)*
+- **Bước 7A (Mô phỏng `sim/`):** `29/29 test PASS`, `--bus` bắt `3.240/3.240 (100%)` lỗi 1–2 bit, `--fsm` `1.000` lượt nhiễu 2% đạt `0,0%` sai & trễ `2.005 ms ≤ 3 s`, thắng `579/1.000` kịch bản ngẫu nhiên.
+- **Bước 7B (Thực nghiệm `firmware/` PlatformIO dùng chung mã `sim/`):** Đã nạp chạy thật **Vietduino ESP32 + 2 bo STM32 Blue Pill 128 KB** (loại sớm 1 bo 64 KB hỏng `PA10`), đo khung UART thật `~2,5 ms`/nút (chu kỳ `~22,5 ms`), rút cáp đúng `15 s` báo `MAT LIEN LAC`, đọc thanh ghi SWD xác nhận `TIM4+DMA` phát chuẩn `800 kHz` WS2812 (`0,28/0,75 µs`), quay đồng thời 2 servo `667/1.667 µs` không sụt áp reset (Heap `344.888 B`).
+- **Bước 8 & 9 (Ngoài phạm vi học phần):** Nêu gọn lộ trình lên PCB công nghiệp `12–24 V` có TVS `SM712/SMBJ28A`, cảm biến `IP65`, giá SMT `< 15–25 USD/ô` cho các bãi đỗ hầm tòa nhà vừa (`50–300 chỗ`) và bảo trì thay nóng từng nút.
+
+---
+
+## 3. Lệnh demo & sửa code trực tiếp trên máy khi bảo vệ
+
+Mở Terminal tại `ParkPilot/sim`:
 
 ```bash
-make demo                              # chạy trọn bộ 6 bước: 29 test + --bus + --fsm + 30 xe + --random 1000 + --sweep
-make test                              # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
+make demo                              # chạy trọn bộ 6 bước kiểm chứng tự động
+make test                              # 29/29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator)
 ./sim                                  # Minh: so sánh ParkPilot vs Đối chứng G (30 xe)
-./sim --random 1000                    # Minh: 1000 kịch bản ngẫu nhiên (thắng 579 / hoà 163 / thua 258)
-./sim --peak                           # Minh: kịch bản giờ cao điểm (thấy tác dụng của w4)
+./sim --random 1000                    # Minh: 1.000 kịch bản ngẫu nhiên (thắng 579 / hòa 163 / thua 258)
+./sim --peak                           # Minh: kịch bản cao điểm bão hòa (thấy tác dụng của w4)
 ./sim --w1 700 --w2 100 --w3 100 --w4 100   # Minh: đổi trọng số trực tiếp theo yêu cầu của thầy
-./sim --sweep                          # Minh: quét toàn bộ 1771 tổ hợp trọng số
-./sim --bus                            # Hy: khung hex RS-485 (10 byte) & vét cạn 3240 lỗi 1-2 bit
-./sim --fsm --noise 20                 # Lâm: 5 tình huống & 1000 lượt nhiễu 2% (lọc 3 vs 5 mẫu)
+./sim --sweep                          # Minh: quét vét cạn 1.771 tổ hợp trọng số
+./sim --bus                            # Hy: khung hex RS-485 (10 B) & vét cạn 3.240 lỗi 1–2 bit
+./sim --fsm --noise 20                 # Lâm: 5 tình huống & 1.000 lượt nhiễu 2% (lọc 3 vs 5 mẫu)
 ```
-
-### Nếu thầy yêu cầu sửa code tại chỗ theo từng người
-- **Minh:**
-  - Đổi trọng số ngay bằng CLI (`./sim --w1 ... --w2 ...`) hoặc sửa mặc định trong `sim/sim_main.c` dòng 136, hoặc đổi khoảng cách 1 ô trong `sim/park_graph.c` dòng 14–16 rồi chạy `make && ./sim`.
-- **Hy:**
-  - Mở `sim/rs485_protocol.c` (dòng 7: `spg_crc16_modbus`, dòng 28: `spg_encode_frame`, dòng 56: `spg_decode_frame`) và `sim/bus_node.c` (`node_on_frame`, `master_watchdog`).
-  - Nếu thầy bảo thử hỏng bit hoặc đổi timeout: sửa `OFFLINE_MS` trong `sim/bus_node.h` dòng 15 hoặc bit lật trong `sim/test_all.c` dòng 48 rồi chạy `make test`.
-- **Lâm:**
-  - Mở `sim/slot_fsm.c` (`median_win`, `slot_tick`) và `sim/slot_fsm.h` (`SLOT_SETTLE_MS = 5000U`).
-  - Nếu thầy bảo đổi thời gian chống nhiễu (ví dụ 3 giây thay vì 5 giây) hoặc tăng cửa sổ lọc lên 5 mẫu: sửa `SLOT_SETTLE_MS` / `slot_init(&s, 5U)` rồi chạy `make test`.
-- **Hiệp:**
-  - Mở `03-PHAN-CUNG.md` (Mục 3, 4, 5, 6) giải thích sơ đồ chân, nguồn tách 2 nhánh và 3 điểm khớp áp; chạy `make test` và `./sim` chứng minh nắm được tổng thể dự án.
-
----
-
-## 4. Tin nhắn mẫu đăng ký xung phong trên Teams (gửi trước 19:00 ngày 15/12)
-
-> Em chào thầy ạ. Em là Lê Tuấn Minh (MSSV: 202414936), đại diện **Nhóm 17 (ParkPilot)** mã lớp **176063** (gồm 4 thành viên: Lê Tuấn Minh, Võ Phan Phượng Hy, Vũ Thành Lâm, Trần Minh Hiệp). Nhóm 17 xin đăng ký xung phong bảo vệ vào buổi học ngày 16/12 ạ. Em cảm ơn thầy!

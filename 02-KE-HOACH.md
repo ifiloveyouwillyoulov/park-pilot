@@ -1,4 +1,6 @@
-# Kế hoạch triển khai ParkPilot
+# Kế hoạch triển khai ParkPilot (Bước 3 — Quy trình thiết kế 9 bước)
+
+> Hồ sơ đầy đủ của cả 9 bước thiết kế (*Bước 1: Nhu cầu & Khảo sát 3 phân khúc SP / 3 bài báo / 2 kho GitHub → Bước 2: SPEC → Bước 3: Lập kế hoạch & Phân công → Bước 4: Sơ đồ khối → Bước 5: Tính toán & Chọn linh kiện → Bước 6: Phương án tối ưu → Bước 7: Kiểm thử → Bước 8–9: Thương mại hóa & Bán hàng*) được trình bày chi tiết tại [`06-QUY-TRINH-9-BUOC.md`](06-QUY-TRINH-9-BUOC.md).
 
 ## 1. Sáu đầu việc lớn
 

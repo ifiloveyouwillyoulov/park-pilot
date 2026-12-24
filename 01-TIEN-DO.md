@@ -24,6 +24,15 @@ Ghi theo ngày, mới nhất ở trên.
 | Đặt hàng linh kiện | Đã có cụm vi điều khiển & mạch nạp | Đã có 1 Vietduino ESP32, 2 Blue Pill 128 KB (nhãn A, B) + 1 Blue Pill 64 KB dự phòng, 1 ST-Link V2. Còn thiếu: MAX3485/MAX485, cảm biến IR, thanh WS2812 + 74AHCT125, servo SG90, VL53L0X, màn hình I2C, nguồn 5 V 3 A |
 | Lắp ráp mô hình | Đang chuẩn bị (đã xong phần vi điều khiển) | Chờ lắp nốt cảm biến, thu phát RS-485, đèn/servo và dựng sàn tỉ lệ 1:64 |
 
+## 23–24/12/2026 (chuẩn hóa cấu trúc dự án & đồng bộ 2 bộ Slide theo Quy trình thiết kế 9 bước)
+
+- **Biên soạn hồ sơ chuẩn Quy trình 9 bước (`06-QUY-TRINH-9-BUOC.md`):**
+  - Tổ chức lại toàn bộ lập luận kỹ thuật theo đúng 9 bước chuẩn (*Bước 1: Nhu cầu & Khảo sát → Bước 2: SPEC → Bước 3: Lập kế hoạch & Phân công → Bước 4: Sơ đồ khối → Bước 5: Tính toán & Chọn linh kiện → Bước 6: Chọn phương án tối ưu → Bước 7: Chế tạo & Kiểm thử → Bước 8–9: Thương mại hóa & Bán hàng*).
+  - Đào sâu **2 trọng tâm chấm điểm**: (1) Khảo sát đầy đủ **3 phân khúc sản phẩm thương mại**, **3 bài báo quốc tế** và **2 kho GitHub** bằng các bảng so sánh kỹ lưỡng (*làm gì, thông số đạt được, ưu/nhược điểm, áp dụng vào đồ án*); (2) **Phân công công việc chi tiết cho 4 thành viên** gắn trực tiếp tới từng tệp mã nguồn, khối phần cứng và lệnh kiểm chứng độc lập.
+- **Tái cấu trúc đồng bộ cả 2 bộ Slide thuyết trình & Kịch bản bảo vệ:**
+  - `Slide-ParkPilot-Nhom17.pptx` (**36 trang**, chuẩn màu Navy HUST) và `Slide-ParkPilot-Nhom17-Canva.pptx` / `.pdf` (**31 trang**, xuất từ bản Canva `DAHejZEXs-A`): sắp xếp lại đúng mạch Bước 1 → Bước 9, bổ sung các slide bảng so sánh 3 bài báo, bảng so sánh 2 kho GitHub, bảng phân công Bước 3, kết quả thực nghiệm 3 bo MCU thật (Bước 7) và định hướng Bước 8–9; đồng thời sửa chuẩn thông số **`PA0–PA7` không chịu 5 V (cấp `3,3 V` cho cả 14 cảm biến IR)** trên toàn bộ slide.
+  - Cập nhật `05-KICH-BAN-BAO-VE.md` và `README.md` khớp với cấu trúc 9 bước mới.
+
 ## 21/12/2026 (nạp xong cả 3 bo, bus ESP32 ↔ từng nút chạy đúng)
 
 **Danh sách bo sau ngày 21/12:**
