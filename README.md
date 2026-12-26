@@ -28,13 +28,13 @@ Toàn bộ hồ sơ thiết kế, hai bộ Slide thuyết trình và kịch bả
 
 | Bước | Giai đoạn quy trình | Trọng tâm & Kết quả trong dự án ParkPilot |
 |---|---|---|
-| **Bước 1** | **Xác định nhu cầu & Khảo sát** | Khảo sát sâu **3 phân khúc sản phẩm thương mại** (9 SP), **3 bài báo quốc tế** (*Geng & Cassandras 2013*, *Mohandes 2019*, *Bo Li 2017*) và **2 kho GitHub** (`adwar1209`, `aymanmali` MIT — biên dịch `3/3 PASS`); chỉ ra 3 khoảng trống cốt lõi |
-| **Bước 2** | **Xác định yêu cầu kỹ thuật (SPEC)** | Đặc tả tín hiệu Đầu vào (`3,3 V`), Đầu ra, yêu cầu phi chức năng và **12 ngưỡng SPEC định lượng** kế thừa từ Bước 1 |
-| **Bước 3** | **Lập kế hoạch & Phân công** | Khung SMART (`< 1,2 triệu`, `7 tuần`), 2 nhánh song song, 3 giao diện chốt sớm và **phân công chi tiết 4 thành viên** theo ranh giới module |
-| **Bước 4** | **Thiết kế sơ đồ khối** | Sơ đồ khối phần cứng phân tán, luồng dữ liệu, kiến trúc 4 tầng / 7 mô-đun, khung RS-485 CRC-16, FSM 5 trạng thái & cấu trúc dữ liệu (`< 300 B` RAM tĩnh) |
+| **Bước 1** | **Xác định nhu cầu & Khảo sát** | Khảo sát sâu **3 phân khúc sản phẩm thương mại** (9 SP kèm giá & link), **3 bài báo quốc tế** (*Geng 2013*, *Mohandes 2019*, *Bo Li 2017*) và **2 kho GitHub** (`adwar1209`, `aymanmali` MIT — `3/3 PASS`); lập **Bảng kết luận tổng hợp sau khảo sát** & chốt 5 HLR |
+| **Bước 2** | **Xác định yêu cầu kỹ thuật (SPEC)** | Hệ thống hóa **10 yêu cầu chức năng (`FR01–FR10`)** và **8 yêu cầu phi chức năng (`NFR01–NFR08`)**, đặc tả I/O (`3,3 V`), bảng chân lý ô đỗ và **12 ngưỡng SPEC định lượng** truy vết xuyên suốt |
+| **Bước 3** | **Lập kế hoạch & Phân công** | Khung SMART (`< 1,2 triệu`, `7 tuần`), 2 nhánh song song, 3 giao diện chốt sớm, phân công 4 vai trò và **Bảng bàn giao tệp cụ thể kèm hạn hoàn thành** |
+| **Bước 4** | **Thiết kế sơ đồ khối** | Sơ đồ khối phần cứng phân tán, luồng dữ liệu, kiến trúc 4 tầng / 7 mô-đun, trình tự khởi động & dung lượng `.elf` thực tế 3 bo, khung RS-485 CRC-16, API MQTT & FSM 5 trạng thái |
 | **Bước 5** | **Tính toán thiết kế & Chọn linh kiện** | Tính hình học ô `1:64` (IR `7 cm`), dòng đỉnh `2,43 A → nguồn 5V–3A` tách 2 nhánh, bus `115.200 bps` & trở `120 Ω`, **3 mạch khớp áp** (`14 IR cấp 3,3 V`), `TIM4+DMA` `800 kHz` & BOM `974.000 đ` |
-| **Bước 6** | **Chọn phương án tối ưu** | Bảng so sánh đa tiêu chí tối ưu phần cứng (`STM32 Blue Pill`, `2×IR MH-IR01`, `VL53L0X`, `RS-485`) & quét **`1.771` bộ trọng số (`--sweep`)** chốt bộ tối ưu `350/350/150/150` (`-3,5%` vs G) |
-| **Bước 7** | **Chế tạo mẫu & Kiểm thử** | Mã lõi `sim/` đạt **`29/29 PASS`**, `--bus` bắt **`3.240/3.240`** lỗi bit, `--fsm` trễ **`2.005 ms`** (`0,0%` sai); đã nạp chạy thật **3 bo MCU (`ESP32 + 2 STM32 128 KB`)**, UART `~22,5 ms`, watchdog `15 s`, SWD WS2812 & 2 servo |
+| **Bước 6** | **Chọn phương án tối ưu** | Bảng so sánh đa tiêu chí tối ưu phần cứng (`STM32 Blue Pill`, `2×IR MH-IR01`, `VL53L0X`, `RS-485`), đối chiếu PCB công nghiệp & quét **`1.771` bộ trọng số (`--sweep`)** chốt `350/350/150/150` (`-3,5%` vs G) |
+| **Bước 7** | **Chế tạo mẫu & Kiểm thử** | Mã lõi `sim/` đạt **`29/29 PASS`**, `--bus` bắt **`3.240/3.240`** lỗi bit, `--fsm` trễ **`2.005 ms`** (`0,0%` sai); chạy thật **3 bo MCU (`ESP32 + 2 STM32 128 KB`)**, **Bảng 7 kịch bản xử lý sự cố – dự phòng** & 4 bài đo vật lý |
 | **Bước 8–9** | **Thương mại hóa & Triển khai B2B** | Định hướng ngoài phạm vi học phần: lộ trình lên PCB công nghiệp `12–24 V` (TVS `SM712/SMBJ28A`, đầu đo `IP65`, giá SMT `< 15–25 USD/ô`) và giải pháp B2B cho bãi đỗ vừa `50–300 chỗ` |
 
 ## Kết quả mô phỏng và kiểm thử
@@ -53,7 +53,7 @@ Toàn bộ hồ sơ thiết kế, hai bộ Slide thuyết trình và kịch bả
 |---|---|---|---|
 | 1 | Khảo sát & chốt chỉ tiêu SPEC | ✅ Hoàn thành | 9 sản phẩm thương mại, 3 bài báo (chính: Geng & Cassandras 2013), 2 kho GitHub, 12 ngưỡng kỹ thuật |
 | 2 | Thiết kế kiến trúc & mã lõi C99/MISRA-C (`sim/`) | ✅ Hoàn thành | Kiến trúc 4 tầng / 7 mô-đun, quy mô 6 ô (2 khu × 3 ô), **29/29 test PASS**, giảm 3,5% tổng quãng đường |
-| 3 | Báo cáo cuối kỳ & Slide thuyết trình | ✅ Hoàn thành | Báo cáo Word 8 chương (có Mục 7.7 + Hình 8), Slide PowerPoint 34 trang & bản Canva đồng bộ bản 6 ô |
+| 3 | Báo cáo cuối kỳ & Slide thuyết trình | ✅ Hoàn thành | Báo cáo Word 8 chương (**41 bảng**, `FR01–FR10 / NFR01–NFR08`, kết luận khảo sát, bàn giao file, dung lượng `.elf`, bảng dự phòng sự cố & link bấm được) + Slide PowerPoint **47 trang** đầy đủ bảng |
 | 4 | Firmware PlatformIO (`firmware/`) | ✅ Hoàn thành | 3 môi trường (`esp32_master`, `node_a`, `node_b`) dùng chung trực tiếp mã lõi `sim/`, có driver WS2812 TIM4+DMA |
 | 5 | Nạp mạch & kiểm chứng giao tiếp trên bo thật | ✅ Hoàn thành | Đã nạp cả 3 bo (1 ESP32 + 2 STM32 128 KB), nối thử UART 3,3 V từng nút lên `ONLINE` (~22,5 ms), kiểm tra PWM WS2812 qua SWD |
 | 6 | Đấu ngoại vi, bus RS-485 đa nút & dựng sàn mô hình | 🔄 Đang thực hiện | Chờ lắp MAX3485/MAX485, 12 cảm biến IR ô + 2 IR cổng, thanh WS2812, servo SG90, VL53L0X, màn hình I2C |
@@ -66,7 +66,7 @@ Toàn bộ hồ sơ thiết kế, hai bộ Slide thuyết trình và kịch bả
 | STM32 nút Khu A (`node_a`, địa chỉ 1) | ✅ Đã nạp, chạy | Blue Pill 128 KB (nhãn **A**); đọc RAM qua SWD: địa chỉ 1, 3 ô trống, PC13 nháy 1 Hz / 5 Hz, IWDG 4 s |
 | STM32 nút Khu B (`node_b`, địa chỉ 2) | ✅ Đã nạp, chạy | Blue Pill 128 KB (nhãn **B**); đọc RAM qua SWD: địa chỉ 2, 3 ô trống, PC13 nháy, IWDG 4 s |
 | Bus ESP32 ↔ từng nút (nối thẳng UART 3,3 V) | ✅ Chạy đúng | Nút được nối chuyển `ONLINE FFF`, nút kia `OFFLINE XXX`; chu kỳ hỏi ~22,5 ms, nút nhận khung đều và đổi màu theo lệnh `SET_LED` |
-| Driver WS2812 (`PB6`, TIM4 + DMA1 kênh 7) | ✅ Viết xong, kiểm tra thanh ghi | PWM 800 kHz (`ARR=89`), bit 0/1 = 0,40/0,80 µs (`29/58` nhịp), DMA gửi trọn khung 8 bóng (2 bóng/ô + 1 bóng ngăn), làm tươi 1 Hz |
+| Driver WS2812 (`PB6`, TIM4 + DMA1 kênh 7) | ✅ Viết xong, kiểm tra thanh ghi | PWM 800 kHz (`ARR=89`), bit 0/1 = 0,28/0,75 µs (`20/54` nhịp, `RESET=300 µs`, tự kiểm tra R–G–B), DMA gửi trọn khung 8 bóng, làm tươi 1 Hz |
 | 2 servo thanh chắn (ESP32 GPIO18/19) | ✅ Đã thử | Lệnh `1`/`2` mở cổng vào/ra, `3` quay hết dải 0°–180°; đóng 667 µs, mở 1667 µs (90°); không sụt áp khi cấp từ USB |
 | Bus 2 nút cùng lúc qua MAX3485 / MAX485 | ⏳ Chờ linh kiện | Có sẵn cờ `-DBUS_TX_OPEN_DRAIN=1` trong `firmware/platformio.ini` nếu muốn thử gộp 2 nút tạm khi chưa có MAX3485 |
 | Cảm biến IR, WS2812 thật, VL53L0X, màn hình | ⏳ Chờ linh kiện | **Lưu ý an toàn:** cảm biến IR nối vào `PA0–PA5` của STM32 **bắt buộc cấp 3,3 V** (chỉ `PA8–PA15` mới chịu 5 V) |
@@ -114,8 +114,9 @@ make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator
 
 | Tệp / Thư mục | Nội dung |
 |---|---|
-| `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, 8 hình, Mục 7.7 kết quả mô phỏng & kiểm thử) |
-| `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ chuẩn HUST (36 trang, tái cấu trúc theo **Quy trình thiết kế 9 bước**) |
+| `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, **41 bảng**, 8 hình, `FR01–FR10 / NFR01–NFR08`, kết luận khảo sát, dung lượng `.elf`, bảng bàn giao & dự phòng sự cố, 20 link bấm trực tiếp) |
+| `06-QUY-TRINH-9-BUOC.md` | Hồ sơ kỹ thuật chi tiết theo **Quy trình thiết kế hệ thống nhúng 9 bước** (khảo sát 3 phân khúc, kết luận khảo sát, `FR/NFR`, WBS & bàn giao, tính toán, kiểm thử & dự phòng) |
+| `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ chuẩn HUST (**47 trang**, bao phủ đủ toàn bộ 41 bảng chi tiết, 8 hình vẽ & link bấm trực tiếp) |
 | `Slide-ParkPilot-Nhom17-Canva.pptx` / `.pdf` | Bản slide thiết kế trên Canva (31 trang, đồng bộ **Quy trình thiết kế 9 bước**) |
 | `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 29 ca kiểm thử |
 | `firmware/` | Project PlatformIO cho phần cứng thật: `esp32_master` (ESP32) và `node_a`/`node_b` (Blue Pill, có driver WS2812), dùng chung mã lõi trong `sim/` |

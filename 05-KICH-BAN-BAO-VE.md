@@ -1,21 +1,21 @@
 # Kịch bản bảo vệ ParkPilot — Nhóm 17 (Theo Quy trình thiết kế 9 bước)
 
-Tài liệu dùng chung cho 4 thành viên, đồng bộ cả 2 bộ Slide (**PowerPoint chuẩn HUST 36 trang** `Slide-ParkPilot-Nhom17.pptx` và **bản Canva 31 trang** `Slide-ParkPilot-Nhom17-Canva.pptx`/`.pdf`). Tổng thời lượng trình bày dự kiến **13–15 phút** (tập trung rõ **2 trọng tâm: Khảo sát & Phân công công việc**).
+Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoint chuẩn HUST 47 trang đầy đủ bảng & link** (`Slide-ParkPilot-Nhom17.pptx`) và Báo cáo Word 41 bảng (`Bao-cao-ParkPilot-Nhom17.docx`). Tổng thời lượng trình bày dự kiến **13–15 phút** (tập trung rõ **2 trọng tâm: Khảo sát + Kết luận sau khảo sát & Phân công + Bàn giao tệp theo hạn**).
 
 ---
 
 ## 1. Phân chia thời lượng và thứ tự trình bày theo Quy trình 9 bước
 
-| Thứ tự / Bước | Thành viên (MSSV) | Slide PPTX (36 tr) | Slide Canva (31 tr) | Thời lượng | Trọng tâm trình bày |
-|---|---|---|---|---|---|
-| **Mở đầu & Bước 1A** | **Lê Tuấn Minh** (202414936) | Slide 1 – 4 | Slide 1 – 3 | ~1,5 phút | Đặt vấn đề tầng hầm, mục tiêu bài toán, phân biệt dẫn đường PGS vs. đỗ tự động |
-| **Bước 1B (Survey SP & Báo)** | **Trần Minh Hiệp** (202414909) | Slide 5 – 7 | Slide 4 – 7 | ~2,5 phút | Khảo sát kỹ **3 phân khúc sản phẩm thương mại** (9 SP) & **bảng so sánh 3 bài báo quốc tế** |
-| **Bước 1C (Survey GitHub)** | **Võ Phan Phượng Hy** (202414919) | Slide 8 – 10 | Slide 8 – 10 | ~2 phút | Bảng so sánh **2 kho GitHub**, kết quả biên dịch tái hiện (`3/3 PASS`) & **3 khoảng trống** |
-| **Bước 2 (SPEC)** | **Vũ Thành Lâm** (202414929) | Slide 11 – 14 | Slide 11 – 14 | ~2 phút | Đặc tả tín hiệu I/O (`3,3 V`), yêu cầu phi chức năng & **12 ngưỡng SPEC** rút từ Bước 1 |
-| **Bước 3 (Kế hoạch & Phân công)** | **Lê Tuấn Minh** (202414936) | Slide 15 – 16 | Slide 15 | ~1,5 phút | Ràng buộc SMART, WBS 7 tuần (2 nhánh), 3 giao diện chốt & **bảng phân công 4 thành viên** |
-| **Bước 4 (Sơ đồ khối & Thiết kế)** | **Minh · Lâm · Hy** | Slide 17 – 24 | Slide 16 – 22 | ~2,5 phút | Sơ đồ khối luồng dữ liệu, 4 tầng / 7 module, vòng lặp 500 ms, khung RS-485, FSM & MISRA-C |
-| **Bước 5 – 6 (Tính toán & Tối ưu)** | **Trần Minh Hiệp · Lê Tuấn Minh** | Slide 25 – 31 | Slide 23 – 27 | ~2 phút | Tính hình học IR, nguồn `5V–3A` tách nhánh, **3 mạch khớp áp** (`14 IR cấp 3,3 V`), BOM `974k`, so sánh tối ưu phần cứng & quét `1.771` trọng số `--sweep` |
-| **Bước 7 – 9 (Kiểm thử & Mở rộng)** | **Lê Tuấn Minh** (202414936) | Slide 32 – 36 | Slide 28 – 31 | ~1,5 phút | Kết quả mô phỏng 30 xe / 1.000 kịch bản, `29/29 test PASS`, **thực nghiệm nạp 3 bo MCU thật** & định hướng Thương mại hóa / B2B (Bước 8–9) |
+| Thứ tự / Bước | Thành viên (MSSV) | Slide PPTX (47 tr) | Thời lượng | Trọng tâm trình bày |
+|---|---|---|---|---|
+| **Mở đầu & Bước 1A** | **Lê Tuấn Minh** (202414936) | Slide 1 – 4 | ~1,5 phút | Đặt vấn đề tầng hầm (5W1H), phân biệt dẫn đường PGS vs. đỗ tự động & 5 công nghệ đầu đo |
+| **Bước 1B (Survey SP & Báo)** | **Trần Minh Hiệp** (202414909) | Slide 5 – 7 | ~2,5 phút | Khảo sát kỹ **3 phân khúc sản phẩm thương mại** (9 SP kèm giá & link) & **bảng so sánh 3 bài báo quốc tế** |
+| **Bước 1C (GitHub & Kết luận)** | **Võ Phan Phượng Hy** (202414919) | Slide 8 – 10 | ~2 phút | Bảng **2 kho GitHub**, biên dịch tái hiện (`3/3 PASS`), 3 khoảng trống & **Bảng 3.3 Kết luận sau khảo sát** |
+| **Bước 2 (SPEC & FR/NFR)** | **Vũ Thành Lâm** (202414929) | Slide 11 – 16 | ~2 phút | Mã hóa **`FR01–FR10` & `NFR01–NFR08`**, đặc tả I/O (`3,3 V`), bảng chân lý ô & **12 ngưỡng SPEC** |
+| **Bước 3 (Kế hoạch & Bàn giao)** | **Lê Tuấn Minh** (202414936) | Slide 17 – 19 | ~1,5 phút | Khung SMART, WBS 7 tuần (2 nhánh, 3 giao diện), phân công 4 người & **Bảng 7.3b bàn giao tệp theo hạn** |
+| **Bước 4 (Sơ đồ khối & API)** | **Minh · Lâm · Hy** | Slide 20 – 31 | ~2,5 phút | Luồng dữ liệu, 4 tầng / 7 module, vòng lặp 500 ms, khung RS-485, FSM, MISRA-C, **dung lượng `.elf` & API MQTT** |
+| **Bước 5 – 6 (Tính toán & Tối ưu)** | **Trần Minh Hiệp · Lê Tuấn Minh** | Slide 32 – 40 | ~2 phút | Hình học IR, nguồn `5V–3A` tách nhánh, **3 khớp áp (`3,3 V`)**, chân GPIO, BOM `974k`, PCB & quét `1.771` `--sweep` |
+| **Bước 7 – 9 (Kiểm thử & Dự phòng)** | **Lê Tuấn Minh** (202414936) | Slide 41 – 47 | ~1,5 phút | Mô phỏng 30 xe / 1.000 KB, `29/29 PASS`, **3 bo MCU thật**, **Bảng 7.10 Sự cố – Dự phòng** & Bước 8–9 |
 
 ---
 

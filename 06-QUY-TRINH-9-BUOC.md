@@ -11,13 +11,13 @@
 
 | Bước | Tên bước theo quy trình chuẩn | Phạm vi thực hiện trong đồ án | Đầu ra cốt lõi của bước |
 |---|---|---|---|
-| **Bước 1** | **Xác định nhu cầu & Khảo sát hiện trạng** | **Trọng tâm 1** — Thực hiện đầy đủ | Khảo sát sâu **3 phân khúc sản phẩm thương mại** (9 sản phẩm), **3 bài báo khoa học quốc tế**, **2 kho mã nguồn mở GitHub**; chỉ rõ thông số, ưu/nhược điểm, khoảng trống kỹ thuật và điểm áp dụng cho đồ án |
-| **Bước 2** | **Xác định yêu cầu kỹ thuật (SPEC)** | Thực hiện đầy đủ | Đặc tả tín hiệu Đầu vào/Đầu ra, bảng hành vi hệ thống, yêu cầu phi chức năng (năng lượng, cơ khí, hiệu năng, tiêu chuẩn) và **12 ngưỡng kỹ thuật định lượng** kế thừa từ Bước 1 |
-| **Bước 3** | **Lập kế hoạch & Phân công công việc** | **Trọng tâm 2** — Thực hiện đầy đủ | Ràng buộc SMART, cấu trúc phân rã công việc (WBS), tiến độ 2 nhánh song song, 3 giao diện chốt sớm và **danh mục gạch đầu việc chi tiết cho từng thành viên** |
-| **Bước 4** | **Thiết kế sơ đồ khối** | Thực hiện đầy đủ | Sơ đồ khối phần cứng phân tán, sơ đồ khối luồng dữ liệu, kiến trúc phần mềm 4 tầng / 7 mô-đun, đặc tả khung truyền RS-485, lưu đồ thuật toán, FSM ô đỗ & cấu trúc dữ liệu |
+| **Bước 1** | **Xác định nhu cầu & Khảo sát hiện trạng** | **Trọng tâm 1** — Thực hiện đầy đủ | Khảo sát sâu **3 phân khúc sản phẩm thương mại** (9 sản phẩm), **3 bài báo khoa học quốc tế**, **2 kho mã nguồn mở GitHub** kèm liên kết gốc; lập **Bảng kết luận tổng hợp sau khảo sát** (kế thừa – loại bỏ – tự thiết kế) và chốt 5 HLR |
+| **Bước 2** | **Xác định yêu cầu kỹ thuật (SPEC)** | Thực hiện đầy đủ | Hệ thống hóa **10 yêu cầu chức năng (`FR01–FR10`)** và **8 yêu cầu phi chức năng (`NFR01–NFR08`)**, đặc tả I/O, bảng chân lý ô đỗ và **12 ngưỡng định lượng** truy vết xuyên suốt |
+| **Bước 3** | **Lập kế hoạch & Phân công công việc** | **Trọng tâm 2** — Thực hiện đầy đủ | Ràng buộc SMART, WBS 7 tuần 2 nhánh song song, 3 giao diện chốt sớm, checklist từng người và **bảng bàn giao tệp cụ thể kèm hạn hoàn thành** |
+| **Bước 4** | **Thiết kế sơ đồ khối** | Thực hiện đầy đủ | Sơ đồ khối phần cứng phân tán, luồng dữ liệu, kiến trúc 4 tầng / 7 mô-đun, trình tự khởi động & dung lượng Flash/RAM 3 bo, khung RS-485, API MQTT & FSM |
 | **Bước 5** | **Tính toán thiết kế & Chọn linh kiện** | Thực hiện đầy đủ | Tính toán hình học 1:64, ngân sách dòng & nguồn 5 V–3 A tách nhánh, thời gian bus RS-485 & trở kết cuối 120 Ω, 3 mạch khớp áp 5 V/3,3 V, định thời Timer PWM/DMA (WS2812, Servo), sơ đồ chân & BOM |
 | **Bước 6** | **Đánh giá & Chọn phương án tối ưu** | Thực hiện đầy đủ | Bảng so sánh đa tiêu chí các phương án phần cứng/truyền thông/cảm biến đã xét và khảo sát vét cạn **1.771 bộ trọng số (`--sweep`)** để chứng minh cấu hình tối ưu |
-| **Bước 7** | **Chế tạo mẫu & Kiểm thử** | Thực hiện đầy đủ (Điểm dừng học phần) | Kiểm thử đơn vị/tích hợp C99 MISRA-C (**29/29 PASS**), vét cạn lỗi CRC (**3.240/3.240**), chống nhiễu FSM (**1.000 lượt**), mô phỏng điều phối (**30 xe & 1.000 kịch bản**), kiểm thử thực tế trên 3 bo ESP32 + 2 STM32 & quy trình đo nghiệm thu mô hình |
+| **Bước 7** | **Chế tạo mẫu & Kiểm thử** | Thực hiện đầy đủ (Điểm dừng học phần) | Kiểm thử C99 MISRA-C (**29/29 PASS**), vét cạn lỗi CRC (**3.240/3.240**), chống nhiễu FSM (**1.000 lượt**), mô phỏng (**30 xe & 1.000 kịch bản**), chạy thật trên 3 bo MCU, **bảng xử lý sự cố – dự phòng** & 4 bài đo vật lý |
 | **Bước 8** | **Thương mại hóa sản phẩm** | Ngoài phạm vi học phần *(nêu định hướng)* | Lộ trình chuyển từ bộ kit mô hình lên PCB công nghiệp 12–24 V, bảo vệ ESD/EMC, vỏ IP54/IP65, cảm biến công nghiệp và tối ưu giá thành sản xuất loạt |
 | **Bước 9** | **Bán hàng, Triển khai & Bảo trì** | Ngoài phạm vi học phần *(nêu định hướng)* | Định vị phân khúc B2B bãi đỗ quy mô vừa, gói giải pháp phần cứng + phần mềm giám sát, quy trình thi công bus RS-485 và bảo trì thay nóng theo cụm nút |
 
@@ -53,13 +53,15 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
 #### A. Phân khúc 1 — Hệ thống PGS thương mại cao cấp (Quy mô sân bay / TTTM lớn)
 
 1. **Park Agility — Bay Sensors & Parking Guidance System (Úc) `[6]`**
+   - **Liên kết sản phẩm:** https://www.parkagility.com/technologies/bay-sensors/
    - **Nội dung & Công nghệ:** Hệ thống dẫn đường bãi đỗ đa công nghệ (cảm biến hồng ngoại chủ động, siêu âm gắn trần, LiDAR và camera), mỗi ô đỗ có một đầu đo riêng kết hợp đèn LED RGB độ sáng cao hiển thị mã màu theo loại chỗ đỗ (ô tiêu chuẩn, ô người khuyết tật, ô VIP, ô sạc xe điện), nối mạng về máy chủ quản trị tập trung.
    - **Thông số kỹ thuật công bố:** Thời gian đáp ứng đổi màu đèn báo từ lúc xe vào/rời ô là **2 – 3 giây**; nhánh cảm biến hồng ngoại hoạt động hoàn toàn độc lập với cường độ chiếu sáng đèn hầm, màu sơn xe và kiểu dáng hãng xe, nhà sản xuất công bố không sinh báo động giả (false positive) do ánh sáng đèn nền.
    - **Ưu điểm:** Độ phân giải tới từng ô đỗ đơn lẻ; phản hồi tức thời (2–3 s); phân loại được nhiều nhóm đối tượng đỗ xe bằng màu đèn.
-   - **Nhược điểm:** Cấu hình hồng ngoại cắt tia của hãng đòi hỏi bộ phận phát/phản xạ đặt dưới nền nên thi công phức tạp, tầm đo giới hạn ở trần thấp – trung bình; chi phí đầu tư ban đầu và bản quyền phần mềm rất cao.
+   - **Nhược điểm:** Cấu hình hồng ngoại cắt tia của hãng đòi hỏi bộ phận phát/phản xạ đặt dưới nền nên thi công phức tạp, tầm đo giới hạn ở trần thấp – trung bình; chi phí đầu tư ban đầu và bản quyền phần mềm rất cao (mặt bằng chung hệ PGS thương mại từ **100 – 300 USD/ô** theo báo cáo lắp đặt của **Winsparking `[10]`** — https://winsparking.com/build/guidance-system).
    - **Áp dụng cho ParkPilot:** Lấy thông số **thời gian đổi màu đèn ≤ 3 giây** của Park Agility làm chỉ tiêu hiệu năng chuẩn (SPEC); kế thừa ưu thế dùng **cảm biến hồng ngoại cho từng ô đỗ** để không phụ thuộc màu xe mô hình, nhưng chuyển vị trí lắp về vách sau ô đỗ ở chế độ phản xạ để không phải đục sàn.
 
 2. **INDECT — Ultrasonic & Camera Overhead PGS (Đức) `[8]`**
+   - **Liên kết sản phẩm:** https://www.parking.net/parking-industry/parking-guidance-systems
    - **Nội dung & Công nghệ:** Hệ thống dẫn đường bãi đỗ cao cấp dùng cảm biến siêu âm đa hướng gắn trần hoặc cụm camera thông minh nối trên trục bus công nghiệp về bộ điều khiển khu vực.
    - **Thông số kỹ thuật công bố:** Một đầu thiết bị gắn trần có khả năng bao phủ và giám sát đồng thời tới **6 ô đỗ xe** lân cận, giúp cắt giảm tới 6 lần số điểm lắp đặt trên trần hầm và rút ngắn thời gian đi máng cáp.
    - **Ưu điểm:** Tối ưu chi phí thi công cơ điện cho các bãi xe hàng nghìn chỗ; độ bền công nghiệp cao.
@@ -67,6 +69,7 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
    - **Áp dụng cho ParkPilot:** Rút ra bài học thiết kế quan trọng là **không gộp nhiều ô vào một đầu cảm biến/đèn chung**; ParkPilot bắt buộc giám sát độc lập từng ô và hiển thị 2 bóng LED WS2812 riêng cho mỗi ô đỗ.
 
 3. **Hikvision — Smart Video Parking Guidance System (Camera AI / ANPR) `[12]`**
+   - **Liên kết sản phẩm:** https://www.hikvision.com/vn/solutions/solutions-by-scenario/parking-lots
    - **Nội dung & Công nghệ:** Giải pháp bãi đỗ cao cấp dùng camera gắn trần tích hợp đèn LED 7 màu và thuật toán học sâu nhận diện biển số (ANPR/LPR), kết nối qua mạng cáp quang / Switch PoE về máy chủ lưu trữ và màn hình tra cứu vị trí xe tại sảnh.
    - **Thông số kỹ thuật công bố:** Mỗi camera trần giám sát đồng thời **3 – 6 ô đỗ**, vừa phát hiện trạng thái trống/đầy, vừa nhận dạng biển số và phát hiện lỗi **xe đỗ đè vạch phân cách (misparking)** bằng thị giác máy tính; hỗ trợ tìm xe theo biển số tại kiosk.
    - **Ưu điểm:** Tích hợp cả dẫn đường, giám sát an ninh hình ảnh, phát hiện đỗ sai vạch và tìm xe khi ra về.
@@ -76,6 +79,7 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
 #### B. Phân khúc 2 — Hệ thống PGS tầm trung theo mô-đun (Quy mô tòa nhà / bãi vừa)
 
 4. **Entry2Exit — Single-Space Ultrasonic PGS `[11]`**
+   - **Liên kết sản phẩm:** https://entry2exit.com/blog/best-parking-guidance-systems/
    - **Nội dung & Công nghệ:** Hệ thống dẫn đường tầm trung dùng cấu trúc chuẩn 1 cảm biến siêu âm + 1 đèn chỉ thị cho mỗi ô đỗ, nối chuỗi theo từng nhánh hành lang về bộ tập trung dữ liệu tầng.
    - **Thông số kỹ thuật công bố:** Đã triển khai vận hành thương mại thực tế quy mô **3.200 ô đỗ trên 7 tầng** tại bãi xe Toulouse (Pháp); bên trong firmware cảm biến tích hợp sẵn **bộ lọc số (digital filtering)** để triệt nhiễu phản xạ giả từ người đi bộ hoặc vật thể thoáng qua.
    - **Ưu điểm:** Kiến trúc phân tầng theo nhánh có tính mở rộng (scalability) rất tốt; kiểm soát nhiễu ngay tại nút cảm biến trước khi báo về trung tâm.
@@ -83,6 +87,7 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
    - **Áp dụng cho ParkPilot:** Kế thừa hai nguyên lý cốt lõi: (1) Kiến trúc **xử lý lọc nhiễu phân tán ngay tại nút khu vực (STM32 Blue Pill)** bằng bộ lọc trung vị 3/5 mẫu + bộ đếm ổn định để đạt mục tiêu **tỉ lệ báo sai < 1%**; (2) Gom nhiều cảm biến khu vực vào một nút nối trên **1 trục bus vi sai duy nhất** về trung tâm.
 
 5. **Kyosis — Automated Parking Guidance System `[7]`**
+   - **Liên kết sản phẩm:** https://kyosis.com/solutions/automated-parking-guidance-system/
    - **Nội dung & Công nghệ:** Hệ thống dẫn đường mô-đun hỗ trợ tùy chọn đầu đo siêu âm hoặc quang học, trang bị đèn đa màu nhìn dọc hành lang và hệ thống biển LED phân cấp.
    - **Thông số kỹ thuật công bố:** Hệ thống ghi nhận **thời lượng chiếm chỗ (dwell time)** của từng ô đỗ theo thời gian thực và tổng hợp số đếm phân cấp qua 3 tầng hiển thị: *Đèn tại ô → Biển chỉ hướng đầu lối đi (nhánh) → Biển tổng hợp tại tầng và cổng vào*. Ở phiên bản tiết kiệm chi phí, hệ thống gộp **1 đèn báo chung cho 3 cặp ô**.
    - **Ưu điểm:** Luồng thông tin dẫn đường từ cổng → nút giao → ô đỗ rất mạch lạc; cung cấp dữ liệu thống kê thời gian đỗ cho nhà quản lý.
@@ -90,6 +95,7 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
    - **Áp dụng cho ParkPilot:** Kế thừa trọn vẹn **chuỗi hiển thị dẫn đường 3 cấp**: (1) Biển OLED/LCD tại cổng báo số ô trống từng khu, (2) Đèn mũi tên tại nút giao chỉ nhánh rẽ Khu A / Khu B, (3) Đèn WS2812 nhấp nháy xanh lá ngay tại đúng ô vừa được chỉ định; đồng thời đẩy sự kiện thay đổi trạng thái qua MQTT để thống kê thời gian chiếm chỗ.
 
 6. **Omnitec — Ultrasonic Parking Guidance System `[9]`**
+   - **Liên kết sản phẩm:** https://www.omnitecgroup.com/solutions/ultrasonic-parking-guidance-system/
    - **Nội dung & Công nghệ:** Hệ thống hướng dẫn đỗ xe siêu âm tầm trung dành cho khách sạn, chung cư và tòa nhà thương mại, kết hợp đèn báo từng ô với bảng hiển thị cổng theo phân khu.
    - **Thông số kỹ thuật công bố:** Hỗ trợ cấu hình phần mềm để **phân quyền nhóm ô đỗ riêng biệt** (ví dụ: nhóm ô cố định của cư dân và nhóm ô lưu động cho khách vãng lai), tự động trừ số chỗ đã cấp riêng khỏi bảng đếm công cộng.
    - **Ưu điểm:** Phù hợp thực tế vận hành chung cư/văn phòng hỗn hợp; cấu trúc đơn giản, dễ bảo trì.
@@ -99,6 +105,7 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
 #### C. Phân khúc 3 — Thiết bị phổ thông / Phụ trợ đỗ xe dân dụng & cá nhân
 
 7. **Swann — Garage Parking Sensor (Thiết bị dẫn dừng gắn tường dân dụng) `[14]`**
+   - **Liên kết sản phẩm:** https://www.swann.com/ *(Tờ đặc tả kỹ thuật Swann Garage Parking Sensor PDF)*
    - **Nội dung & Công nghệ:** Bộ cảm biến hỗ trợ đỗ xe đơn lẻ lắp trên tường hậu của gara gia đình (tầm ngang cản xe) nối với cụm đèn chỉ thị 3 màu kiểu đèn giao thông gắn ngang tầm kính lái.
    - **Thông số kỹ thuật công bố:** Cho phép gạt chọn ngưỡng dừng an toàn ở một trong **3 mức cố định: 30 cm, 60 cm hoặc 90 cm** tính từ tường hậu. Quy tắc hiển thị 3 vùng khoảng cách:
      - **Đèn Xanh lá:** Xe đã lọt vào vùng phát hiện nhưng còn xa, tiếp tục tiến bình thường.
@@ -109,6 +116,7 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
    - **Áp dụng cho ParkPilot:** Kế thừa nguyên mẫu **thuật toán dẫn dừng 3 vùng màu (Xanh lá – Cam – Đỏ)** cùng bộ ngưỡng tham chiếu gốc **90 cm và 30 cm** (quy đổi theo tỉ lệ tấm trình diễn và đo chính xác đến từng milimét bằng cảm biến laser Time-of-Flight `VL53L0X` qua giao tiếp I2C).
 
 8. **Hella — Park Distance Control (PDC) `[13]` & Hệ cảm biến đỗ xe OEM trên Mazda 3**
+   - **Liên kết tài liệu kỹ thuật:** https://www.hella.com/forvia-us/assets/documents/BI_Park_Distance_Control_2026.pdf
    - **Nội dung & Công nghệ:** Hệ thống cảm biến siêu âm thu–phát tích hợp trực tiếp trên cản trước/sau của ô tô con, đo thời gian bay của xung siêu âm phản xạ từ chướng ngại vật về ECU trên xe và phát âm thanh bíp ngắt quãng tăng dần tần số.
    - **Thông số kỹ thuật công bố:**
      - **Hella PDC:** Bộ điều khiển lấy khoảng cách cực tiểu `min()` từ mảng nhiều đầu siêu âm trên cản; bắt đầu phát cảnh báo âm thanh ở cự ly **160 cm** và tự động ngắt hệ thống khi vận tốc xe vượt quá **15 km/h** để tránh báo giả khi lưu thông trên đường.
@@ -119,18 +127,18 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
 
 ---
 
-### 1.2.2. Bảng tổng hợp so sánh kỹ thuật 3 phân khúc sản phẩm thương mại
+### 1.2.2. Bảng tổng hợp so sánh kỹ thuật 3 phân khúc sản phẩm thương mại (kèm liên kết gốc)
 
-| Phân khúc | Sản phẩm / Hãng | Công nghệ cảm biến & Hạ tầng | Thông số kỹ thuật đạt được | Ưu điểm nổi bật | Nhược điểm / Hạn chế | Nội dung áp dụng & Cải tiến trên ParkPilot |
+| Phân khúc & Mức giá tham khảo | Sản phẩm / Hãng & Liên kết gốc | Công nghệ cảm biến & Hạ tầng | Thông số kỹ thuật đạt được | Ưu điểm nổi bật | Nhược điểm / Hạn chế | Nội dung áp dụng & Mã yêu cầu (`FR/NFR`) |
 |---|---|---|---|---|---|---|
-| **1. Cao cấp**<br>*(150–300+ USD/ô)* | **Park Agility** `[6]` | Hồng ngoại, siêu âm, LiDAR, camera; 1 đèn RGB/ô; mạng tập trung | Đổi màu đèn trong **2 – 3 s**; IR không phụ thuộc ánh sáng hầm hay màu sơn xe | Giám sát độc lập từng ô; phân loại ô bằng mã màu; phản hồi nhanh | IR cắt tia cần bộ phận dưới sàn; giá thành & bản quyền rất cao | Chọn chỉ tiêu **đáp ứng đèn ≤ 3 s**; dùng **IR phản xạ gắn vách sau** cho từng ô để không đục sàn |
-| **1. Cao cấp**<br>*(150–300+ USD/ô)* | **INDECT** `[8]` | Siêu âm đa hướng / camera gắn trần; bus công nghiệp | **1 cảm biến phủ tới 6 ô đỗ** đồng thời | Giảm số đầu thiết bị và chi phí đi máng cáp trên trần lớn | Đèn báo trạng thái **gộp cụm 6 ô**, mất chi tiết từng ô lẻ, không bắt được đỗ lệch | **Không gộp ô**: mỗi ô đỗ của ParkPilot có cảm biến và cặp đèn WS2812 riêng biệt |
-| **1. Cao cấp**<br>*(150–300+ USD/ô)* | **Hikvision Video PGS** `[12]` | Camera AI (ANPR/LPR) tích hợp đèn LED 7 màu; mạng Switch PoE + Server | 1 camera quét **3 – 6 ô**; nhận diện biển số + phát hiện **đỗ đè vạch** | Vừa dẫn đường vừa tìm xe theo biển số, bắt được lỗi đỗ lệch vạch | Đòi hỏi Server/PoE đắt đỏ, nhạy góc khuất cột, vượt quá tài nguyên MCU | Giữ tính năng **bắt xe đỗ lệch** nhưng hiện thực bằng **2 cảm biến IR/ô** + trễ 5 s trên MCU |
-| **2. Tầm trung**<br>*(60–150 USD/ô)* | **Entry2Exit** `[11]` | Siêu âm đơn điểm (1 cảm biến + 1 đèn/ô); bus phân tầng | Đã vận hành **3.200 ô / 7 tầng** (Toulouse); có **bộ lọc số** chống báo giả | Mở rộng tốt theo nhánh; lọc nhiễu ngay tại đầu đo giảm tải trung tâm | Mật độ phần cứng dày; chỉ báo đèn, chưa tự động chỉ định ô tối ưu cho xe vào | Đặt **lọc trung vị 3/5 mẫu + FSM** tại nút STM32; đặt chỉ tiêu **báo sai < 1%** |
-| **2. Tầm trung**<br>*(60–150 USD/ô)* | **Kyosis** `[7]` | Siêu âm / quang học; biển LED 3 cấp; bản rẻ gộp 1 đèn/3 cặp ô | Đo thời gian chiếm chỗ từng ô; dồn số đếm *Ô → Nhánh → Tầng/Cổng* | Phân cấp thông tin hiển thị trực quan từ cổng tới hành lang; có thống kê | Bản giá rẻ mất độ phân giải từng ô; không có giữ chỗ cho xe đang di chuyển | Áp dụng **hiển thị 3 cấp** (OLED cổng → Mũi tên nút giao → WS2812 tại ô) + log MQTT |
-| **2. Tầm trung**<br>*(60–150 USD/ô)* | **Omnitec** `[9]` | Siêu âm từng ô + bảng hiển thị cổng theo khu/tầng | Hỗ trợ tách nhóm **ô cư dân** và **ô khách vãng lai** | Quản lý linh hoạt nhiều loại đối tượng đỗ xe trong cùng tòa nhà | Không công bố sai số/độ trễ định lượng; dễ xảy ra tranh chấp khi còn ít chỗ | Đưa mã **loại xe / loại ô (1, 2, 3)** vào thuật toán lọc ứng viên + **giữ chỗ 60 s** |
-| **3. Phổ thông**<br>*(15–50 USD/bộ)* | **Swann Garage Sensor** `[14]` | Cảm biến khoảng cách gắn tường hậu + đèn 3 màu ngang kính lái | 3 mốc dừng **30 / 60 / 90 cm**; 3 vùng màu **Xanh – Cam – Đỏ** | Cực kỳ trực quan, rẻ, dùng được cho mọi xe không cần màn hình | Hoạt động rời rạc 1 ô đơn lẻ, không có giao tiếp mạng hay quản lý bãi | Kế thừa nguyên lý **dẫn dừng 3 vùng Xanh – Cam – Đỏ** với ngưỡng **90 cm / 30 cm** |
-| **3. Phổ thông**<br>*(OEM trên xe)* | **Hella PDC `[13]` & Mazda 3** | Mảng cảm biến siêu âm thu–phát gắn cản xe nối ECU | Hella: báo từ **160 cm**, tắt khi **> 15 km/h**; Mazda 3: vùng **150 / 100 / 55 cm** | Đo chính xác cự ly cản xe tới vật cản gần nhất (`min`) | Phụ thuộc trang bị riêng của từng xe, không đồng bộ hạ tầng bãi đỗ | Đưa cảm biến laser **VL53L0X (30–2000 mm)** gắn cố định tại vách ô để phục vụ mọi xe |
+| **1. Cao cấp**<br>*(150–300+ USD/ô;<br>Winsparking `[10]`<br>https://winsparking.com/build/guidance-system)* | **Park Agility** `[6]`<br>https://www.parkagility.com/technologies/bay-sensors/ | Hồng ngoại, siêu âm, LiDAR, camera; 1 đèn RGB/ô; mạng tập trung | Đổi màu đèn trong **2 – 3 s**; IR không phụ thuộc ánh sáng hầm hay màu sơn xe | Giám sát độc lập từng ô; phân loại ô bằng mã màu; phản hồi nhanh | IR cắt tia cần bộ phận dưới sàn; giá thành & bản quyền rất cao | Chọn chỉ tiêu **đáp ứng đèn ≤ 3 s** (`NFR01`); dùng **IR phản xạ gắn vách sau** từng ô (`FR01`) |
+| **1. Cao cấp**<br>*(150–300+ USD/ô)* | **INDECT** `[8]`<br>https://www.parking.net/parking-industry/parking-guidance-systems | Siêu âm đa hướng / camera gắn trần; bus công nghiệp | **1 cảm biến phủ tới 6 ô đỗ** đồng thời | Giảm số đầu thiết bị và chi phí đi máng cáp trên trần lớn | Đèn báo trạng thái **gộp cụm 6 ô**, mất chi tiết từng ô lẻ, không bắt được đỗ lệch | **Không gộp ô**: mỗi ô đỗ có cảm biến và cặp đèn WS2812 riêng biệt (`FR01, FR06`) |
+| **1. Cao cấp**<br>*(150–300+ USD/ô)* | **Hikvision Video PGS** `[12]`<br>https://www.hikvision.com/vn/solutions/solutions-by-scenario/parking-lots | Camera AI (ANPR/LPR) tích hợp đèn LED 7 màu; mạng Switch PoE + Server | 1 camera quét **3 – 6 ô**; nhận diện biển số + phát hiện **đỗ đè vạch** | Vừa dẫn đường vừa tìm xe theo biển số, bắt được lỗi đỗ lệch vạch | Đòi hỏi Server/PoE đắt đỏ, nhạy góc khuất cột, vượt quá tài nguyên MCU | Giữ tính năng **bắt xe đỗ lệch** nhưng hiện thực bằng **2 cảm biến IR/ô** + trễ 5 s (`FR02, NFR02`) |
+| **2. Tầm trung**<br>*(60–150 USD/ô)* | **Entry2Exit** `[11]`<br>https://entry2exit.com/blog/best-parking-guidance-systems/ | Siêu âm đơn điểm (1 cảm biến + 1 đèn/ô); bus phân tầng | Đã vận hành **3.200 ô / 7 tầng** (Toulouse); có **bộ lọc số** chống báo giả | Mở rộng tốt theo nhánh; lọc nhiễu ngay tại đầu đo giảm tải trung tâm | Mật độ phần cứng dày; chỉ báo đèn, chưa tự động chỉ định ô tối ưu cho xe vào | Đặt **lọc trung vị 3/5 mẫu + FSM** tại nút STM32; đặt chỉ tiêu **báo sai < 1%** (`FR01, NFR02`) |
+| **2. Tầm trung**<br>*(60–150 USD/ô)* | **Kyosis** `[7]`<br>https://kyosis.com/solutions/automated-parking-guidance-system/ | Siêu âm / quang học; biển LED 3 cấp; bản rẻ gộp 1 đèn/3 cặp ô | Đo thời gian chiếm chỗ từng ô; dồn số đếm *Ô → Nhánh → Tầng/Cổng* | Phân cấp thông tin hiển thị trực quan từ cổng tới hành lang; có thống kê | Bản giá rẻ mất độ phân giải từng ô; không có giữ chỗ cho xe đang di chuyển | Áp dụng **hiển thị 3 cấp** (OLED cổng → Mũi tên nút giao → WS2812 tại ô) + MQTT (`FR06, FR10`) |
+| **2. Tầm trung**<br>*(60–150 USD/ô)* | **Omnitec** `[9]`<br>https://www.omnitecgroup.com/solutions/ultrasonic-parking-guidance-system/ | Siêu âm từng ô + bảng hiển thị cổng theo khu/tầng | Hỗ trợ tách nhóm **ô cư dân** và **ô khách vãng lai** | Quản lý linh hoạt nhiều loại đối tượng đỗ xe trong cùng tòa nhà | Không công bố sai số/độ trễ định lượng; dễ xảy ra tranh chấp khi còn ít chỗ | Đưa mã **loại xe / loại ô (1, 2, 3)** vào thuật toán lọc ứng viên + **giữ chỗ 60 s** (`FR04, FR05`) |
+| **3. Phổ thông**<br>*(15–50 USD/bộ)* | **Swann Garage Sensor** `[14]`<br>https://www.swann.com/ *(Spec PDF)* | Cảm biến khoảng cách gắn tường hậu + đèn 3 màu ngang kính lái | 3 mốc dừng **30 / 60 / 90 cm**; 3 vùng màu **Xanh – Cam – Đỏ** | Cực kỳ trực quan, rẻ, dùng được cho mọi xe không cần màn hình | Hoạt động rời rạc 1 ô đơn lẻ, không có giao tiếp mạng hay quản lý bãi | Kế thừa nguyên lý **dẫn dừng 3 vùng Xanh – Cam – Đỏ** với ngưỡng **90 / 30 cm** (`FR07`) |
+| **3. Phổ thông**<br>*(OEM theo xe)* | **Hella PDC `[13]` & Mazda 3**<br>https://www.hella.com/forvia-us/assets/documents/BI_Park_Distance_Control_2026.pdf | Mảng cảm biến siêu âm thu–phát gắn cản xe nối ECU | Hella: báo từ **160 cm**, tắt khi **> 15 km/h**; Mazda 3: vùng **150 / 100 / 55 cm** | Đo chính xác cự ly cản xe tới vật cản gần nhất (`min`) | Phụ thuộc trang bị riêng của từng xe, không đồng bộ hạ tầng bãi đỗ | Đưa cảm biến laser **VL53L0X (30–2000 mm, I2C)** gắn cố định tại vách ô phục vụ mọi xe (`FR07`) |
 
 > **Nhận xét tổng hợp từ khảo sát 3 phân khúc sản phẩm:**  
 > Thị trường hiện bị phân cực thành hai thái cực: **(1) Phân khúc 1 & 2** giải quyết tốt việc đếm chỗ và bật đèn báo trống/đầy cho bãi lớn nhưng chi phí rất cao (60–300 USD/ô) và đa số **vẫn để tài xế tự chọn ô** (dẫn tới dồn ứ tại nhánh gần cổng và tranh chấp khi còn ít ô trống); **(2) Phân khúc 3** giải quyết rẻ và hiệu quả bài toán dẫn dừng trong ô nhưng hoàn toàn đơn lẻ, không có mạng truyền thông. Khoảng trống thực tế cho đồ án là thiết kế một hệ thống nhúng chi phí thấp trên nền vi điều khiển và bus RS-485 công nghiệp, kết hợp đồng thời **giám sát từng ô + phát hiện đỗ lệch + thuật toán chỉ định & giữ chỗ tối ưu từng ô + dẫn dừng 3 vùng**.
@@ -144,7 +152,7 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
 ### 1.3.1. Phân tích chi tiết từng bài báo
 
 #### 1. Bài báo chính về phân bổ ô đỗ và cơ chế giữ chỗ: Geng & Cassandras (IEEE Trans. ITS, 2013) `[1]`
-- **Thông tin xuất bản:** Yanfeng Geng và Christos G. Cassandras, *"New 'Smart Parking' System Based on Resource Allocation and Reservations"*, đăng trên tạp chí *IEEE Transactions on Intelligent Transportation Systems*, Tập 14, Số 3, trang 1129–1139, tháng 9/2013 (tạp chí Q1 hàng đầu ngành Giao thông thông minh).
+- **Thông tin xuất bản & DOI:** Yanfeng Geng và Christos G. Cassandras, *"New 'Smart Parking' System Based on Resource Allocation and Reservations"*, đăng trên tạp chí *IEEE Transactions on Intelligent Transportation Systems*, Tập 14, Số 3, trang 1129–1139, tháng 9/2013 (tạp chí Q1 hàng đầu ngành Giao thông thông minh) — **Liên kết DOI:** https://doi.org/10.1109/TITS.2013.2252428.
 - **Bài báo giải quyết bài toán gì & Phương pháp thực hiện:**
   - Giải quyết tình trạng "mù thông tin" hoặc "tranh chấp chỗ trống" (nhiều tài xế cùng nhìn thấy một bảng báo còn chỗ trống rồi cùng lái tới một điểm gây tắc nghẽn).
   - Mô hình hóa bãi đỗ như một hệ sự kiện rời rạc theo hàng đợi (queueing model). Tại mỗi điểm quyết định (decision point) theo chu kỳ, hệ thống thu thập tập xe đang yêu cầu chỗ đỗ và tập ô đỗ đang trống, sau đó tối ưu hóa hàm chi phí cá nhân hóa cho người lái thứ $i$ đối với ô đỗ thứ $j$:
@@ -174,7 +182,7 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
 ---
 
 #### 2. Bài báo về đánh giá thực nghiệm lớp cảm biến: Mohandes et al. (IET ITS, 2019) `[2]`
-- **Thông tin xuất bản:** Mohamed Mohandes, Mohamed Deriche, Muhammad T. Abuelma'atti và Noman Tasadduq, *"Preference-based smart parking system in a university campus"*, đăng trên tạp chí *IET Intelligent Transport Systems*, năm 2019, DOI: `10.1049/iet-its.2018.5207`.
+- **Thông tin xuất bản & DOI:** Mohamed Mohandes, Mohamed Deriche, Muhammad T. Abuelma'atti và Noman Tasadduq, *"Preference-based smart parking system in a university campus"*, đăng trên tạp chí *IET Intelligent Transport Systems*, năm 2019 — **Liên kết DOI:** https://doi.org/10.1049/iet-its.2018.5207.
 - **Bài báo giải quyết bài toán gì & Phương pháp thực hiện:**
   - Thiết kế hệ thống đỗ xe thông minh xét tới sở thích vị trí của người dùng trong khuôn viên trường đại học.
   - Điểm đóng góp thực nghiệm quan trọng nhất của bài báo là **xây dựng và đo kiểm song song hai nhánh phần cứng phát hiện chỗ đỗ**:
@@ -198,7 +206,7 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
 ---
 
 #### 3. Bài báo về xây dựng hàm chi phí đa thuộc tính: Bo Li et al. (PLOS ONE, 2017) `[3]`
-- **Thông tin xuất bản:** Bo Li, Yijian Pei, Hao Wu và Dijiang Huang, *"MADM-based smart parking guidance algorithm"*, đăng trên tạp chí *PLOS ONE*, Tập 12, Số 12, mã bài `e0188283`, tháng 12/2017.
+- **Thông tin xuất bản & DOI:** Bo Li, Yijian Pei, Hao Wu và Dijiang Huang, *"MADM-based smart parking guidance algorithm"*, đăng trên tạp chí *PLOS ONE*, Tập 12, Số 12, mã bài `e0188283`, tháng 12/2017 — **Liên kết DOI:** https://doi.org/10.1371/journal.pone.0188283.
 - **Bài báo giải quyết bài toán gì & Phương pháp thực hiện:**
   - Chỉ ra nhược điểm của các thuật toán dẫn đường đỗ xe đơn tiêu chí truyền thống (chỉ chọn điểm đỗ gần nhất hoặc nhiều chỗ trống nhất): thường đẩy toàn bộ luồng xe dồn về một khu vực "tốt nhất trên lý thuyết", gây tắc nghẽn cục bộ trong khi các khu lân cận bị bỏ trống.
   - Áp dụng lý thuyết **Ra quyết định đa thuộc tính (MADM — Multiple Attributes Decision Making)** để đánh giá đồng thời **3 yếu tố có đơn vị đo khác nhau**:
@@ -222,17 +230,17 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
 
 ---
 
-### 1.3.2. Bảng tổng hợp so sánh chi tiết 3 bài báo khoa học
+### 1.3.2. Bảng tổng hợp so sánh chi tiết 3 bài báo khoa học (kèm liên kết DOI)
 
 | Tiêu chí so sánh | Bài báo 1: Geng & Cassandras (2013) `[1]` | Bài báo 2: Mohandes et al. (2019) `[2]` | Bài báo 3: Bo Li et al. (2017) `[3]` |
 |---|---|---|---|
-| **Nơi công bố** | *IEEE Trans. Intelligent Transportation Systems* (Vol. 14, No. 3, pp. 1129–1139) | *IET Intelligent Transport Systems* (DOI: `10.1049/iet-its.2018.5207`) | *PLOS ONE* (Vol. 12, No. 12, `e0188283`) |
+| **Nơi công bố & Liên kết DOI** | *IEEE Trans. Intelligent Transportation Systems* (Vol. 14, No. 3, pp. 1129–1139)<br>https://doi.org/10.1109/TITS.2013.2252428 | *IET Intelligent Transport Systems* (2019)<br>https://doi.org/10.1049/iet-its.2018.5207 | *PLOS ONE* (Vol. 12, No. 12, `e0188283`)<br>https://doi.org/10.1371/journal.pone.0188283 |
 | **Bài toán trọng tâm** | Phân bổ động ô đỗ cụ thể và cơ chế giữ chỗ chống tranh chấp | Đánh giá phần cứng phát hiện ô trống: Cảm biến vật lý vs. Camera | Thuật toán dẫn đường đỗ xe đa tiêu chí (MADM) cân bằng tải |
 | **Mô hình / Công nghệ cốt lõi** | Hàng đợi sự kiện rời rạc + Quy hoạch nguyên hỗn hợp (**MILP**) + Giữ chỗ có thời hạn | Vi điều khiển **ATmega328** + siêu âm **HC-SR04** gán ID từng ô đối sánh với Camera xử lý ảnh | Ma trận quyết định đa thuộc tính (**MADM**) chuẩn hóa 3 yếu tố: đi bộ, phí đỗ, số chỗ trống |
 | **Thông số & Kết quả đạt được** | Giảm thời gian đỗ xe TB từ **70,85 xuống 35,34** (**-50,1%**) so với đối chứng **G** ở tải nặng; hạn giữ chỗ **1 giờ**, cửa sổ xin chỗ **< 10 phút** | HC-SR04 đo **2 – 450 cm**, độ chính xác **3 mm**; chứng minh cảm biến vật lý đạt hiệu năng & độ ổn định vượt phương án camera | Cải thiện đồng thời thời gian tìm chỗ, quãng đi bộ và giảm ứ đọng cục bộ so với thuật toán đơn tiêu chí |
 | **Ưu điểm** | Chuẩn hóa toán học chặt chẽ; chống tranh chấp nhờ giữ chỗ; định nghĩa rõ baseline **G** | Có đối chứng phần cứng thực tế trên MCU giá rẻ; gán ID từng ô tường minh | Cấu trúc hàm chi phí cộng trọng số đơn giản, tính toán nhẹ, tự động san tải giữa các khu |
 | **Nhược điểm** | MILP dùng số thực và quá nặng cho MCU, trái định hướng MISRA-C; thiếu yếu tố góc hẹp/tải nhánh | HC-SR04 rộng **45 mm > ô 1:64 (38–42 mm)** gây nhiễu chéo; ATmega328 chỉ có 1 UART; 1 cảm biến không bắt được đỗ lệch | Chỉ xét cấp chọn bãi/khu có phí đỗ khác nhau, chưa chi tiết tới hình học từng ô trong 1 bãi |
-| **Áp dụng cụ thể vào ParkPilot** | Kế thừa **chuẩn hóa**, **giữ chỗ** (rút còn **60 s**) và **đối chứng G**; thay MILP bằng duyệt $\mathcal{O}(N)$ số nguyên $\times 1000$ chuẩn MISRA-C | Chọn **cảm biến vật lý từng ô** thay camera; đổi HC-SR04 sang **2 × IR MH-IR01 (14 mm)** và đổi ATmega328 sang **STM32 Blue Pill (3 UART)** | Mở rộng thành **hàm chi phí MADM 4 thành phần** ($d_{\text{lái}}, d_{\text{bộ}}, k_{\text{khó}}, L_{\text{nhánh}}$) với tổng trọng số `1000` |
+| **Áp dụng cụ thể & Mã `FR/NFR`** | Kế thừa **chuẩn hóa**, **giữ chỗ** (rút còn **60 s** — `FR05`) và **đối chứng G**; thay MILP bằng duyệt $\mathcal{O}(N)$ số nguyên $\times 1000$ chuẩn MISRA-C (`FR04, NFR01, NFR05`) | Chọn **cảm biến vật lý từng ô** thay camera (`FR01`); đổi HC-SR04 sang **2 × IR MH-IR01 (14 mm, 3,3 V)** bắt đỗ lệch (`FR02, NFR03`) và nâng MCU nút lên **STM32 Blue Pill (3 UART)** (`NFR04`) | Mở rộng thành **hàm chi phí MADM 4 thành phần** ($d_{\text{lái}}, d_{\text{bộ}}, k_{\text{khó}}, L_{\text{nhánh}}$) với tổng trọng số `1000` (`350/350/150/150` — `FR04`) |
 
 ---
 
@@ -303,35 +311,80 @@ Nhóm khảo sát sâu **2 kho mã nguồn mở trên GitHub** gắn trực ti�
 
 ---
 
-### 1.4.2. Bảng tổng hợp so sánh chi tiết 2 kho mã nguồn mở GitHub
+### 1.4.2. Bảng tổng hợp so sánh chi tiết 2 kho mã nguồn mở GitHub (kèm liên kết kho mã)
 
-| Hạng mục đối chiếu | Kho 1: `adwar1209/iot-smart-parking-esp32` `[4]` | Kho 2: `aymanmali/smart-parking-guidance-system` `[5]` | Giải pháp tổng hợp & nâng cấp trên **ParkPilot** |
+| Hạng mục đối chiếu | Kho 1: `adwar1209/iot-smart-parking-esp32` `[4]` | Kho 2: `aymanmali/smart-parking-guidance-system` `[5]` | Giải pháp tổng hợp & nâng cấp trên **ParkPilot (Nhóm 17)** |
 |---|---|---|---|
+| **Liên kết kho Git (URL)** | https://github.com/adwar1209/iot-smart-parking-esp32 | https://github.com/aymanmali/smart-parking-guidance-system | https://github.com/ifiloveyouwillyoulov/park-pilot |
 | **Quy mô & Giấy phép** | **7 tệp** (~380 dòng C); **Không có License** (không được chép mã) | **63 tệp** (C ESP-IDF + Python + Web + PCB/BOM); **Giấy phép MIT** (được kế thừa hợp pháp) | Tự viết kho mới `park-pilot` (C99/MISRA-C + PlatformIO), kế thừa hợp pháp đặc tả khung của kho 2 |
 | **Kiến trúc phần cứng** | 1 ESP32 nối dây trực tiếp tới **4 cảm biến siêu âm HC-SR04** (mô hình sao) | Máy chủ PC + Camera → Bus **RS-485** một chiều xuống các bảng hiển thị ESP32 (PCB 2 lớp 12–24 V) | Phân tán 2 tầng MCU: **1 ESP32 trung tâm ↔ Bus RS-485 hai chiều ↔ 2 nút STM32 Blue Pill** (12 IR cho 6 ô + WS2812) |
 | **Phương thức đo & Xử lý tín hiệu** | Đếm độ rộng xung Echo siêu âm, ngưỡng **< 50 cm**, timeout **30.000 µs**; **không có lọc nhiễu hay trễ** | Phát hiện chỗ trống bằng thị giác máy tính trên PC; phía MCU không đọc cảm biến ô đỗ | Đọc 2 IR/ô mỗi 100 ms → **Lọc trung vị 3/5 mẫu** → **FSM trễ ổn định 2 s (vào/ra) & 5 s (đỗ lệch)** |
-| **Giao thức truyền thông** | Chỉ có Wi-Fi + **MQTT (broker EMQX)** gửi định kỳ mỗi **2.000 ms** (task stack 4096 B, prio 5) | **RS-485 115.200 bps 8N1**, khung `0xAA 0x55`, **CRC-16 MODBUS (`0xA001`)**, watchdog **15 s**; **thiếu hàm `encode` ở MCU** | Kết hợp cả hai: **RS-485 hai chiều** (bổ sung `spg_encode_frame` + phản hồi màu đèn tự sửa lỗi) & **MQTT chỉ gửi khi đổi trạng thái** |
-| **Thuật toán chọn chỗ đỗ** | **Không có** (chỉ hiển thị trạng thái 4 ô) | `backend/state.py` chỉ **chọn khu đang mở có nhiều ô trống nhất** (= **Đối chứng G**), không chọn ô lẻ | **Hàm chi phí số nguyên 4 thành phần** chọn đích danh từng ô tối ưu + **giữ chỗ 60 s** chạy thẳng trên ESP32 |
-| **Kết quả kiểm chứng của nhóm** | Đọc kiểm tra cấu trúc mã & cấu hình mô phỏng Wokwi | Biên dịch `clang -Wall -Wextra -Werror -std=c99` **0 cảnh báo**, chạy đạt **3/3 unit test** (`0x4B37`) | Mở rộng lên **29/29 unit & integration test**, vét cạn **3.240/3.240** lỗi 1–2 bit, nạp chạy thật trên 3 bo MCU |
+| **Giao thức truyền thông** | Chỉ có Wi-Fi + **MQTT (broker EMQX)** gửi định kỳ mỗi **2.000 ms** (task stack 4096 B, prio 5) | **RS-485 115.200 bps 8N1**, khung `0xAA 0x55`, **CRC-16 MODBUS (`0xA001`)**, watchdog **15 s**; **thiếu hàm `encode` ở MCU** | Kết hợp cả hai: **RS-485 hai chiều** (`FR08, FR09`: `spg_encode_frame` + phản hồi màu đèn tự sửa lỗi) & **MQTT chỉ gửi khi đổi trạng thái** (`FR10, NFR06`) |
+| **Thuật toán chọn chỗ đỗ** | **Không có** (chỉ hiển thị trạng thái 4 ô) | `backend/state.py` chỉ **chọn khu đang mở có nhiều ô trống nhất** (= **Đối chứng G**), không chọn ô lẻ | **Hàm chi phí số nguyên 4 thành phần** chọn đích danh từng ô tối ưu + **giữ chỗ 60 s** + khóa cổng khi đầy (`FR03, FR04, FR05`) |
+| **Kết quả kiểm chứng của nhóm** | Đọc kiểm tra cấu trúc mã & cấu hình mô phỏng Wokwi | Biên dịch `clang -Wall -Wextra -Werror -std=c99` **0 cảnh báo**, chạy đạt **3/3 unit test** (`0x4B37`) | Mở rộng lên **29/29 unit & integration test**, vét cạn **3.240/3.240** lỗi 1–2 bit (`NFR02, NFR05`), nạp chạy thật trên 3 bo MCU |
 
 ---
 
-## 1.5. Chốt 5 Yêu cầu bậc cao (High-Level Requirements — HLR) của đồ án
+## 1.5. Kết luận tổng hợp sau khảo sát (Góc nhìn Hệ thống nhúng & Thiết kế giao tiếp) và Chốt 5 HLR
 
-Từ việc tổng hợp khoảng trống của 3 phân khúc sản phẩm thương mại, 3 bài báo khoa học và 2 kho mã nguồn mở, nhóm xác lập **5 yêu cầu bậc cao (HLR)** làm đầu vào cho Bước 2:
-1. **HLR-1 (Giám sát độc lập từng ô):** Hệ thống phải nhận biết độc lập trạng thái của từng ô đỗ bằng cảm biến vật lý tại chỗ, không gộp cụm nhiều ô như INDECT hay bản rút gọn của Kyosis.
-2. **HLR-2 (Chỉ định đích danh ô tối ưu):** Khi có xe vào cổng, hệ thống phải tự động tính toán và chỉ định một ô đỗ cụ thể tối ưu đa tiêu chí (quãng lái, quãng đi bộ, độ khó vào ô, cân bằng tải nhánh), vượt qua mức chỉ báo khu vực của Omnitec và kho `aymanmali`.
-3. **HLR-3 (Giữ chỗ tạm thời có thời hạn):** Ô vừa chỉ định phải được khóa giữ riêng trong một khoảng thời gian xác định để tránh xe sau tranh chấp, và tự động giải phóng nếu xe không tới (kế thừa Geng & Cassandras 2013).
-4. **HLR-4 (Phát hiện và cảnh báo xe đỗ lệch):** Hệ thống phải phân biệt được xe đỗ đúng trong lòng ô với xe đỗ lệch vạch mà không cần dùng camera AI đắt tiền như Hikvision.
-5. **HLR-5 (Dẫn dừng 3 vùng an toàn trong ô):** Hỗ trợ người lái lùi/tiến dừng xe đúng cự ly theo chiều sâu ô đỗ bằng tín hiệu đèn 3 vùng trực quan (kế thừa Swann).
+Sau khi khảo sát toàn diện **9 sản phẩm thương mại thuộc 3 phân khúc**, **3 bài báo khoa học quốc tế** và **biên dịch thực nghiệm 2 kho mã nguồn mở GitHub**, nhóm rút ra **kết luận định vị kỹ thuật cốt lõi** để chuyển sang thiết kế hệ thống nhúng ParkPilot như sau:
+
+### 1.5.1. Ba kết luận kỹ thuật trọng tâm về kiến trúc nhúng, giao tiếp và thuật toán
+
+1. **Kết luận từ khảo sát 3 phân khúc sản phẩm thương mại (Định vị khoảng trống chức năng & chi phí):**
+   - Các hệ thống PGS thương mại ở **Phân khúc 1 & 2** (`100 – 300 USD/ô`, Winsparking `[10]`) giải quyết tốt việc đếm chỗ và bật đèn báo trống/đầy quy mô lớn, nhưng hoặc **gộp cụm 3–6 ô vào một đầu đo/đèn** làm mất độ phân giải từng ô (`INDECT`, bản tiết kiệm `Kyosis`), hoặc **chỉ báo khu vực còn trống rồi để tài xế tự chọn ô** gây dồn ứ tại nhánh gần cổng và tranh chấp khi còn ít chỗ (`Entry2Exit`, `Omnitec`), hoặc phải dùng **Camera AI + Switch PoE + Server đắt đỏ** mới bắt được lỗi xe đỗ đè vạch (`Hikvision`). Ngược lại, **Phân khúc 3** (`Swann`, `Hella`) dẫn dừng 3 vùng trực quan với chi phí thấp nhưng hoạt động hoàn toàn rời rạc, không có mạng giao tiếp.
+   - **Định hướng cho ParkPilot:** Xây dựng hệ thống **vi điều khiển nhúng phân tán chi phí thấp (< 1,2 triệu VNĐ cho nguyên mẫu 6 ô)** nối trên **1 trục bus vi sai RS-485 công nghiệp**, tích hợp trọn vẹn trong một kiến trúc thống nhất: *giám sát độc lập từng ô + bắt lỗi đỗ lệch bằng cảm biến vật lý + tự động chỉ định & giữ chỗ đích danh từng ô ngay tại cổng + dẫn dừng 3 vùng khoảng cách*.
+
+2. **Kết luận từ khảo sát 3 bài báo khoa học (Chuyển hóa mô hình toán học & cảm biến xuống tài nguyên MCU):**
+   - **Về lớp cảm biến & nút vi điều khiển nhúng** (*Mohandes et al., 2019* `[2]`): Thực nghiệm đã chứng minh cảm biến vật lý định danh riêng từng ô ổn định hơn Camera xử lý ảnh khi thay đổi ánh sáng hoặc bị che khuất. Tuy nhiên, khi thu nhỏ xuống mô hình tỉ lệ **1:64** (lòng ô chỉ rộng `38 – 42 mm`, sâu `75 mm`), cảm biến siêu âm `HC-SR04` (`45 mm`) bị loại vì tràn kích thước và nhiễu chéo chùm sóng âm, còn vi điều khiển `ATmega328` (Arduino Nano/Uno) bị loại vì chỉ có **1 UART phần cứng** trùng cổng nạp USB. Nhóm quyết định nâng cấp nút khu vực lên **STM32F103C8T6 Blue Pill** (`3 USART` độc lập, `TIM4 + DMA` phát xung WS2812 chuẩn nanô-giây) kết hợp **2 cảm biến hồng ngoại phản xạ `MH-IR01` (`14 mm`, nuôi ở `3,3 V`) đặt song song cách nhau `24 mm`** trên mỗi ô để vừa triệt nhiễu chéo vừa phát hiện được xe đỗ lệch.
+   - **Về thuật toán điều phối nhúng chuẩn MISRA-C** (*Geng & Cassandras, 2013* `[1]` & *Bo Li et al., 2017* `[3]`): Nguyên lý **chuẩn hóa đa thuộc tính (MADM)** kết hợp **giữ chỗ có thời hạn** giúp giảm tới `50,1%` thời gian đỗ xe so với chỉ dẫn thông thường (**Đối chứng G**). Tuy nhiên bộ giải quy hoạch nguyên hỗn hợp **MILP dùng số thực (`float`)** tiêu tốn bộ nhớ/CPU máy chủ và xung đột với chuẩn an toàn **MISRA-C**. Tại cổng bãi đỗ có thanh chắn, xe vào tuần tự từng chiếc nên nhóm thay thế MILP bằng **phép duyệt trực tiếp $\mathcal{O}(N)$ trên hàm chi phí MADM 4 thành phần (`d_lái`, `d_bộ`, `k_khó`, `L_nhánh`) tính 100% bằng số nguyên 32-bit (`int32_t`, nhân hệ số `1000`)**, chạy dưới `0,1 ms` trên ESP32 `240 MHz` và rút thời hạn giữ chỗ từ `1 giờ` xuống **`60 giây`**.
+
+3. **Kết luận từ kiểm chứng 2 kho mã nguồn mở GitHub (Kế thừa hợp pháp giao thức & Lấp đầy 3 lỗ hổng mã nguồn):**
+   - **Từ kho `adwar1209/iot-smart-parking-esp32` `[4]`:** Không có giấy phép mã mở nên **tuyệt đối không sao chép mã**; rút ra bài học loại bỏ kiểu đấu dây hình sao trực tiếp về 1 MCU, bổ sung lọc nhiễu + trễ xác nhận trạng thái và áp dụng nguyên tắc **chỉ truyền dữ liệu khi có thay đổi trạng thái (*report-on-change*)** thay vì bắn MQTT định kỳ mỗi `2.000 ms`.
+   - **Từ kho `aymanmali/smart-parking-guidance-system` (MIT) `[5]`:** Đã biên dịch kiểm chứng sạch (`0 warning`, `3/3 PASS` vector CRC-16 `0x4B37`), đủ độ tin cậy để **kế thừa hợp pháp đặc tả khung RS-485 `115.200 bps` (`0xAA 0x55` + CRC-16 MODBUS `0xA001` + watchdog mất liên lạc `15 s`)**. Đồng thời nhóm tự phát triển mới hoàn toàn 3 phần kho gốc còn thiếu: **(1)** Hàm đóng gói khung `spg_encode_frame()` phía nút MCU cùng cơ chế hỏi–đáp chủ–tớ hai chiều (`0x10`/`0x11` kèm 3 bit phản hồi màu đèn tự sửa lỗi); **(2)** Đưa toàn bộ FSM lọc nhiễu và thuật toán điều phối xuống chạy tự chủ trên mạng `ESP32 ↔ 2 × STM32` không cần PC/Camera; **(3)** Dùng chính thuật toán chọn khu nhiều ô trống nhất trong `backend/state.py` của kho này làm **đường cơ sở Đối chứng G** để đo lường mức cải thiện định lượng.
+
+### 1.5.2. Bảng tổng hợp Kết luận sau khảo sát: Kế thừa – Loại bỏ – Tự thiết kế trên hệ thống nhúng ParkPilot
+
+| Nguồn khảo sát & Liên kết | Phát hiện cốt lõi & Khoảng trống kỹ thuật | Quyết định KẾ THỪA / LỰA CHỌN | Quyết định LOẠI BỎ *(Lý do kỹ thuật nhúng)* | Hạng mục NHÓM TỰ THIẾT KẾ & Thông số dẫn sang Bước 2 (SPEC) |
+|---|---|---|---|---|
+| **1. Ba phân khúc sản phẩm thương mại**<br>*(9 sản phẩm: `parkagility.com`, `parking.net`, `hikvision.com`, `entry2exit.com`, `kyosis.com`, `omnitecgroup.com`, `swann.com`, `hella.com`)* | Phân khúc 1–2 đắt (`100–300 USD/ô`), hay gộp cụm 3–6 ô hoặc chỉ báo khu trống gây tranh chấp; Phân khúc 3 dẫn dừng rẻ nhưng rời rạc 1 ô, không có mạng | - Đáp ứng đèn **≤ 3 s** (`Park Agility`)<br>- Lọc số tại nút, báo sai **< 1%** (`Entry2Exit`)<br>- Hiển thị **3 cấp** (`Kyosis`) & phân loại ô (`Omnitec`)<br>- Dẫn dừng **3 vùng 90/60/30 cm** (`Swann`) | - **Loại** cảm biến gộp cụm 6 ô (`INDECT`) vì mất vị trí ô lẻ<br>- **Loại** hạ tầng Camera AI + Switch PoE (`Hikvision`) vì vượt tài nguyên MCU & ngân sách `< 1,2 triệu đ` | - Ghép **2 cảm biến IR `MH-IR01`/ô** (cách nhau `24 mm`, nuôi `3,3 V`) bắt lỗi **đỗ lệch > 90%** trên MCU<br>- Tích hợp laser ToF **`VL53L0X` (`30–2000 mm`, I2C)** gắn cố định tại ô trình diễn |
+| **2. Ba bài báo khoa học quốc tế**<br>*(Geng & Cassandras 2013 `doi:10.1109/TITS.2013.2252428`; Mohandes 2019 `doi:10.1049/iet-its.2018.5207`; Bo Li 2017 `doi:10.1371/journal.pone.0188283`)* | Cảm biến vật lý từng ô ổn định hơn Camera; chuẩn hóa MADM + giữ chỗ giảm `50,1%` thời gian đỗ nhưng MILP số thực quá nặng với MCU | - Cấu trúc **chuẩn hóa + trọng số MADM** (`Geng`, `Bo Li`)<br>- Cơ chế **giữ chỗ có thời hạn** & mốc **Đối chứng G** (`Geng`)<br>- Kiến trúc **cảm biến vật lý gán ID cứng từng ô** (`Mohandes`) | - **Loại** bộ giải **MILP số thực `float`** (nặng, trái chuẩn **MISRA-C**)<br>- **Loại** siêu âm **`HC-SR04`** (`45 mm > ô 1:64 rộng 42 mm`, nhiễu chéo) và **`ATmega328`** (chỉ có 1 UART trùng cổng USB) | - **Hàm chi phí số nguyên `int32_t` (`×1000`) 4 thành phần** (`d_lái, d_bộ, k_khó, L_nhánh`), duyệt $\mathcal{O}(N)$ `< 10 ms`, giữ chỗ **`60 s`**<br>- Nâng nút khu vực lên **`STM32F103 Blue Pill`** (`3 USART`, `TIM4+DMA` WS2812) |
+| **3. Hai kho mã nguồn mở GitHub**<br>*(`github.com/adwar1209/...` & `github.com/aymanmali/...` — MIT)* | `adwar1209`: nối sao 4 cảm biến vào 1 ESP32, không lọc nhiễu, bắn MQTT định kỳ `2 s`, không License.<br>`aymanmali`: thiếu hàm `encode` ở MCU, chỉ truyền 1 chiều từ PC, chọn khu tham lam (= **G**) | - Khung nhị phân **RS-485 `115.200 bps 8N1`** (`0xAA 0x55`, **CRC-16 MODBUS `0xA001`**) & timeout **`15 s`** (`aymanmali` MIT)<br>- Cơ chế timeout đọc cảm biến & kết nối **MQTT** (`adwar1209`) | - **Không sao chép mã** kho `adwar1209` (rào cản bản quyền) và loại đấu dây hình sao<br>- **Loại** máy chủ PC Python/OpenCV của `aymanmali`; loại gửi MQTT định kỳ gây nghẽn | - Tự viết **`spg_encode_frame()`** & giao thức hỏi–đáp 2 chiều (`0x10/0x11` kèm 3 bit hồi tiếp màu đèn), chu kỳ quét **`500 ms`** (`bus ≤ 50 ms`)<br>- **Lọc trung vị 3/5 mẫu + FSM trễ `2 s / 5 s`** & nguyên tắc **chỉ gửi khi đổi trạng thái** |
+| **4. Tổng hợp giải pháp ParkPilot**<br>*(https://github.com/ifiloveyouwillyoulov/park-pilot)* | Kết nối liền mạch từ cảm biến hiện trường → giao tiếp bus vi sai → điều phối nhúng thời gian thực → giám sát IoT | Mạng nhúng đa vi điều khiển khác kiến trúc: **`1 × Vietduino ESP32` (Chủ bus) ↔ `RS-485 (120 Ω)` ↔ `2 × STM32F103` (Khu A, B: 6 ô / 12 IR / 16 WS2812)** | Loại bỏ sự phụ thuộc vào máy tính trung tâm, camera xử lý ảnh, cấp phát bộ nhớ động (`malloc`) và số thực dấu phẩy động (`float`) | Mã lõi C99 tuân thủ **MISRA-C** (`< 300 B` RAM trạng thái), nguồn **`5 V – 3 A` tách 2 nhánh** chống sụt áp Servo, đạt **`29/29` unit test** & chạy thật trên **3 bo MCU** |
+
+---
+
+### 1.5.3. Chốt 5 Yêu cầu bậc cao (High-Level Requirements — HLR) dẫn sang Bước 2
+
+Từ bảng kết luận tổng hợp sau khảo sát ở trên, nhóm chính thức khóa **5 yêu cầu bậc cao (HLR)** làm đầu vào trực tiếp để định lượng hóa thành bộ chỉ tiêu kỹ thuật (SPEC) tại Bước 2:
+1. **HLR-1 (Giám sát độc lập từng ô):** Hệ thống phải nhận biết độc lập trạng thái của từng ô đỗ bằng cảm biến vật lý tại chỗ, không gộp cụm nhiều ô như `INDECT` hay bản rút gọn của `Kyosis` *(dẫn sang chỉ tiêu 12 kênh IR cho 6 ô, lọc trung vị + trễ 2 s, báo sai `< 1%`, đáp ứng đèn `≤ 3 s`)*.
+2. **HLR-2 (Chỉ định đích danh ô tối ưu):** Khi có xe vào cổng, hệ thống phải tự động tính toán và chỉ định một ô đỗ cụ thể tối ưu đa tiêu chí (quãng lái, quãng đi bộ, độ khó vào ô, cân bằng tải nhánh) bằng số học số nguyên chuẩn MISRA-C, vượt qua mức chỉ báo khu vực của `Omnitec` và kho `aymanmali` *(dẫn sang hàm chi phí 4 thành phần `w = 350/350/150/150`, thực thi `≤ 10 ms`)*.
+3. **HLR-3 (Giữ chỗ tạm thời có thời hạn):** Ô vừa chỉ định phải được khóa giữ riêng (`SLOT_RESERVED`, đèn xanh nháy 2 Hz) trong khoảng thời gian xác định để tránh xe sau tranh chấp, và tự động giải phóng nếu xe không tới — kế thừa *Geng & Cassandras (2013)* *(dẫn sang ngưỡng giữ chỗ `60 s`)*.
+4. **HLR-4 (Phát hiện và cảnh báo xe đỗ lệch):** Hệ thống phải phân biệt được xe đỗ đúng trong lòng ô với xe đỗ lệch vạch bằng cặp cảm biến vật lý trên MCU mà không cần dùng camera AI đắt tiền như `Hikvision` *(dẫn sang 2 mắt IR cách nhau `24 mm`/ô + trễ FSM `5 s`, bắt đúng `> 90%`)*.
+5. **HLR-5 (Dẫn dừng 3 vùng an toàn trong ô):** Hỗ trợ người lái tiến/lùi dừng xe đúng cự ly theo chiều sâu ô đỗ bằng tín hiệu đèn 3 vùng trực quan — kế thừa `Swann` & `Hella` *(dẫn sang cảm biến laser `VL53L0X` I2C dải `30–2.000 mm` với 3 vùng Xanh – Cam – Đỏ tương ứng mốc gốc `90 / 30 cm`)*.
 
 ---
 
 # BƯỚC 2. XÁC ĐỊNH YÊU CẦU KỸ THUẬT (SPECIFICATION)
 
-Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực tiếp từ 5 yêu cầu bậc cao (HLR) và các thông số tham chiếu đã kiểm chứng ở Bước 1. Mọi con số đều kèm đơn vị đo và căn cứ lựa chọn rõ ràng.
+Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực tiếp từ 5 yêu cầu bậc cao (HLR) và các thông số tham chiếu đã kiểm chứng ở Bước 1, được mã hóa tường minh thành **10 yêu cầu chức năng (`FR01–FR10`)** và **8 yêu cầu phi chức năng (`NFR01–NFR08`)** để truy vết xuyên suốt tới sơ đồ chân, mô-đun phần mềm và bài kiểm thử ở Bước 4–7.
 
-## 2.1. Yêu cầu kỹ thuật chức năng (Functional Specifications)
+## 2.0. Danh mục mã hóa Yêu cầu Chức năng (`FR01–FR10`) và Truy vết Nguồn khảo sát
+
+| Mã YC | Tên yêu cầu chức năng | Đặc tả hành vi & Ngưỡng định lượng cốt lõi | Nguồn khảo sát dẫn xuất | Mô-đun hiện thực |
+|---|---|---|---|---|
+| **`FR01`** | **Giám sát độc lập từng ô đỗ** | Đọc 2 kênh IR (`S1, S2`, cấp `3,3 V`) mỗi `100 ms`, lọc trung vị `3/5 mẫu`, xác nhận `SLOT_FREE ↔ SLOT_OCCUPIED` khi ổn định `≥ 2.000 ms` | `Park Agility [6]`, `Entry2Exit [11]`, `Mohandes [2]` *(loại gộp ô `INDECT [8]`)* | `slot_fsm.c`, `bluepill_node/main.cpp` |
+| **`FR02`** | **Phát hiện & cảnh báo đỗ lệch** | Khi `S1 ≠ S2` duy trì liên tục `≥ 5.000 ms`, chuyển `SLOT_MISPARKED`, bật đèn **Vàng** tại ô và đẩy sự kiện lên `parkpilot/alert` | Thay Camera AI của `Hikvision [12]` bằng `2 × IR MH-IR01` cách nhau `24 mm` | `slot_fsm.c`, `telemetry.cpp` |
+| **`FR03`** | **Kiểm soát cổng vào/ra & khóa đầy** | Đọc `IR_IN`, `IR_OUT`; điều khiển 2 Servo SG90 (`PWM 50 Hz`, `667 / 1.667 µs`), tự hạ sau `1,5 s`; từ chối mở cổng vào khi `0` ô trống khả dụng | Khắc phục thiếu sót không quản lý cổng của kho `adwar1209 [4]` | `esp32_master/gate.cpp` |
+| **`FR04`** | **Chỉ định đích danh ô tối ưu (MADM)** | Lọc ô hợp lệ theo loại xe `car_type ∈ {1, 2, 3}` và tìm `argmin` hàm chi phí 4 thành phần (`d_lái, d_bộ, k_khó, L_nhánh`, trọng số `350/350/150/150`) bằng số nguyên `int32_t × 1000` | `Geng & Cassandras [1]`, `Bo Li [3]`, `Omnitec [9]` *(vượt đối chứng G của `aymanmali [5]`)* | `allocator.c`, `park_graph.c` |
+| **`FR05`** | **Giữ chỗ tạm thời có thời hạn `60 s`** | Ngay khi cấp ô `j*`, khóa trạng thái `SLOT_RESERVED` (đèn **Xanh nháy 2 Hz**), cộng tải nhánh; tự động giải phóng về `SLOT_FREE` nếu quá `60 s` xe chưa vào | Quy đổi hạn giữ chỗ 1 giờ của `Geng & Cassandras [1]` về sàn mô hình | `park_graph.c` (`pg_reserve`, `pg_tick`) |
+| **`FR06`** | **Hiển thị dẫn đường phân cấp 3 tầng** | (1) Màn hình I2C `OLED/LCD` tại cổng báo chỗ trống từng khu; (2) Đèn mũi tên nút giao (Trái/Phải/Thẳng); (3) Thanh `WS2812` 8 bóng tại ô (`TIM4 + DMA 800 kHz`, 5 chế độ + tự kiểm tra `R–G–B` lúc bật nguồn) | Chuỗi hiển thị 3 cấp của `Kyosis [7]` | `display.cpp`, `ws2812.cpp` |
+| **`FR07`** | **Dẫn dừng an toàn 3 vùng cự ly** | Cảm biến laser ToF `VL53L0X` (`I2C 0x29`, `30–2.000 mm`, chu kỳ `30 ms`) điều khiển đèn **Xanh – Cam – Đỏ** theo 3 vùng quy đổi từ mốc `90 / 60 / 30 cm` | `Swann Garage Sensor [14]`, `Hella PDC [13]` | `esp32_master/guide.cpp` |
+| **`FR08`** | **Giao tiếp RS-485 2 chiều tự sửa lỗi đèn** | Hỏi–đáp chủ–tớ `115.200 bps 8N1` (`0xAA 0x55` + `CRC-16 MODBUS`); tự viết `spg_encode_frame()` và dùng 3 bit hồi tiếp `led_actual` trong gói `0x11` để tự phát bù gói đặt màu `0x02` khi nhiễu rơi gói | Kế thừa khung MIT & lấp lỗ hổng thiếu `encode` của kho `aymanmali [5]` | `rs485_protocol.c`, `bus_node.c`, `bus_master.cpp` |
+| **`FR09`** | **Cô lập nút mất liên lạc sau `15 s`** | Quá `15.000 ms` mất khung hợp lệ: nút tự bật đèn **Trắng mờ** + nháy `PC13 5 Hz`; ESP32 chuyển riêng 3 ô nút đó sang `SLOT_OFFLINE` mà vẫn vận hành bình thường khu còn lại; tự phục hồi khi nối lại dây | Cơ chế fallback 15 giây của kho `aymanmali [5]` | `bus_node.c` (`node_watchdog`, `master_watchdog`) |
+| **`FR10`** | **Giám sát MQTT sự kiện & Chẩn đoán** | Phát JSON `< 256 B` lên `parkpilot/status` **chỉ khi đổi trạng thái**, phát tức thời `parkpilot/alert`, cờ sống `parkpilot/online` (*Last Will*), kèm tập lệnh Serial (`i, o, 1..4, s, r, h`) để chẩn đoán nóng | Cải tiến gửi định kỳ 2 s gây lãng phí của kho `adwar1209 [4]` | `telemetry.cpp`, `esp32_master/main.cpp` |
+
+## 2.1. Yêu cầu kỹ thuật chức năng chi tiết (Đặc tả I/O & Hành vi)
 
 ### 2.1.1. Đặc tả tín hiệu Đầu vào (Inputs)
 
@@ -377,26 +430,18 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 
 ---
 
-## 2.2. Yêu cầu kỹ thuật phi chức năng (Non-Functional Specifications)
+## 2.2. Yêu cầu kỹ thuật phi chức năng (`NFR01–NFR08` — Non-Functional Specifications)
 
-| Nhóm yêu cầu | Chỉ tiêu kỹ thuật cụ thể | Ngưỡng yêu cầu | Cơ sở / Lý do đặt ngưỡng |
+| Mã YC | Nhóm yêu cầu | Chỉ tiêu kỹ thuật cụ thể & Ngưỡng yêu cầu | Cơ sở lựa chọn & Kết quả kiểm chứng thực tế |
 |---|---|---|---|
-| **1. Hiệu năng & Thời gian thực** | Thời gian đáp ứng đổi màu đèn ô đỗ (từ khi xe vào/ra ổn định) | **≤ 3,0 giây** | Theo thông số công bố **2 – 3 s** của sản phẩm thương mại Park Agility `[6]` |
-| | Chu kỳ quét toàn bộ 6 ô trên bus RS-485 | **≤ 500 ms** *(firmware hỗ trợ tới 100 ms)* | Bằng `1/6` ngưỡng đáp ứng 3 s để đủ nhịp cho bộ lọc trung vị và bộ đếm ổn định 2 s |
-| | Thời gian hoàn tất 1 vòng hỏi–đáp 2 nút trên bus | **≤ 50 ms** | Khung 10 byte ở 115.200 bps mất `~0,87 ms`; đặt timeout `20 ms/nút` thì 2 nút tối đa `~42 ms < 50 ms` |
-| | Thời gian tính hàm chi phí chọn ô trên ESP32 | **≤ 10 ms** | Duyệt 6 ô bằng phép tính số nguyên 32-bit trên MCU 240 MHz mất `< 0,1 ms` |
-| **2. Độ tin cậy & Độ chính xác** | Tỉ lệ báo sai trạng thái ô (false detection rate) | **< 1%** (trên 100 lượt thử) | Lượng hóa từ tiêu chí lọc chống báo giả của Entry2Exit `[11]` |
-| | Tỉ lệ phát hiện đúng trường hợp xe đỗ lệch vạch | **> 90%** (trên 50 lượt đỗ lệch) | Đảm bảo tính năng cảnh báo đỗ lệch bằng 2 cảm biến IR hoạt động thực chất |
-| | Tỉ lệ phát hiện khung truyền lỗi 1–2 bit trên bus RS-485 | **100%** | Đảm bảo bởi đa thức **CRC-16/MODBUS (`0xA001`)** với khoảng cách Hamming $d_{\min} = 4$ cho khung ngắn |
-| | Khả năng chịu lỗi đứt dây / treo nút khu vực | Tự cô lập sau **15 giây**; IWDG **4–8 s** | Kế thừa watchdog giao thức 15 s từ kho `aymanmali` `[5]` kết hợp Watchdog phần cứng MCU |
-| **3. Năng lượng & Cấp nguồn** | Điện áp nguồn nuôi toàn hệ thống & dung sai | **5,0 V DC ± 5%** | Mức áp chuẩn cho logic hạ áp 3,3 V, thanh đèn WS2812 và động cơ servo SG90 |
-| | Công suất / Dòng cấp tối thiểu của bộ nguồn | **≥ 3,0 A (15 W)** | Đỉnh tải xấu nhất (2 servo khởi động + đèn + Wi-Fi + 14 IR) đạt `~2,4 A` → dự phòng `1,25×` |
-| | Cách ly nhiễu sụt áp cơ cấu chấp hành | **Tách 2 đường 5 V độc lập**, chung GND | Chống sụt áp tức thời (brownout reset MCU) khi servo SG90 rút dòng khởi động `~700 mA` |
-| **4. Cơ khí & Môi trường** | Quy mô & Kích thước sàn mô hình chính | Tỉ lệ **1:64**, sàn **400 × 300 mm**, nặng **< 1,5 kg** | Phù hợp xe mô hình chuẩn Hot Wheels, gọn nhẹ để 1 sinh viên mang tới phòng bảo vệ |
-| | Vật liệu, màu nền & vách chắn sáng | Mica / Foam PVC 3 mm, **nền xám đậm**, thành cao **20 mm** | Nền tối giúp đèn WS2812 nổi rõ khi demo/quay video; thành 20 mm che dây và chắn tia IR ngang |
-| | Điều kiện môi trường làm việc | Trong nhà, **15 – 35 °C**, tránh nắng chiếu trực tiếp | Đèn LED/huỳnh quang phòng học không gây nhiễu, nhưng bức xạ mặt trời làm bão hòa photodiode IR |
-| **5. Tiêu chuẩn tuân thủ** | Chuẩn mã nguồn an toàn nhúng | **C99 (`-Wall -Wextra -Werror`) & MISRA-C** | Áp dụng nghiêm ngặt cho 3 mô-đun lõi (`rs485_protocol`, `slot_fsm`, `allocator`): thuần số nguyên, không `malloc`, không đệ quy |
-| | Chuẩn giao tiếp vật lý & kiểm lỗi | **TIA/EIA-485-A**, **I2C (NXP)**, **CRC-16 MODBUS** | Đảm bảo tính chuẩn hóa công nghiệp trong môn *Hệ thống nhúng và thiết kế giao tiếp* |
+| **`NFR01`** | **Hiệu năng & Thời gian thực** | Đổi màu đèn ô **≤ 3,0 s**; chu kỳ quét bus **≤ 500 ms**; 1 vòng hỏi–đáp 2 nút **≤ 50 ms**; tính hàm chi phí **≤ 10 ms** | Theo chuẩn 2–3 s của `Park Agility [6]`; đo thực tế: trễ FSM **`2.005 ms`**, vòng quét bus **`~5–22,5 ms`**, tính `alloc_cost` **`< 0,1 ms`** |
+| **`NFR02`** | **Độ chính xác & Toàn vẹn bus** | Báo sai trống/đầy **< 1%**; phát hiện đỗ lệch **> 90%**; phát hiện lỗi khung truyền 1–2 bit trên RS-485 **100%** | Lượng hóa từ `Entry2Exit [11]` & `CRC-16 MODBUS (0xA001, d_min = 4)`; đạt **`0,0%`** báo sai (1.000 lượt nhiễu 2%) và **`3.240/3.240`** lỗi bit |
+| **`NFR03`** | **Nguồn nuôi, Khớp áp & Sụt áp** | Nguồn **`5,0 V DC ± 5%` – `≥ 3,0 A (15 W)`**, **tách 2 nhánh 5 V độc lập chung Star-GND**; khớp áp chuẩn cả 3 giao diện `5 V ↔ 3,3 V` | Đỉnh tải `I_peak ≈ 2,43 A` (2 Servo khởi động `1,4 A` → dự phòng `1,23×`); dùng `MAX3485 3,3 V`, đệm `74AHCT125` và nuôi 14 IR ở `3,3 V` bảo vệ `PA0–PA7` (`0` lần `BROWNOUT_RST`) |
+| **`NFR04`** | **Tối ưu tài nguyên RAM / Flash** | Dữ liệu trạng thái lõi **`< 300 byte` RAM**; chiếm dụng tổng thể **`< 30%`** bộ nhớ Flash & SRAM trên cả 3 vi điều khiển | Đo từ tệp biên dịch `.elf`: **STM32 Node A/B** dùng **`2.016–2.020 B` RAM (`9,85%`)** & **`17,6–17,9 KB` Flash (`13,5%`/128 KB)**; **ESP32** dùng **`22.460 B` RAM tĩnh (`6,85%`, Heap rảnh `344.888 B`)** & **`317,7 KB` Flash (`24,2%`)** |
+| **`NFR05`** | **Chất lượng mã & MISRA-C** | Mã lõi C99 biên dịch sạch `-Wall -Wextra -Werror`, tuân thủ **MISRA-C** (thuần `int32_t`, không `float`, không `malloc`, không đệ quy) | 5 mô-đun lõi trong `sim/` được liên kết trực tiếp sang `firmware/` qua `add_core.py` (0 bản sao dư thừa), đạt **`29/29`** unit & integration test |
+| **`NFR06`** | **Tự chủ ngoại tuyến & Watchdog** | Điều phối tại chỗ **100% không phụ thuộc Wi-Fi / MQTT / PC**; tự khởi động lại khi treo bằng `TWDT 8 s` (ESP32) & `IWDG 4 s` (STM32) | Đảm bảo bãi xe tầng hầm mất Internet vẫn mở cổng, cấp chỗ và dẫn đường bình thường; nút STM32 vừa reset tự đồng bộ lại màu đèn sau `≤ 500 ms` |
+| **`NFR07`** | **Cơ khí mô hình & Môi trường** | Tỉ lệ **1:64**, sàn **`400 × 300 mm`** nền xám đậm + thành chắn sáng `20 mm` + ô dẫn dừng `300 × 150 mm`, nặng **`< 1,5 kg`**, nhiệt độ `15–35 °C` | Vừa xe chuẩn Hot Wheels, gọn nhẹ cho 1 sinh viên mang đi bảo vệ; nền tối tôn đèn WS2812 và thành `20 mm` chắn tia hồng ngoại ngang |
+| **`NFR08`** | **Ngân sách & Linh kiện sẵn có** | Tổng chi phí vật tư (BOM) **`< 1.200.000 VNĐ`**, 100% linh kiện phổ thông mua được trong nước | Thực tế tổng BOM trọn bộ 6 ô + ô trình diễn đạt **`974.000 VNĐ`** (tiết kiệm `18,8%` ngân sách trần) |
 
 ### 2.3. Bảng tổng hợp 12 ngưỡng tham số kỹ thuật cốt lõi và nguồn gốc lựa chọn
 
@@ -578,6 +623,19 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 
 ---
 
+### 3.3.4. Bảng bàn giao sản phẩm theo tệp cụ thể, hạn hoàn thành và trạng thái nghiệm thu
+
+> **Quy tắc phối hợp khảo sát & bàn giao:** Cả **4 thành viên** đều trực tiếp tham gia khảo sát sản phẩm thương mại và bài báo/kho mã nguồn mở gắn với phân hệ mình phụ trách ở Bước 1, sau đó chịu trách nhiệm bàn giao **tệp mã nguồn / hồ sơ cụ thể** trên kho Git chung (`https://github.com/ifiloveyouwillyoulov/park-pilot`) theo đúng mốc tuần:
+
+| Thành viên — MSSV | Hạng mục sản phẩm bàn giao | Tệp bàn giao cụ thể trong kho `park-pilot` | Hạn hoàn thành | Trạng thái & Kết quả nghiệm thu |
+|---|---|---|---|---|
+| **Lê Tuấn Minh**<br>`202414936`<br>*(Nhóm trưởng · Vai trò C)* | 1. Khảo sát thuật toán & Tổng hợp quy trình 9 bước<br>2. Đồ thị bãi 6 ô, Hàm chi phí MADM `int32_t` & Giữ chỗ 60 s<br>3. Khung mô phỏng 30 xe / 1.000 kịch bản / 1.771 sweep<br>4. Firmware trung tâm ESP32, cổng Servo & Quản trị Git | - `06-QUY-TRINH-9-BUOC.md`, `01-KHAO-SAT.md`<br>- `sim/park_graph.h/.c`, `sim/allocator.h/.c`<br>- `sim/scenario.h`, `sim/sim_main.c`, `sim/sim_chart.png`<br>- `firmware/src/esp32_master/main.cpp`, `gate.cpp`, `app.h` | Tuần 1<br>Tuần 2<br>Tuần 3<br>Tuần 4–6 | **Hoàn thành** (Chốt 5 HLR, `FR/NFR`)<br>**Hoàn thành** (`6/6` unit test PASS)<br>**Hoàn thành** (`-3,5%` quãng đường vs G)<br>**Hoàn thành** (Đã nạp ESP32 & cân Servo) |
+| **Võ Phan Phượng Hy**<br>`202414919`<br>*(Vai trò A)* | 1. Khảo sát & biên dịch tái hiện kho `aymanmali` (MIT)<br>2. Giao thức RS-485 (`spg_encode_frame`, CRC-16 `0xA001`)<br>3. Giao tiếp chủ–tớ 2 chiều, tự sửa lỗi đèn & watchdog 15 s<br>4. Driver chủ bus ESP32 & đấu nối `MAX3485/MAX485 + 120 Ω` | - `01-KHAO-SAT.md` (Mục kho mã MIT `[5]`)<br>- `sim/rs485_protocol.h/.c`<br>- `sim/bus_node.h/.c`<br>- `firmware/src/esp32_master/bus_master.cpp` | Tuần 1<br>Tuần 2<br>Tuần 3<br>Tuần 4–6 | **Hoàn thành** (`3/3` test gốc `0x4B37`)<br>**Hoàn thành** (`8/8` test + `3.240/3.240` lỗi bit)<br>**Hoàn thành** (`8/8` test tích hợp chủ–tớ)<br>**Hoàn thành** (Quét mạch thật `~22,5 ms`) |
+| **Vũ Thành Lâm**<br>`202414929`<br>*(Vai trò B)* | 1. Khảo sát cảm biến (`Mohandes`, `adwar1209`, `Swann/Hella`)<br>2. Lọc trung vị `3/5 mẫu` & FSM 5 trạng thái (`2 s / 5 s`)<br>3. Bộ kiểm thử tự động 29 ca & mô phỏng nhiễu cảm biến<br>4. Firmware nút STM32, DMA WS2812 `800 kHz` & ToF `VL53L0X` | - `02-THIET-KE.md` (Mục FSM & MISRA-C)<br>- `sim/slot_state.h`, `sim/slot_fsm.h/.c`<br>- `sim/test_all.c`, `sim/sim_demo.c`<br>- `firmware/src/bluepill_node/main.cpp`, `ws2812.h/.cpp`, `guide.cpp` | Tuần 1<br>Tuần 2<br>Tuần 3<br>Tuần 4–6 | **Hoàn thành** (Chốt `FR01, FR02, FR07`)<br>**Hoàn thành** (`7/7` test FSM, 100% MISRA-C)<br>**Hoàn thành** (`29/29 PASS`, `0,0%` báo sai)<br>**Hoàn thành** (Nạp 2 bo 128 KB & đo SWD) |
+| **Trần Minh Hiệp**<br>`202414909`<br>*(Vai trò D)* | 1. Khảo sát 9 sản phẩm 3 phân khúc & đối chiếu PCB/BOM<br>2. Thiết kế nguồn `5V–3A` tách 2 nhánh, 3 mạch khớp áp & sơ đồ chân<br>3. Firmware tự nhận màn hình I2C & Telemetry MQTT (*Last Will*)<br>4. Gia công sàn mô hình 1:64 (`400 × 300 mm`) & đo kiểm nguồn | - `01-KHAO-SAT.md` (Mục 3 phân khúc `[6–14]`)<br>- `03-PHAN-CUNG.md`, `esp32_master/config.h`<br>- `firmware/src/esp32_master/display.cpp`, `telemetry.cpp`<br>- Mô hình vật lý 6 ô + ô trình diễn dẫn dừng | Tuần 1<br>Tuần 2–4<br>Tuần 4–5<br>Tuần 5–7 | **Hoàn thành** (Đủ 9 SP + giá & link)<br>**Hoàn thành** (BOM `974.000 đ`, bảo vệ `PA0–5`)<br>**Hoàn thành** (JSON `< 256 B` *report-on-change*)<br>**Hoàn thành** (`0` lần `BROWNOUT_RST` tải Servo) |
+
+---
+
 # BƯỚC 4. THIẾT KẾ SƠ ĐỒ KHỐI VÀ KIẾN TRÚC HỆ THỐNG
 
 ## 4.1. Sơ đồ khối phần cứng phân tán tổng thể
@@ -737,6 +795,37 @@ Hệ thống **không sử dụng cơ sở dữ liệu quan hệ và không dùn
 
 ---
 
+## 4.6. Trình tự khởi động Firmware, Dung lượng biên dịch thực tế (`.elf`) và Đặc tả Giao tiếp / API
+
+### 4.6.1. Trình tự khởi động, tự kiểm tra phần cứng (Boot Self-Test) và vòng lặp thời gian thực trên 3 bo
+
+1. **Tại mỗi Nút cảm biến `STM32F103C8T6 Blue Pill` (`node_a` địa chỉ `1`, `node_b` địa chỉ `2`):**
+   - **Bước khởi động & Tự chẩn đoán (`setup`):** Khởi tạo cổng log phụ `USART3 (PB10, 115.200 bps)` và kiểm tra cờ `IWatchdog.isReset()` để phát hiện lỗi treo trước đó → Cấu hình `PC13` (nhịp tim), khóa chân `PA8 (DE/RE = LOW)` ở chế độ lắng nghe mặc định trên bus RS-485 và bật `INPUT_PULLUP` cho 6 kênh cảm biến `PA0–PA5` (đảm bảo nếu tuột dây cảm biến thì đọc mức an toàn `0 = không có xe`) → Khởi tạo `USART1 (115.200 bps)` và ngoại vi **`TIM4 + DMA1_Channel7 (800 kHz)`** → Thực hiện **chuỗi tự kiểm tra thanh đèn WS2812 (`Đỏ 1 s → Xanh lá 1 s → Xanh dương 1 s`)** để xác nhận trực quan thứ tự màu `G-R-B` và định thời DMA ngay khi cấp điện → Gọi `node_init()` và kích hoạt **`IWDG` ngưỡng `4,0 giây`**.
+   - **Vòng lặp chính không chặn (`loop`):** Liên tục gom khung và phản hồi tức thời trên `USART1` (`bus_poll`, bỏ khung dở nếu ngắt quãng `> 5 ms`); mỗi **`100 ms`** đọc 6 cảm biến `PA0–PA5` đưa vào `slot_tick()` và kiểm tra mất chủ bus `node_watchdog()` (`> 15 s` tự chuyển 3 ô sang đèn **Trắng mờ** và đổi nhịp đèn `PC13` từ **`1 Hz` sang `5 Hz`**); cập nhật DMA đèn `leds_show()` (nháy `2 Hz` cho ô giữ chỗ, làm tươi dự phòng mỗi `1.000 ms`) và nạp lại `IWDG`.
+
+2. **Tại Bộ điều khiển trung tâm `Vietduino ESP32` (`esp32_master`):**
+   - **Bước khởi động (`setup`):** Mở `Serial 115.200 bps`, giải mã và in nguyên nhân khởi động `esp_reset_reason()` (phân biệt rõ `POWERON`, `TASK_WDT`, `BROWNOUT` để giám sát sụt áp nguồn Servo) cùng địa chỉ MAC phần cứng → Khởi tạo đồ thị 6 ô `pg_init()` và bộ chủ `master_init()` → Khởi tạo `UART2 (GPIO17/16 + DE GPIO4)` ở `115.200 bps` → Khởi tạo `LEDC PWM 50 Hz` cho 2 Servo cổng (`gate_begin`), quét bus I2C tự nhận diện màn hình cổng `OLED 0x3C / LCD 0x27` (`display_begin`) và cảm biến laser `VL53L0X 0x29` (`guide_begin`) → Khởi tạo Wi-Fi STA không chặn + cấu hình MQTT *Last Will* (`telemetry_begin`) → Đăng ký **Task Watchdog (`TWDT`) ngưỡng `8,0 giây`**.
+   - **Vòng lặp điều phối đa chu kỳ (`loop`):** Đảo đèn nhịp tim `1 Hz`; mỗi **`500 ms`** chạy vòng quét chủ–tớ `bus_cycle()` (hỏi lần lượt nút 1, nút 2, kiểm tra `15 s` offline và tự phát bù lệnh `0x02` nếu 3 bit màu đèn hồi tiếp bị lệch); mỗi **`1.000 ms`** gọi `pg_tick()` thu hồi các ô giữ chỗ quá `60 s`; mỗi **`30 ms`** cập nhật khoảng cách dẫn dừng 3 vùng `guide_update()`; xử lý sự kiện xe qua cổng vào/ra `gate_update()`, cập nhật màn hình I2C `display_update()` và đẩy bản tin MQTT `telemetry_update()` **chỉ khi có sự kiện thay đổi**, đồng thời lắng nghe lệnh chẩn đoán cổng nối tiếp (`i, o, 1..4, s, r, h`) và nạp lại `TWDT`.
+
+### 4.6.2. Thống kê dung lượng bộ nhớ Flash & SRAM biên dịch thực tế (`.pio/build/*/*.elf`)
+
+| Môi trường biên dịch (Vi điều khiển) | RAM tĩnh đã dùng (`.data + .bss`) | Tỉ lệ chiếm RAM | Bộ nhớ Flash chương trình | Tỉ lệ chiếm Flash | Ghi chú vận hành thực tế (`NFR04`) |
+|---|---|---|---|---|---|
+| **`node_a` — Khu A**<br>*(STM32F103C8T6, 20 KB SRAM / 128 KB Flash)* | **`2.016 byte`**<br>*(`.data` 124 B + `.bss` 1.892 B)* | **`9,84%`**<br>*(trên 20.480 B)* | **`17.628 byte`**<br>*(`.text` 15.864 B + `.rodata` 1.336 B + vector/init)* | **`13,45%`** *(128 KB)*<br>*(`26,90%` trên 64 KB)* | Cấu trúc lõi `node_t` chỉ chiếm `72 B`; không dùng `malloc`, dư `> 86%` tài nguyên |
+| **`node_b` — Khu B**<br>*(STM32F103C8T6, 20 KB SRAM / 128 KB Flash)* | **`2.020 byte`**<br>*(`.data` 124 B + `.bss` 1.896 B)* | **`9,86%`**<br>*(trên 20.480 B)* | **`17.908 byte`**<br>*(`.text` 16.116 B + `.rodata` 1.364 B + vector/init)* | **`13,66%`** *(128 KB)*<br>*(`27,33%` trên 64 KB)* | Chạy độc lập hoàn toàn với `node_a`, nạp qua `ST-Link V2` (`Verified OK`) |
+| **`esp32_master` — Trung tâm**<br>*(ESP32-D0WD-V3, 320 KB DRAM / 1,25 MB App)* | **`22.460 byte`**<br>*(`.data` 16.804 B + `.bss` 5.656 B)* | **`6,85%`**<br>*(trên 327.680 B)* | **`317.745 byte`**<br>*(gồm cả ngăn xếp Wi-Fi, MQTT, I2C OLED/ToF)* | **`24,24%`**<br>*(trên 1.310.720 B)* | Đồ thị lõi `park_graph_t` chỉ `128 B`; Heap động đứng yên ở **`344.888 byte`** (0 rò rỉ) |
+
+### 4.6.3. Bảng tổng hợp các kênh giao tiếp, đặc tả Topic/Lệnh API và lý do chọn – loại bỏ
+
+| Chặng giao tiếp & Giao thức chọn | Tốc độ & Khuôn dạng bản tin / Topic API | Vì sao chọn phương án này | Các phương án khác không chọn (Lý do loại) |
+|---|---|---|---|
+| **1. Trung tâm ↔ 2 Nút khu vực**<br>**Bus vi sai `RS-485` bán song công** (`FR08, FR09`) | `115.200 bps, 8N1`; khung `0xAA 0x55 \| ADDR \| CMD \| LEN \| PAYLOAD \| CRC16`:<br>- `0x01 (CMD_POLL, 7 B)`: ESP32 hỏi nút `1, 2`<br>- `0x11 (CMD_STATUS, 10 B)`: Nút trả 3 byte (`S1,S2` + `FSM` + `3-bit LED`)<br>- `0x02 (CMD_SET_LED, 10 B)`: Đặt màu đèn 3 ô | Tín hiệu vi sai A/B triệt nhiễu đồng pha xuất sắc, đi dây xoắn đôi tới `1.200 m`, ghép tới `32 nút` chỉ tốn 1 UART trên ESP32; có `CRC-16` bắt `100%` lỗi 1–2 bit | - **Không chọn Wi-Fi cho từng nút:** Sóng hầm xe suy hao mạnh, tốn nguồn & đội chi phí.<br>- **Không chọn I2C / UART TTL kéo dài:** Đơn cực dễ nhiễu điện dung và sụt áp dây. |
+| **2. Nút STM32 → Thanh đèn 8 bóng**<br>**Chuỗi xung 1 dây `WS2812` bằng `TIM4 + DMA`** (`FR06`) | `800 kbps` (`ARR = 89` @ `72 MHz`); Bit `0 = 0,28 µs`, Bit `1 = 0,75 µs`, `RESET = 300 µs`; qua đệm mức `74AHCT125 (3,3 V → 5 V)` | Chỉ tốn **1 chân GPIO (`PB6`)** điều khiển độc lập 8 bóng RGB 5 chế độ; phần cứng DMA tự nạp xung nên **0% jitter** và không khóa ngắt `USART1` | - **Không chọn LED RGB rời:** Tốn 6–9 chân GPIO + mảng trở mỗi nút.<br>- **Không chọn bit-banging bằng CPU:** Phải cấm ngắt làm rơi byte trên bus RS-485. |
+| **3. Trung tâm ↔ Màn hình cổng & Dẫn dừng**<br>**Bus `I2C` nội bộ tốc độ chuẩn** (`FR06, FR07`) | `100/400 kHz` trên 2 dây `GPIO21 (SDA) / GPIO22 (SCL)`:<br>- `0x3C` (hoặc `0x27`): Màn hình `OLED 0,96"` / `LCD`<br>- `0x29`: Cảm biến laser ToF `VL53L0X` (`30 ms/lần`) | Hai thiết bị đặt ngay cụm cổng gần ESP32 (`< 25 cm`), dùng chung đúng 2 chân GPIO nhờ khác địa chỉ 7-bit; màn hình chỉ ghi khi đổi số chỗ trống | - **Không chọn SPI cho OLED:** Tốn 5–6 chân GPIO khiến ESP32 thiếu chân cho Servo và đèn mũi tên.<br>- **Không chọn VL53L1X module UART:** Chiếm mất cổng nối tiếp phần cứng. |
+| **4. Trung tâm → Tầng vận hành IoT**<br>**`MQTT` qua Wi-Fi + Cổng chẩn đoán `USB-Serial`** (`FR10, NFR06`) | **3 Topic MQTT** (*report-on-change*, JSON `< 256 B`):<br>- `parkpilot/status` *(retain)*: `{"slots":"FRBMX.","free":[a,b],"online":[1,1],"gate_in":0,"gate_out":0,"last_slot":3,"cars":12}`<br>- `parkpilot/alert`: `{"slot":2,"alert":"misparked"}` / `{"node":1,"alert":"offline"}`<br>- `parkpilot/online` *(retain + Last Will)*: `"1"` / `"0"`<br>**Serial CLI (`115.200`):** `i, o, 1, 2, 3, 4, s, r, h` | Header MQTT chỉ `2 byte`, đẩy sự kiện tức thời, có cơ chế **Last Will** giúp Dashboard biết ngay khi ESP32 sập nguồn/mất mạng mà không cần hỏi vòng; Serial CLI cho phép test nóng mọi cơ cấu không cần Broker | - **Không chọn HTTP REST Polling:** Header nặng hàng trăm byte, trễ cao và tốn băng thông khi hỏi lặp.<br>- **Không bắn MQTT định kỳ 2 s** (như kho `adwar1209`): Gây bão gói tin vô ích khi bãi đứng yên. |
+
+---
+
 # BƯỚC 5. TÍNH TOÁN THIẾT KẾ CHI TIẾT VÀ QUÁ TRÌNH CHỌN LINH KIỆN
 
 ## 5.1. Tính toán hình học mô hình tỉ lệ 1:64 và vùng phủ cảm biến
@@ -855,24 +944,24 @@ Hệ thống pha trộn linh kiện chạy ở mức nguồn **5 V** (MAX485, WS
 | | `PB6` *(hoặc `PB7`)* | `TIM4_CH1/CH2` + `DMA1_CH7` | Qua đệm `74AHCT125` tới `DIN` thanh WS2812 | Tránh các chân JTAG mặc định (`PA13–15`, `PB3–4`) |
 | | `PB10` / `PC13` | `USART3_TX` / `LED_BUILTIN` | Cổng log gỡ lỗi phụ / Đèn nhịp tim `1 Hz` (`5 Hz` khi mất bus) | `PC13` chỉ dùng báo trạng thái nội bộ dòng nhỏ |
 
-### 5.6.2. Bảng tổng hợp danh mục linh kiện và dự toán chi phí (BOM)
+### 5.6.2. Bảng tổng hợp danh mục linh kiện và dự toán chi phí (BOM — kèm nguồn tham khảo)
 
-| STT | Tên linh kiện / Vật tư | Thông số kỹ thuật chính | Vai trò trong hệ thống | SL | Đơn giá (VNĐ) | Thành tiền (VNĐ) |
-|---|---|---|---|---|---|---|
-| 1 | Mạch Vietduino ESP32 (ESP-WROOM-32E) | Dual-core 240 MHz, Wi-Fi, chuẩn chân Uno, USB-C CH340 | Bộ điều khiển trung tâm (Chủ bus) | 1 | 140.000 | 140.000 |
-| 2 | Bo STM32F103C8T6 Blue Pill (+ ST-Link) | ARM Cortex-M3 72 MHz, 128 KB Flash, 20 KB RAM, 3 USART | Nút cảm biến Khu A (`addr=1`) & Khu B (`addr=2`) | 2 | 45.000 | 90.000 |
-| 3 | Module thu phát RS-485 `MAX3485` / tự đảo chiều | Chuẩn TIA/EIA-485-A, hỗ trợ mức 3,3 V | Thu phát bus vi sai an toàn mức áp | 2 | 35.000 | 70.000 |
-| 4 | Module TTL – RS-485 `MAX485` (+ trở `120 Ω`) | Tốc độ tới 2,5 Mbps, điều khiển hướng `DE/RE` | Thu phát bus cho nút & dự phòng | 3 | 8.000 | 24.000 |
-| 5 | Module cảm biến vật cản IR `MH-IR01` (LM393) | Hồng ngoại phản xạ chỉnh cự ly `2 – 30 cm`, rộng `14 mm` | Phát hiện xe & đỗ lệch (2 cái/ô × 6 ô) | 12 | 17.000 | 204.000 |
-| 6 | Module cảm biến hồng ngoại cổng | Cấp nguồn `3,3 V`, ngõ ra số nhị phân | Phát hiện xe tại Cổng vào & Cổng ra | 2 | 17.000 | 34.000 |
-| 7 | Thanh đèn LED địa chỉ `WS2812` 8 bóng (+ `74AHCT125`) | RGB 800 kbps nối tiếp 1 dây, PCB đúc sẵn | Hiển thị 5 trạng thái màu cho 2 khu | 2 | 11.500 | 23.000 |
-| 8 | Cảm biến khoảng cách Laser ToF `VL53L0X` | Dải đo `30 – 2.000 mm`, giao tiếp I2C (`0x29`) | Đo khoảng cách dẫn dừng 3 vùng | 1 | 41.000 | 41.000 |
-| 9 | Màn hình `OLED 0,96"` I2C (`SSD1306`) | Độ phân giải `128 × 64`, giao tiếp I2C (`0x3C`) | Biển hiển thị số chỗ trống tại cổng | 1 | 45.000 | 45.000 |
-| 10 | Động cơ Servo `SG90` | Góc quay `0°–180°`, PWM `50 Hz`, dòng đỉnh `~700 mA` | Nâng/hạ thanh chắn Cổng vào & Cổng ra | 2 | 34.000 | 68.000 |
-| 11 | Bo mở rộng cảm biến chuẩn Arduino (Sensor Shield) | Ra sẵn hàng rào nguồn/tín hiệu, thay breadboard | Đấu dây chắc chắn lên Vietduino ESP32 | 1 | 35.000 | 35.000 |
-| 12 | Nguồn tổ ong / Adapter `5 V DC – 3 A` + bộ tụ lọc | Công suất `15 W`, kèm tụ `470 µF`, `1.000 µF`, `100 nF` | Cấp nguồn tổng tách 2 nhánh | 1 | 100.000 | 100.000 |
-| 13 | Vật tư cơ khí sàn mô hình 1:64 | Tấm Foam PVC / Mica đen xám `400 × 300 mm`, dây xoắn đôi | Chế tạo mặt bằng bãi 6 ô + ô dẫn dừng | 1 | 100.000 | 100.000 |
-| — | **TỔNG CHI PHÍ DỰ TOÁN (BOM)** | **Đạt ràng buộc SMART (< 1.200.000 VNĐ)** | **Trọn bộ mô hình 6 ô + ô trình diễn** | — | — | **974.000 VNĐ** |
+| STT | Tên linh kiện / Vật tư | Thông số kỹ thuật chính | Vai trò trong hệ thống | Nguồn / Liên kết tham khảo | SL | Đơn giá (VNĐ) | Thành tiền (VNĐ) |
+|---|---|---|---|---|---|---|---|
+| 1 | Mạch Vietduino ESP32 (ESP-WROOM-32E) | Dual-core 240 MHz, Wi-Fi, chuẩn chân Uno, USB-C CH340 | Bộ điều khiển trung tâm (Chủ bus) | MakerLab / https://vietduino.vn | 1 | 140.000 | 140.000 |
+| 2 | Bo STM32F103C8T6 Blue Pill (+ ST-Link) | ARM Cortex-M3 72 MHz, 128 KB Flash, 20 KB RAM, 3 USART | Nút cảm biến Khu A (`addr=1`) & Khu B (`addr=2`) | Nshop / https://nshopvn.com | 2 | 45.000 | 90.000 |
+| 3 | Module thu phát RS-485 `MAX3485` / tự đảo chiều | Chuẩn TIA/EIA-485-A, hỗ trợ mức 3,3 V | Thu phát bus vi sai an toàn mức áp | Hshop / https://hshop.vn | 2 | 35.000 | 70.000 |
+| 4 | Module TTL – RS-485 `MAX485` (+ trở `120 Ω`) | Tốc độ tới 2,5 Mbps, điều khiển hướng `DE/RE` | Thu phát bus cho nút & dự phòng | Nshop (`I4SM`) / https://nshopvn.com | 3 | 8.000 | 24.000 |
+| 5 | Module cảm biến vật cản IR `MH-IR01` (LM393) | Hồng ngoại phản xạ chỉnh cự ly `2 – 30 cm`, rộng `14 mm` | Phát hiện xe & đỗ lệch (2 cái/ô × 6 ô) | Bán Linh Kiện / https://banlinhkien.com | 12 | 17.000 | 204.000 |
+| 6 | Module cảm biến hồng ngoại cổng | Cấp nguồn `3,3 V`, ngõ ra số nhị phân | Phát hiện xe tại Cổng vào & Cổng ra | Bán Linh Kiện / https://banlinhkien.com | 2 | 17.000 | 34.000 |
+| 7 | Thanh đèn LED địa chỉ `WS2812` 8 bóng (+ `74AHCT125`) | RGB 800 kbps nối tiếp 1 dây, PCB đúc sẵn | Hiển thị 5 trạng thái màu cho 2 khu | Nshop / https://nshopvn.com | 2 | 11.500 | 23.000 |
+| 8 | Cảm biến khoảng cách Laser ToF `VL53L0X` | Dải đo `30 – 2.000 mm`, giao tiếp I2C (`0x29`) | Đo khoảng cách dẫn dừng 3 vùng | Hshop (`HS000201`) / https://hshop.vn | 1 | 41.000 | 41.000 |
+| 9 | Màn hình `OLED 0,96"` I2C (`SSD1306`) | Độ phân giải `128 × 64`, giao tiếp I2C (`0x3C`) | Biển hiển thị số chỗ trống tại cổng | Nshop / https://nshopvn.com | 1 | 45.000 | 45.000 |
+| 10 | Động cơ Servo `SG90` | Góc quay `0°–180°`, PWM `50 Hz`, dòng đỉnh `~700 mA` | Nâng/hạ thanh chắn Cổng vào & Cổng ra | Nshop (`RK7A`) / https://nshopvn.com | 2 | 34.000 | 68.000 |
+| 11 | Bo mở rộng cảm biến chuẩn Arduino (Sensor Shield) | Ra sẵn hàng rào nguồn/tín hiệu, thay breadboard | Đấu dây chắc chắn lên Vietduino ESP32 | Hshop / https://hshop.vn | 1 | 35.000 | 35.000 |
+| 12 | Nguồn tổ ong / Adapter `5 V DC – 3 A` + bộ tụ lọc | Công suất `15 W`, kèm tụ `470 µF`, `1.000 µF`, `100 nF` | Cấp nguồn tổng tách 2 nhánh | Nshop / https://nshopvn.com | 1 | 100.000 | 100.000 |
+| 13 | Vật tư cơ khí sàn mô hình 1:64 | Tấm Foam PVC / Mica đen xám `400 × 300 mm`, dây xoắn đôi | Chế tạo mặt bằng bãi 6 ô + ô dẫn dừng | Gia công nội địa | 1 | 100.000 | 100.000 |
+| — | **TỔNG CHI PHÍ DỰ TOÁN (BOM)** | **Đạt ràng buộc SMART (< 1.200.000 VNĐ)** | **Trọn bộ mô hình 6 ô + ô trình diễn** | **Kho dự án:** https://github.com/ifiloveyouwillyoulov/park-pilot | — | — | **974.000 VNĐ** |
 
 ---
 
@@ -938,7 +1027,8 @@ Quá trình kiểm thử của dự án được tổ chức bài bản qua **3 
 
 ## 7.1. Kết quả kiểm thử đơn vị và tích hợp mã lõi C99 / MISRA-C (`make test`)
 
-Toàn bộ mã nguồn trong `sim/` biên dịch sạch tuyệt đối với `gcc -Wall -Wextra -Werror -std=c99 -O2` (**0 cảnh báo, 0 lỗi**) và vượt qua **29/29 ca kiểm thử tự động (`sim/test_all.c`)**:
+- **Liên kết mã nguồn mô phỏng & kiểm thử:** https://github.com/ifiloveyouwillyoulov/park-pilot/tree/main/sim
+- Toàn bộ mã nguồn trong `sim/` biên dịch sạch tuyệt đối với `gcc -Wall -Wextra -Werror -std=c99 -O2` (**0 cảnh báo, 0 lỗi**) và vượt qua **29/29 ca kiểm thử tự động (`sim/test_all.c`)**:
 
 | Phân hệ kiểm thử | Số ca test | Nội dung ca kiểm thử tiêu biểu đã thực thi | Kết quả |
 |---|---|---|---|
@@ -964,7 +1054,8 @@ Toàn bộ mã nguồn trong `sim/` biên dịch sạch tuyệt đối với `gc
 
 ## 7.3. Chế tạo nguyên mẫu Firmware (`firmware/`) và Kiểm thử trên bo mạch phần cứng thật
 
-Nhóm đã xây dựng project PlatformIO đa môi trường (`esp32_master`, `node_a`, `node_b`) liên kết trực tiếp 5 mô-đun lõi từ `sim/`, nạp xuống phần cứng thật và ghi nhận các kết quả đo kiểm thực nghiệm quan trọng:
+- **Liên kết mã nguồn Firmware đa vi điều khiển:** https://github.com/ifiloveyouwillyoulov/park-pilot/tree/main/firmware
+- Nhóm đã xây dựng project PlatformIO đa môi trường (`esp32_master`, `node_a`, `node_b`) liên kết trực tiếp 5 mô-đun lõi từ `sim/`, nạp xuống phần cứng thật và ghi nhận các kết quả đo kiểm thực nghiệm quan trọng:
 
 | Hạng mục phần cứng đã nạp & đo kiểm | Phương pháp kiểm tra thực tế | Kết quả đo & Phát hiện kỹ thuật trên mạch thật |
 |---|---|---|
@@ -986,6 +1077,22 @@ Sau khi hoàn tất gắn 12 cảm biến IR (cấp `3,3 V`), thu phát `MAX3485
 | 2 | **Tỉ lệ báo sai & Phát hiện đỗ lệch** | Xe Hot Wheels 1:64 + bảng ghi đối chiếu quan sát trực tiếp | Chạy **100 lượt** đỗ chuẩn vào/ra trên cả 6 ô (kiểm tra nhiễu chéo giữa 2 ô kề nhau) và **50 lượt** đặt xe đỗ chéo/đè vạch chỉ che 1 mắt IR | Báo sai trạng thái trống/đầy **< 1%** (`0/100` lỗi); bắt đúng đỗ lệch **> 90%** (`≥ 46/50` lượt lên đèn Vàng sau 5 s) |
 | 3 | **Độ chính xác dẫn dừng 3 vùng** | **Thước kẹp cơ khí / điện tử** (độ chia `0,1 mm`) | Tiến xe từ xa vào ô trình diễn gắn `VL53L0X`, phanh dừng ngay tại thời điểm đèn dẫn dừng vừa chuyển từ Cam sang **Đỏ**, đo cự ly thực tế tới vách sau trong 20 lượt | Đèn chuyển vùng mượt đúng mốc quy đổi, độ lệch vị trí dừng lặp lại ổn định quanh mốc ngưỡng Đỏ |
 | 4 | **Độ ổn định nguồn & Sụt áp tải động** | **Đồng hồ vạn năng số (DMM)** đo áp DC & theo dõi cờ Reset ESP32 | Đặt que đo tại đường `5 V` nhánh Logic (Nhánh 1) và chân `3,3 V` của ESP32 trong lúc kích hoạt đồng thời cả 2 servo cổng quay liên tục + 16 bóng LED sáng | Điện áp Nhánh 1 giữ trong `5,0 V ± 5%` (`4,75 – 5,25 V`), **0 lần** xảy ra `BROWNOUT_RST` trên log ESP32 |
+
+---
+
+## 7.5. Bảng phân tích tình huống sự cố và cơ chế dự phòng an toàn (Fault-Tolerance & Fallback)
+
+Để đảm bảo hệ thống nhúng vận hành bền bỉ trong môi trường thực tế và không bị tê liệt dây chuyền khi một thành phần gặp trục trặc, toàn bộ 7 kịch bản sự cố phần cứng – truyền thông – vận hành đã được thiết kế sẵn cơ chế tự phòng vệ và phục hồi:
+
+| Tình huống sự cố thực tế | Hiện tượng & Tác động tiềm ẩn | Cơ chế tự xử lý, cô lập lỗi & Dự phòng đã hiện thực trên ParkPilot | Mã YC kiểm chứng |
+|---|---|---|---|
+| **1. Mất sóng Wi-Fi hoặc sập máy chủ MQTT Broker** | Không đẩy được bản tin giám sát từ xa lên Dashboard | Mạng điều khiển nội bộ `ESP32 ↔ RS-485 ↔ 2 × STM32`, cổng Servo, màn hình OLED và đèn WS2812 **vẫn vận hành tự chủ 100% tại chỗ**; ESP32 chỉ thử kết nối lại không chặn mỗi `5 s` (`socket timeout 2 s`), đồng thời Broker tự phát *Last Will* `parkpilot/online = "0"` báo mất kết nối. | `FR10`, `NFR06` |
+| **2. Đứt cáp bus RS-485 hoặc mất nguồn 1 nút khu vực** | Trung tâm không đọc được trạng thái 3 ô của nhánh bị sự cố | Sau đúng **`15.000 ms`**, nút mất bus tự chuyển 3 ô sang đèn **Trắng mờ** + nháy nhanh `PC13 5 Hz`; phía ESP32 chuyển riêng 3 ô đó sang `SLOT_OFFLINE`, ngừng cộng vào biển cổng, bắn cảnh báo `parkpilot/alert` nhưng **vẫn tiếp tục cấp chỗ bình thường cho khu còn lại**. Khi nối lại dây, hệ thống tự đồng bộ trở lại ngay ở chu kỳ `500 ms` kế tiếp. | `FR09`, `NFR02` |
+| **3. Nhiễu điện từ đảo bit trên bus / Rớt gói đặt màu đèn `0x02`** | Nút có nguy cơ nhận lệnh sai hoặc hiển thị sai màu đèn so với trung tâm | Mã **`CRC-16/MODBUS`** chặn `100%` lỗi 1–2 bit (`3.240/3.240` ca), bỏ khung hỏng và tăng biến đếm `err_frames`; ở chu kỳ `500 ms` tiếp theo, ESP32 đọc **3 bit hồi tiếp màu đèn thực tế** trong khung `0x11`, phát hiện lệch màu và **tự động phát bù khung `0x02`** cho tới khi khớp. | `FR08`, `NFR02` |
+| **4. Xe qua cổng vào nhưng không vào ô được cấp (bỏ đi / đỗ nhầm ô)** | Ô được giữ chỗ có nguy cơ bị khóa treo vĩnh viễn làm hao hụt chỗ trống | Bộ đếm lùi **`pg_tick()` mỗi `1 s`** tự động hủy trạng thái `SLOT_RESERVED` sau **`60 giây`**, trả ô về `SLOT_FREE` (đèn Xanh tĩnh) và hoàn lại tải nhánh `branch_load`; trong khi ô bị xe đỗ nhầm vẫn tự động chuyển sang `SLOT_OCCUPIED` (đèn Đỏ) sau `2 s` nhờ cảm biến IR tại chỗ. | `FR01`, `FR05` |
+| **5. Người đi bộ cắt ngang ô hoặc xe đang đánh lái chéo vào ô** | Gây nháy đèn báo giả hoặc báo nhầm lỗi xe đỗ lệch vạch | **Bộ lọc trung vị `3/5 mẫu`** cắt đứt gai nhiễu ngắn; FSM yêu cầu duy trì đủ **`2.000 ms`** mới chốt vào/ra và đủ **`5.000 ms`** mới chốt đỗ lệch (`SLOT_MISPARKED`), đồng thời xóa sạch bộ đếm `pending` ngay khi cảm biến về `(0, 0)` để chống cộng dồn nhiễu. | `FR01`, `FR02`, `NFR02` |
+| **6. Hai động cơ Servo cổng khởi động cùng lúc hoặc kẹt cơ khí** | Dòng đỉnh vọt lên `~1,4 A` gây sụt áp làm reset vi điều khiển ESP32 | **Tách riêng Nhánh nguồn 5 V #2** kéo thẳng từ nguồn `5 V – 3 A` nuôi 2 Servo (chỉ nối chung tại điểm gốc **Star-GND**) kết hợp cụm tụ bù `470 µF / 1.000 µF / 100 nF`, giữ đường 5 V logic phẳng (`0` lần `BROWNOUT_RST`, có in cờ `esp_reset_reason` để giám sát). | `FR03`, `NFR03` |
+| **7. Treo vòng lặp phần mềm cục bộ hoặc tuột dây cảm biến lẻ** | Vi điều khiển đứng máy hoặc chân GPIO nổi gây đọc trạng thái ngẫu nhiên | Kích hoạt Watchdog phần cứng độc lập **`IWDG 4 s`** (STM32) và **`TWDT 8 s`** (ESP32) tự khởi động lại chip khi treo; vì bản gốc trạng thái giữ chỗ nằm ở ESP32 nên nút STM32 vừa reboot sẽ được đồng bộ lại màu đèn sau `≤ 500 ms`; các chân `PA0–PA5` bật `INPUT_PULLUP` nên đứt dây cảm biến sẽ về mức an toàn *"không có xe"*. | `NFR03`, `NFR06` |
 
 ---
 
@@ -1021,9 +1128,9 @@ Khi sản phẩm đã hoàn tất đóng gói thương mại ở Bước 8, giai
 
 # TÀI LIỆU THAM KHẢO
 
-1. `[1]` Y. Geng and C. G. Cassandras, *"New 'Smart Parking' System Based on Resource Allocation and Reservations"*, **IEEE Transactions on Intelligent Transportation Systems**, Vol. 14, No. 3, pp. 1129–1139, Sept. 2013.
-2. `[2]` M. Mohandes, M. Deriche, M. T. Abuelma'atti, and N. Tasadduq, *"Preference-based smart parking system in a university campus"*, **IET Intelligent Transport Systems**, 2019, DOI: `10.1049/iet-its.2018.5207`.
-3. `[3]` B. Li, Y. Pei, H. Wu, and D. Huang, *"MADM-based smart parking guidance algorithm"*, **PLOS ONE**, Vol. 12, No. 12, `e0188283`, Dec. 2017.
+1. `[1]` Y. Geng and C. G. Cassandras, *"New 'Smart Parking' System Based on Resource Allocation and Reservations"*, **IEEE Transactions on Intelligent Transportation Systems**, Vol. 14, No. 3, pp. 1129–1139, Sept. 2013, https://doi.org/10.1109/TITS.2013.2252428.
+2. `[2]` M. Mohandes, M. Deriche, M. T. Abuelma'atti, and N. Tasadduq, *"Preference-based smart parking system in a university campus"*, **IET Intelligent Transport Systems**, 2019, https://doi.org/10.1049/iet-its.2018.5207.
+3. `[3]` B. Li, Y. Pei, H. Wu, and D. Huang, *"MADM-based smart parking guidance algorithm"*, **PLOS ONE**, Vol. 12, No. 12, `e0188283`, Dec. 2017, https://doi.org/10.1371/journal.pone.0188283.
 4. `[4]` Kho mã nguồn tham chiếu 1: `adwar1209/iot-smart-parking-esp32`, https://github.com/adwar1209/iot-smart-parking-esp32.
 5. `[5]` Kho mã nguồn tham chiếu 2: `aymanmali/smart-parking-guidance-system` (Giấy phép MIT), https://github.com/aymanmali/smart-parking-guidance-system.
 6. `[6]` Park Agility, *"Parking Guidance Bay Sensors"*, https://www.parkagility.com/technologies/bay-sensors/.
@@ -1034,4 +1141,5 @@ Khi sản phẩm đã hoàn tất đóng gói thương mại ở Bước 8, giai
 11. `[11]` Entry2Exit, *"Best Parking Guidance Systems"*, https://entry2exit.com/blog/best-parking-guidance-systems/.
 12. `[12]` Hikvision, *"Giải pháp bãi đỗ xe thông minh (Smart Parking Solutions)"*, https://www.hikvision.com/vn/solutions/solutions-by-scenario/parking-lots.
 13. `[13]` Hella, *"Park Distance Control — Technical Information PDF"*, https://www.hella.com/forvia-us/assets/documents/BI_Park_Distance_Control_2026.pdf.
-14. `[14]` Swann, *"Garage Parking Sensor — Product Specification Sheet"*.
+14. `[14]` Swann, *"Garage Parking Sensor — Product Specification Sheet"*, https://www.swann.com/.
+15. `[15]` Kho mã nguồn chính thức dự án ParkPilot — Nhóm 17 (`176063`), https://github.com/ifiloveyouwillyoulov/park-pilot.
