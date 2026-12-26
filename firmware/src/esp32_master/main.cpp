@@ -63,6 +63,7 @@ static void help(void)
     Serial.println("Lenh: i = gia xe vao, o = gia xe ra, s = trang thai, r = khoi dong lai, h = tro giup");
     Serial.println("      1 / 2 = thu servo cong vao / cong ra (mo ngay, tu ha sau 1,5 s, bo qua chon o)");
     Serial.println("      3 = quay ca 2 servo het dai 0 -> 180 do, 2 lan");
+    Serial.println("      4 = thu man hinh OLED (sang het, chu to, nhay, dem 3-2-1)");
     Serial.println("Trang thai o: F trong, R giu cho, B co xe, M do lech, X mat lien lac");
 }
 
@@ -76,6 +77,7 @@ static void serial_commands(uint32_t now)
             case '1': Serial.println("> thu servo cong vao"); gate_test(0U, now); break;
             case '2': Serial.println("> thu servo cong ra");  gate_test(1U, now); break;
             case '3': Serial.println("> quay servo 0 -> 180 do"); gate_sweep_test(); break;
+            case '4': Serial.println("> thu man hinh OLED"); display_test(); break;
             case 's': log_status(now); break;
             case 'r': Serial.println("> khoi dong lai"); Serial.flush(); esp_restart(); break;
             case 'h': case '?': help(); break;
@@ -127,7 +129,7 @@ void loop()
         beat = !beat;
         digitalWrite(PIN_HEARTBEAT, beat ? HIGH : LOW);
     }
-    if ((now - last_poll) >= POLL_MS) {
+    if ((now - last_poll) >= BUS_PERIOD_MS) {
         last_poll = now;
         bus_cycle(now);
     }

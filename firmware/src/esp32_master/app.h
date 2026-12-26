@@ -44,6 +44,7 @@ bool gate_out_open(void);
 /* display.cpp */
 void display_begin(void);
 void display_update(uint32_t now);
+void display_test(void);                         /* lệnh '4': thử riêng OLED */
 uint8_t zone_free(uint8_t zone);      /* số ô trống của khu, 0xFF nếu khu mất liên lạc */
 
 /* guide.cpp */

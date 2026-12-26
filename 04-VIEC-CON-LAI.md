@@ -2,36 +2,43 @@
 
 Tài liệu tổng hợp danh sách việc phần cứng còn lại để các thành viên trong nhóm kéo Git về làm tiếp, kèm bảng phân công trình bày, đối chiếu tiêu chí đánh giá và câu hỏi phản biện.
 
-## 1. Checklist phần cứng & tích hợp (cập nhật 21/12/2026)
+## 1. Checklist phần cứng & tích hợp (cập nhật 26/12/2026)
+
+Bảng chân và tình trạng từng dây nối: `03-PHAN-CUNG.md` mục 0, 3, 4.
 
 ### Đã hoàn thành
 1. [x] Khởi tạo kho Git `park-pilot` và đồng bộ toàn bộ mã nguồn, báo cáo, slide, firmware lên nhánh `main` tại https://github.com/ifiloveyouwillyoulov/park-pilot.
 2. [x] Hoàn thiện mã lõi C99 chuẩn MISRA-C + giao tiếp chủ–tớ RS-485 trong `sim/` (quy mô 6 ô: 2 khu × 3 ô), biên dịch sạch `-Wall -Wextra -Werror -std=c99`, đạt **29/29 PASS** (`make test`), đầy đủ chế độ `--bus`, `--fsm`, `--random`, `--peak`, `--sweep` và `make demo`.
-3. [x] Hoàn thiện báo cáo Word (`Bao-cao-ParkPilot-Nhom17.docx`) và bộ Slide (`Slide-ParkPilot-Nhom17.pptx` 34 trang + `Slide-ParkPilot-Nhom17-Canva.pptx`/`.pdf`) đồng bộ 100% sang số liệu bản 6 ô.
+3. [x] Hoàn thiện báo cáo Word (`Bao-cao-ParkPilot-Nhom17.docx`) và bộ Slide (`Slide-ParkPilot-Nhom17.pptx` 47 trang + `Slide-ParkPilot-Nhom17-Canva.pptx`/`.pdf`) đồng bộ sang số liệu bản 6 ô.
 4. [x] Dựng project PlatformIO `firmware/` dùng chung trực tiếp 5 mô-đun lõi từ `sim/`, build sạch cả 3 môi trường (`esp32_master`, `node_a`, `node_b`).
 5. [x] Nạp thành công cả 3 mạch thật: **Vietduino ESP32** (`esp32_master`), **STM32 Blue Pill Khu A** (`node_a`, địa chỉ 1, 128 KB) và **STM32 Blue Pill Khu B** (`node_b`, địa chỉ 2, 128 KB). *(Bo 64 KB cũ lỗi chân nhận `PA10` đã tách riêng làm dự phòng).*
-6. [x] Kiểm chứng giao tiếp bus thật giữa ESP32 và từng nút STM32 (nối thẳng UART 3,3 V): nút được nối lên `ONLINE FFF`, chu kỳ quét ~22,5 ms, nhận lệnh `SET_LED` đổi màu đúng; nút tháo ra sau 15 s chuyển `OFFLINE XXX` đúng thiết kế watchdog.
-7. [x] Viết và nạp driver WS2812 trên `PB6` (TIM4 + DMA1 kênh 7) cho cả `node_a` và `node_b`; kiểm tra thanh ghi qua SWD xác nhận đúng PWM 800 kHz (`ARR=89`, bit 0/1 = `29/58` nhịp), DMA truyền đủ khung 8 bóng (2 bóng/ô + 1 bóng vạch ngăn), làm tươi 1 khung/giây.
+6. [x] Kiểm chứng giao tiếp bus thật giữa ESP32 và từng nút STM32 (nối thẳng UART, không mô-đun: `GPIO17→A10`, `GPIO16←A9`, `GND`): nút được nối lên `ONLINE FFF`, chu kỳ quét ~22,5 ms, nhận lệnh `SET_LED` đổi màu đúng; nút tháo ra sau 15 s chuyển `OFFLINE XXX` đúng thiết kế watchdog.
+7. [x] Driver WS2812 (TIM4 + DMA1 kênh 7) kiểm tra qua SWD: PWM 800 kHz (`ARR=89`), bit 0/1 = `20/54` nhịp (0,28/0,75 µs). **22/12 đổi chân dữ liệu sang `PB7`** (`WS2812_TIM_CH=2`) và đổi linh kiện sang **bóng WS2812B rời** (mạch nhỏ 6 chân), nối thẳng không đệm 74AHCT125: bóng nháy đúng đỏ/xanh lá/xanh dương theo lệnh.
+8. [x] 22/12: chạy trọn vòng **cảm biến IR ô 1 (`PA0/PA1`, 3,3 V) → STM32 → ESP32 → lệnh đèn → bóng WS2812B** trên bo Khu A; ESP32 hạ chu kỳ hỏi xuống 100 ms (`BUS_PERIOD_MS`).
+9. [x] 21/12: 2 servo SG90 (`GPIO18/19`) chạy bằng **nguồn DC riêng** (GND chung với ESP32), không reset; đóng 667 µs, mở 1667 µs.
+10. [x] 23/12: OLED SSD1306 0,96" trên `GPIO21/22` nhận ở `0x3C`, lệnh thử `4` chạy đủ.
 
 ### Việc cần làm tiếp (cho thành viên nhận bàn giao)
-1. [ ] **Đấu bus RS-485 chạy song song cả 2 nút cùng lúc:**
-   - Lắp `MAX3485` (3,3 V) cho ESP32 (`GPIO17`→DI, `GPIO16`←RO, `GPIO4`→DE+RE) và 2 module `MAX485` cho 2 nút STM32 (`PA9`→DI, `PA10`←RO, `PA8`→DE+RE), nối chung `GND`, đặt 2 trở kết cuối `120 Ω` ở 2 đầu mút bus (Khu A và Khu B).
-   - *Mẹo thử tạm khi chưa có MAX3485:* đặt `-DBUS_TX_OPEN_DRAIN=1` trong `firmware/platformio.ini` để cấu hình `PA9` dạng open-drain tránh 2 nút kéo đè nhau.
-2. [ ] **Đấu và thử cảm biến hồng ngoại IR trên nút STM32:**
+1. [ ] **Khi có lại ST-Link (đang cho mượn):**
+   - Nạp `node_a` cho bo Khu A trên bàn. Bo này hiện chạy firmware `node_b` (địa chỉ 2), nên log ESP32 hiện cảm biến của nó ở ô 4–6.
+   - Đổi bảng đèn sang **3 bóng/nút, 1 bóng/ô** (`WS2812_NLED`, `SLOT_LED` trong `firmware/src/bluepill_node/`). Firmware hiện vẫn chia theo thanh 8 bóng: bóng 2 lặp lại ô 1, bóng 3 tắt.
+2. [ ] **Đấu bus RS-485 chạy song song cả 2 nút cùng lúc:**
+   - Mới có **1 mô-đun MAX485**, cần 3: 1 mô-đun 3,3 V cho ESP32 (`GPIO17`→DI, `GPIO16`←RO, `GPIO4`→DE+RE) và 1 `MAX485` cho mỗi nút (`PA9`→DI, `PA10`←RO, `PA8`→DE+RE), nối chung `GND`, 2 trở `120 Ω` ở 2 đầu mút bus.
+   - *Mẹo thử tạm khi chưa đủ mô-đun:* đặt `-DBUS_TX_OPEN_DRAIN=1` trong `firmware/platformio.ini` để cấu hình `PA9` dạng open-drain, treo 2 nút trên cùng dây UART.
+3. [ ] **Đấu nốt cảm biến IR ô 2, ô 3 (`PA2–PA5`):**
    - **BẮT BUỘC cấp nguồn 3,3 V** cho module IR (các chân `PA0–PA7` của STM32F103 không chịu được 5 V).
-   - Cắm thử 1 cảm biến vào `PA0` của bo **A**, kiểm tra chiều tín hiệu (`SENSOR_ACTIVE_LOW` trong `firmware/src/bluepill_node/main.cpp`), vặn biến trở nhận xe ở ~7 cm, đọc trạng thái qua log ESP32 hoặc ST-Link; sau đó đấu đủ 12 cảm biến (`PA0–PA5` trên mỗi bo).
-3. [ ] **Thử thanh đèn WS2812 8 bóng thật:**
-   - Nối `PB6` → đệm mức `74AHCT125` (cấp 5 V) → `DIN` thanh đèn, kèm tụ `1000 µF` sát nguồn thanh đèn; kiểm tra đủ 5 trạng thái màu (xanh, xanh nháy 2 Hz, đỏ, vàng, trắng mờ).
-4. [ ] **Đấu ngoại vi phía bộ trung tâm ESP32:**
-   - Nối màn hình I2C (LCD 16x2 `0x27`/`0x3F` hoặc OLED SSD1306 `0x3C`/`0x3D`) và cảm biến khoảng cách `VL53L0X` (`0x29`) vào `GPIO21` (SDA) / `GPIO22` (SCL).
-   - Nối 2 cảm biến IR cổng vào/ra (`GPIO23`, `GPIO25`, cấp 3,3 V hoặc qua chia áp) và 2 servo `SG90` (`GPIO18`, `GPIO19`) trên **đường nguồn 5 V riêng** tránh sụt áp reset ESP32.
-   - ✅ 21/12: 2 servo đã thử chạy với ESP32 (lệnh `1`/`2`/`3`), vị trí đóng 667 µs, mở 1667 µs. Còn: xác nhận chiều quay khi gắn thanh chắn, sửa Bảng 2.2 báo cáo (đang ghi 1000/2000 µs).
-5. [ ] **Chốt các chân GPIO giả định trên ESP32:**
+   - Vặn biến trở nhận xe ở ~7 cm. Nhóm có khoảng 14–16 module IR (cần 12 ô + 2 cổng).
+4. [ ] **Đấu nốt bóng WS2812B 2 và 3** nối tiếp `DOUT → DIN` sau bóng 1 (5V, GND đi thẳng qua). Khi lắp đủ bóng, lấy 5 V từ **nguồn DC riêng** thay vì chân 5V của Blue Pill, kèm tụ `1000 µF`.
+5. [ ] **Đấu nốt ngoại vi phía bộ trung tâm ESP32:**
+   - Cảm biến khoảng cách `VL53L0X` (`0x29`) chung I2C với OLED trên `GPIO21` (SDA) / `GPIO22` (SCL).
+   - 2 cảm biến IR cổng vào/ra (`GPIO23`, `GPIO25`), cấp 3,3 V, nối thẳng không cần chia áp.
+   - Servo: xác nhận chiều quay khi gắn thanh chắn, sửa Bảng 2.2 báo cáo (đang ghi 1000/2000 µs).
+6. [ ] **Chốt các chân GPIO giả định trên ESP32:**
    - Xác nhận chân thực tế cho đèn mũi tên nút giao (`GPIO26/27/32`) và đèn dẫn dừng 3 vùng (`GPIO33/13/14`) đang đánh dấu `GIẢ ĐỊNH` trong `firmware/src/esp32_master/config.h`, rồi ghi chính thức vào mục 3 của `03-PHAN-CUNG.md`.
-6. [ ] **Cấu hình MQTT & hoàn thiện mô hình 1:64:**
+7. [ ] **Cấu hình MQTT & hoàn thiện mô hình 1:64:**
    - Chép `firmware/src/esp32_master/secrets.example.h` thành `secrets.h` để thử Wi-Fi/MQTT (`parkpilot/status`, `parkpilot/alert`, `parkpilot/online`).
    - Lắp toàn bộ lên sàn mô hình 6 ô (tỉ lệ 1:64, xe Hot Wheels) và đo kiểm thực nghiệm.
-7. [ ] **Quản trị kho Git & hồ sơ nhóm:**
+8. [ ] **Quản trị kho Git & hồ sơ nhóm:**
    - Đảm bảo đã mời đủ 3 thành viên (Hy, Lâm, Hiệp) vào **Settings → Collaborators** trên GitHub để mỗi bạn tự `git pull` / `git push` phần việc của mình.
    - Giữ nhãn dán **A** và **B** trên 2 bo STM32 128 KB (chip clone có UID = 0 nên không phân biệt được qua UID; nếu lẫn thì đọc byte đầu biến `g_node` qua ST-Link: `01` = A, `02` = B).
 

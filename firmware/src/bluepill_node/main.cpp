@@ -1,6 +1,6 @@
 /* STM32 Blue Pill — nút cảm biến (tớ bus), quản 3 ô (tổng 6 ô/2 nút), địa chỉ NODE_ADDR.
  *
- * Đèn PC13 trên bo cho biết tình trạng, không cần thanh WS2812:
+ * Đèn PC13 trên bo cho biết tình trạng, không cần bóng WS2812:
  *   nháy chậm 1 Hz   nút chạy bình thường, ESP32 vẫn đang hỏi
  *   nháy nhanh 5 Hz  quá 15 giây không nghe ESP32 hỏi (ESP32 chết hoặc đứt bus);
  *                    lúc này cả 3 ô cũng chuyển trắng mờ qua node_watchdog
@@ -8,8 +8,9 @@
  *
  * Chân theo 03-PHAN-CUNG.md mục 4:
  *   PA0..PA5  cảm biến S1/S2 của ô 1..3 (PA6..PA7 dự phòng nếu mở rộng 4 ô/nút)
- *   PA9/PA10  USART1 TX/RX tới MAX485, PA8 điều khiển DE/RE
- *   PB6       thanh WS2812 8 bóng, TIM4 kênh 1 + DMA1 kênh 7 (ws2812.cpp)
+ *   PA9/PA10  USART1 TX/RX tới MAX485 (hoặc nối thẳng ESP32), PA8 điều khiển DE/RE
+ *   PB7       bóng WS2812B rời nối tiếp, TIM4 kênh 2 + DMA1 kênh 7 (ws2812.cpp,
+ *             chọn kênh bằng WS2812_TIM_CH trong platformio.ini)
  *   PB10      USART3 TX, nhật ký gỡ lỗi 115200 (nối mạch USB-UART nếu cần xem)
  */
 #include <Arduino.h>
@@ -47,6 +48,15 @@ static const uint32_t SENSOR_PIN[SLOT_PER_NODE][2] = {
 static HardwareSerial DebugSerial(PB11, PB10);
 static node_t g_node;
 
+/* Lệnh thử đèn, ghi qua SWD (openocd "mwb <địa chỉ g_ws_cmd> <lệnh>"):
+ *   1  nháy 3 lần đỏ, 3 lần xanh lá, 3 lần xanh dương
+ *   2  giữ màu g_ws_rgb = {R, G, B} trong 10 giây
+ * Xong thì g_ws_cmd về 0 và đèn trở lại hiển thị trạng thái ô. */
+extern "C" {
+volatile uint8_t g_ws_cmd    = 0U;
+volatile uint8_t g_ws_rgb[3] = { 0U, 0U, 0U };
+}
+
 static uint8_t   rx_buf[SPG_MAX_FRAME_LEN];
 static uint16_t  rx_len  = 0U;
 static uint32_t  rx_last = 0U;
@@ -57,8 +67,9 @@ static uint8_t read_sensor(uint32_t pin)
     return (uint8_t)(SENSOR_ACTIVE_LOW ? (v == LOW) : (v == HIGH));
 }
 
-/* Thanh 8 bóng cho 3 ô: mỗi ô 2 bóng, bóng 2 và 5 tắt làm vạch ngăn.
- * Muốn chia khác thì sửa bảng này (chỉ số bóng tính từ đầu vào DIN). */
+/* Bảng cũ cho thanh 8 bóng: mỗi ô 2 bóng, bóng 2 và 5 tắt làm vạch ngăn.
+ * Lắp thật dùng 3 bóng rời/nút: đổi thành { {0,0}, {1,1}, {2,2} } và WS2812_NLED 3
+ * khi nạp lại (chỉ số bóng tính từ đầu vào DIN). */
 static const uint8_t SLOT_LED[SLOT_PER_NODE][2] = { { 0, 1 }, { 3, 4 }, { 6, 7 } };
 
 /* Màu {R, G, B}, theo thứ tự enum led_t. Để độ sáng thấp (~15 %): 8 bóng sáng hết
@@ -105,6 +116,41 @@ static void leds_show(const led_t *led, uint32_t now)
     if (ws2812_show(frame, (uint8_t)WS2812_NLED)) {    /* bận thì thử lại vòng sau */
         memcpy(last, frame, sizeof frame);
         last_send = now;
+    }
+}
+
+static void ws_fill(uint8_t r, uint8_t g, uint8_t b)
+{
+    uint8_t frame[WS2812_NLED][3];
+    for (uint8_t i = 0U; i < WS2812_NLED; i++) { frame[i][0] = r; frame[i][1] = g; frame[i][2] = b; }
+    while (!ws2812_show(frame, (uint8_t)WS2812_NLED)) { }
+}
+
+/* Chặn tới ~5,4 s (lệnh 1) hoặc 10 s (lệnh 2): nạp lại IWDG mỗi 100 ms. */
+static void wait_ms(uint32_t ms)
+{
+    const uint32_t t0 = millis();
+    while ((millis() - t0) < ms) { IWatchdog.reload(); delay(10); }
+}
+
+static void led_test(uint8_t cmd)
+{
+    static const uint8_t COL[3][3] = { { 80, 0, 0 }, { 0, 80, 0 }, { 0, 0, 80 } };
+    static const char *const CNAME[3] = { "do", "xanh la", "xanh duong" };
+    if (cmd == 1U) {
+        for (uint8_t c = 0U; c < 3U; c++) {
+            DebugSerial.print("thu den: nhay 3 lan ");
+            DebugSerial.println(CNAME[c]);
+            for (uint8_t k = 0U; k < 3U; k++) {
+                ws_fill(COL[c][0], COL[c][1], COL[c][2]);
+                wait_ms(300);
+                ws_fill(0U, 0U, 0U);
+                wait_ms(300);
+            }
+        }
+    } else if (cmd == 2U) {
+        ws_fill(g_ws_rgb[0], g_ws_rgb[1], g_ws_rgb[2]);
+        wait_ms(10000);
     }
 }
 
@@ -163,6 +209,20 @@ void setup()
     GPIOA->CRH = (GPIOA->CRH & ~(0xFUL << 4)) | (0xDUL << 4);
 #endif
     ws2812_begin();
+    /* Tự kiểm tra đèn: đỏ → xanh lá → xanh dương, mỗi màu 1 giây. Nhìn là biết
+     * bóng có nhận đúng định thời và đúng thứ tự màu (driver gửi theo G-R-B). */
+    {
+        static const uint8_t TEST[3][3] = { { 40, 0, 0 }, { 0, 40, 0 }, { 0, 0, 40 } };
+        static const char *const TNAME[3] = { "do", "xanh la", "xanh duong" };
+        for (uint8_t c = 0U; c < 3U; c++) {
+            uint8_t frame[WS2812_NLED][3];
+            for (uint8_t i = 0U; i < WS2812_NLED; i++) { memcpy(frame[i], TEST[c], 3U); }
+            while (!ws2812_show(frame, (uint8_t)WS2812_NLED)) { }
+            DebugSerial.print("tu kiem tra den: ");
+            DebugSerial.println(TNAME[c]);
+            delay(1000);
+        }
+    }
     node_init(&g_node, (uint8_t)NODE_ADDR, FILTER_WIN);
     IWatchdog.begin(IWDG_TIMEOUT_US);
 }
@@ -183,6 +243,10 @@ void loop()
                       read_sensor(SENSOR_PIN[k][1]));
         }
         node_watchdog(&g_node, now);
+    }
+    if (g_ws_cmd != 0U) {
+        led_test(g_ws_cmd);
+        g_ws_cmd = 0U;
     }
     leds_show(g_node.led, now);
 

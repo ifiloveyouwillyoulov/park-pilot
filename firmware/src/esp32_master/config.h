@@ -13,12 +13,15 @@
 #define PIN_BUS_DE         4
 #define BUS_BAUD          115200UL
 #define REPLY_TIMEOUT_MS  20U     /* 2 nút cùng im vẫn nằm trong 50 ms (Bảng 2.7) */
+/* Chu kỳ hỏi bus của ESP32. Thiết kế (POLL_MS, mã lõi sim/) là 500 ms; 22/12 hạ
+ * xuống 100 ms để đèn đổi màu nhanh hơn ~0,4 s. 1 vòng 2 nút tối đa ~42 ms. */
+#define BUS_PERIOD_MS    100U
 
 /* ---- I2C: VL53L0X (0x29) và màn hình ---- */
 #define PIN_SDA           21
 #define PIN_SCL           22
 
-/* ---- cổng: hồng ngoại (qua chia áp) và servo SG90 ---- */
+/* ---- cổng: hồng ngoại (cấp 3,3 V, nối thẳng) và servo SG90 (nguồn DC riêng) ---- */
 #define PIN_GATE_IN_IR    23
 #define PIN_GATE_OUT_IR   25
 #define PIN_SERVO_IN      18

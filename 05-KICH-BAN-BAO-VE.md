@@ -52,7 +52,7 @@ Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoin
 - **Hiệp (Tính toán & Tối ưu phần cứng):**
   - Hình học ô `75 × 42 mm` → chọn IR chỉnh được `2–30 cm` vặn `~7 cm`, đặt 2 mắt cách nhau `24 mm` bắt đỗ lệch.
   - Tổng dòng đỉnh xấu nhất `~2,43 A` (riêng 2 servo SG90 khởi động `~1,4 A`) → chọn nguồn `5 V – 3 A (dự phòng 1,23×)`, **tách 2 nhánh 5 V riêng chung Star-GND** + tụ `470 / 1.000 µF`.
-  - **3 điểm khớp mức áp 5 V ↔ 3,3 V** (HAY ĐƯỢC HỎI): (1) `MAX3485 3,3 V` (hoặc chia áp `1k/2k`) cho ESP32 `GPIO16`, trong khi `PA10` STM32 chịu 5 V; (2) Đệm `74AHCT125` nâng `3,3 V → 5 V` cho WS2812; (3) **`PA0–PA7` STM32F103 tích hợp ADC không chịu 5 V** → cấp đồng bộ `3,3 V` cho cả 14 cảm biến IR LM393. Tổng BOM `974.000 đ < 1,2 triệu`.
+  - **3 điểm khớp mức áp 5 V ↔ 3,3 V** (HAY ĐƯỢC HỎI): (1) `MAX3485 3,3 V` (hoặc chia áp `1k/2k`) cho ESP32 `GPIO16`, trong khi `PA10` STM32 chịu 5 V; (2) WS2812B cần `V_IH ≈ 3,5 V`: thiết kế dự phòng đệm `74AHCT125` hoặc trở kéo 1 kΩ + open-drain (`PB7` chịu 5 V), thực nghiệm 22/12 bóng rời nối thẳng `PB7` vẫn nhận đúng màu nên bỏ đệm; (3) **`PA0–PA7` STM32F103 tích hợp ADC không chịu 5 V** → cấp đồng bộ `3,3 V` cho cả 14 cảm biến IR LM393. Tổng BOM `974.000 đ < 1,2 triệu`.
   - Bảng so sánh chọn phương án tối ưu: vì sao chọn `STM32 Blue Pill` (loại Arduino Nano 1 UART), `2×IR MH-IR01` (loại HC-SR04 `45 mm`), `VL53L0X I2C`, `RS-485 + WS2812 đúc sẵn`, và `Dev Kit + Shield` (kèm đối chiếu PCB công nghiệp `aymanmali`).
 - **Minh (Tối ưu thuật toán & Trọng số):**
   - Rút gọn MILP thành hàm chi phí số nguyên 4 thành phần nhân `1000` (`int32_t`, MISRA-C).
@@ -60,7 +60,7 @@ Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoin
 
 ### F. Bước 7, 8, 9 — Kiểm thử (Mô phỏng + 3 bo thật) & Định hướng Thương mại hóa *(Minh)*
 - **Bước 7A (Mô phỏng `sim/`):** `29/29 test PASS`, `--bus` bắt `3.240/3.240 (100%)` lỗi 1–2 bit, `--fsm` `1.000` lượt nhiễu 2% đạt `0,0%` sai & trễ `2.005 ms ≤ 3 s`, thắng `579/1.000` kịch bản ngẫu nhiên.
-- **Bước 7B (Thực nghiệm `firmware/` PlatformIO dùng chung mã `sim/`):** Đã nạp chạy thật **Vietduino ESP32 + 2 bo STM32 Blue Pill 128 KB** (loại sớm 1 bo 64 KB hỏng `PA10`), đo khung UART thật `~2,5 ms`/nút (chu kỳ `~22,5 ms`), rút cáp đúng `15 s` báo `MAT LIEN LAC`, đọc thanh ghi SWD xác nhận `TIM4+DMA` phát chuẩn `800 kHz` WS2812 (`0,28/0,75 µs`), quay đồng thời 2 servo `667/1.667 µs` không sụt áp reset (Heap `344.888 B`).
+- **Bước 7B (Thực nghiệm `firmware/` PlatformIO dùng chung mã `sim/`):** Đã nạp chạy thật **Vietduino ESP32 + 2 bo STM32 Blue Pill 128 KB** (loại sớm 1 bo 64 KB hỏng `PA10`), đo khung UART thật `~2,5 ms`/nút (chu kỳ `~22,5 ms`), rút cáp đúng `15 s` báo `MAT LIEN LAC`, đọc thanh ghi SWD xác nhận `TIM4+DMA` phát chuẩn `800 kHz` WS2812 (`0,28/0,75 µs`), quay đồng thời 2 servo `667/1.667 µs` cấp từ nguồn DC riêng không sụt áp reset (Heap `344.888 B`); chạy trọn vòng **cảm biến IR → STM32 → ESP32 → lệnh đèn → bóng WS2812B (`PB7`)** trên ô 1 Khu A và màn hình OLED `0x3C`. *Nếu bị hỏi vì sao bàn thử nối thẳng UART:* 1 nút, dây < 1 m thì UART đủ; RS-485 cần cho nhiều nút trên một đôi dây, dây dài và chống nhiễu, đúng thiết kế cho bãi thật.
 - **Bước 8 & 9 (Ngoài phạm vi học phần):** Nêu gọn lộ trình lên PCB công nghiệp `12–24 V` có TVS `SM712/SMBJ28A`, cảm biến `IP65`, giá SMT `< 15–25 USD/ô` cho các bãi đỗ hầm tòa nhà vừa (`50–300 chỗ`) và bảo trì thay nóng từng nút.
 
 ---

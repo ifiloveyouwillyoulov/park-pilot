@@ -11,6 +11,7 @@
 #include <U8x8lib.h>
 #include "app.h"
 #include "config.h"
+#include <esp_task_wdt.h>
 
 typedef enum { DISP_NONE = 0, DISP_LCD, DISP_OLED } disp_kind_t;
 
@@ -127,4 +128,55 @@ void display_update(uint32_t now)
         put_line(2U, l2);
         put_line(3U, l3);
     }
+}
+
+/* Lệnh '4': thử riêng màn hình, không cần nút nào trên bus.
+ * Sáng toàn màn hình -> tắt -> chữ to -> đảo màu nháy 3 lần -> đếm 3-2-1,
+ * xong vẽ lại màn hình thường. Mỗi bước nạp lại TWDT (khoá cả ~6 s). */
+static void test_wait(uint32_t ms)
+{
+    const uint32_t t0 = millis();
+    while ((millis() - t0) < ms) { esp_task_wdt_reset(); delay(10); }
+}
+
+void display_test(void)
+{
+    if (s_kind != DISP_OLED) {
+        Serial.println("Thu man hinh: chi ho tro OLED, hien khong thay OLED");
+        return;
+    }
+    Serial.println("Thu OLED: sang het");
+    s_oled.fillDisplay();
+    test_wait(1000U);
+    Serial.println("Thu OLED: tat het");
+    s_oled.clearDisplay();
+    test_wait(700U);
+
+    Serial.println("Thu OLED: chu to");
+    s_oled.draw2x2String(0U, 0U, "PARK");
+    s_oled.draw2x2String(0U, 2U, "PILOT");
+    s_oled.drawString(0U, 5U, "Nhom 17");
+    s_oled.drawString(0U, 7U, "OLED OK  0x3C");
+    test_wait(1500U);
+
+    Serial.println("Thu OLED: dao mau 3 lan");
+    for (uint8_t i = 0U; i < 3U; i++) {
+        s_oled.setInverseFont(1);
+        s_oled.drawString(0U, 7U, "OLED OK  0x3C   ");
+        test_wait(300U);
+        s_oled.setInverseFont(0);
+        s_oled.drawString(0U, 7U, "OLED OK  0x3C   ");
+        test_wait(300U);
+    }
+
+    s_oled.clearDisplay();
+    for (uint8_t n = 3U; n > 0U; n--) {
+        char b[2] = { (char)('0' + n), '\0' };
+        Serial.printf("Thu OLED: %u\n", (unsigned)n);
+        s_oled.draw2x2String(7U, 3U, b);
+        test_wait(500U);
+    }
+    s_oled.clearDisplay();
+    memset(s_shown, 0, sizeof s_shown);      /* ép vẽ lại màn hình thường */
+    Serial.println("Thu OLED: xong");
 }

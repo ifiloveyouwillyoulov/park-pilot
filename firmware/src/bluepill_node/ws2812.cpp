@@ -7,7 +7,8 @@
  *    chép ngay 1 phần tử; phần tử đó là 0 nên chỉ làm chậm 1 chu kỳ.
  *  - 2 ô 0 ở cuối: khi DMA báo xong (TCIF), bit dữ liệu cuối đã phát hết và
  *    CCR1 dừng ở 0, đường dữ liệu nằm mức thấp (= tín hiệu chốt).
- * TIM4 chạy liên tục với CCR1 = 0 giữa các khung, chân PB6 luôn ở mức thấp.
+ * TIM4 chạy liên tục với CCRx = 0 giữa các khung, chân ra luôn ở mức thấp.
+ * (Ghi chú nói CCR1/PB6 là kênh mặc định; kênh khác chạy y hệt.)
  */
 #include <Arduino.h>
 #include "ws2812.h"
@@ -21,6 +22,7 @@ static uint16_t s_t1 = 0U;
 static bool     s_busy = false;
 static uint32_t s_done_us = 0U;
 static volatile uint32_t s_frames = 0U;
+static volatile uint32_t *s_ccr = nullptr;   /* TIM4->CCRx của kênh đang dùng */
 
 void ws2812_begin(void)
 {
@@ -29,32 +31,50 @@ void ws2812_begin(void)
     RCC->AHBENR  |= RCC_AHBENR_DMA1EN;
     (void)RCC->AHBENR;                                   /* đợi xung nhịp bật xong */
 
-    /* PB6 = TIM4_CH1, ra luân phiên đẩy kéo 50 MHz (CNF=10, MODE=11). */
-    GPIOB->CRL = (GPIOB->CRL & ~(0xFUL << 24)) | (0xBUL << 24);
+    /* Chân ra: TIM4 kênh WS2812_TIM_CH (1..4) = PB6..PB9 (không remap). Mặc định
+     * kênh 1 = PB6; đổi chân bằng -DWS2812_TIM_CH=2 (PB7), 3 (PB8), 4 (PB9).
+     * Mode chân: AF đẩy kéo 50 MHz (0xB), hoặc AF open-drain (0xF) nếu
+     * WS2812_OPEN_DRAIN = 1: PB6..PB9 chịu 5 V (FT), kéo DIN lên 5 V bằng 1 kΩ
+     * thì đèn nhận mức cao 5 V thay vì 3,3 V (dưới ngưỡng 0,7·VDD = 3,5 V). */
+    const uint32_t mode = WS2812_OPEN_DRAIN ? 0xFUL : 0xBUL;
+    const uint32_t pin  = 5U + (uint32_t)WS2812_TIM_CH;          /* 6..9 */
+    volatile uint32_t *cr = (pin < 8U) ? &GPIOB->CRL : &GPIOB->CRH;
+    const uint32_t     psh = (pin & 7U) * 4U;
+    *cr = (*cr & ~(0xFUL << psh)) | (mode << psh);
 
     /* Xung nhịp bộ định thời APB1: gấp đôi PCLK1 nếu APB1 có chia (72 MHz trên Blue Pill). */
     const uint32_t pclk1 = HAL_RCC_GetPCLK1Freq();
     const uint32_t tclk  = ((RCC->CFGR & RCC_CFGR_PPRE1) == RCC_CFGR_PPRE1_DIV1) ? pclk1 : (2U * pclk1);
     const uint32_t ticks = (tclk + 400000U) / 800000U;  /* số nhịp / bit, 90 ở 72 MHz */
-    s_t0 = (uint16_t)((ticks * 32U + 50U) / 100U);      /* 0,40 µs (WS2812B: 0,25–0,55) */
-    s_t1 = (uint16_t)((ticks * 64U + 50U) / 100U);      /* 0,80 µs (WS2812B: 0,65–0,95) */
+    /* Chung được cho WS2812, WS2812B đời mới và WS2818 (T0H 0,22–0,38 µs, T1H 0,58–1,0 µs).
+     * 21/12: bản 0,40 µs làm WS2818 đọc mọi bit 0 thành 1, mọi màu ra trắng. */
+    s_t0 = (uint16_t)((ticks * 22U + 50U) / 100U);      /* 0,28 µs = 20 nhịp ở 72 MHz */
+    s_t1 = (uint16_t)((ticks * 60U + 50U) / 100U);      /* 0,75 µs = 54 nhịp */
 
     TIM4->CR1   = 0U;
     TIM4->DIER  = 0U;
     TIM4->PSC   = 0U;
     TIM4->ARR   = (uint16_t)(ticks - 1U);
-    TIM4->CCR1  = 0U;
-    TIM4->CCMR1 = (TIM4->CCMR1 & ~0x00FFUL)
-                | TIM_CCMR1_OC1M_2 | TIM_CCMR1_OC1M_1     /* PWM mode 1 */
-                | TIM_CCMR1_OC1PE;                        /* đệm CCR1 */
-    TIM4->CCER  = (TIM4->CCER & ~(TIM_CCER_CC1P)) | TIM_CCER_CC1E;
+    s_ccr = &TIM4->CCR1 + (WS2812_TIM_CH - 1);   /* CCR1..CCR4 liền nhau, cách 4 byte */
+    *s_ccr = 0U;
+    /* PWM mode 1 (OCxM = 110) + đệm CCRx (OCxPE). Kênh 1/2 ở CCMR1, 3/4 ở CCMR2,
+     * mỗi kênh 8 bit; kênh chẵn nằm ở byte cao. */
+    const uint32_t oc  = TIM_CCMR1_OC1M_2 | TIM_CCMR1_OC1M_1 | TIM_CCMR1_OC1PE;
+    const uint32_t sh  = ((WS2812_TIM_CH - 1U) & 1U) * 8U;
+    if (WS2812_TIM_CH <= 2) {
+        TIM4->CCMR1 = (TIM4->CCMR1 & ~(0xFFUL << sh)) | (oc << sh);
+    } else {
+        TIM4->CCMR2 = (TIM4->CCMR2 & ~(0xFFUL << sh)) | (oc << sh);
+    }
+    const uint32_t ccer = 4U * (WS2812_TIM_CH - 1U);           /* CCxE ở bit 0/4/8/12 */
+    TIM4->CCER  = (TIM4->CCER & ~(0xFUL << ccer)) | (TIM_CCER_CC1E << ccer);
     TIM4->CR1   = TIM_CR1_ARPE;
     TIM4->EGR   = TIM_EGR_UG;                             /* nạp ARR/CCR1 vào thanh ghi bóng */
     TIM4->DIER  = TIM_DIER_UDE;                           /* tràn → yêu cầu DMA1 kênh 7 */
     TIM4->CR1  |= TIM_CR1_CEN;
 
     DMA1_Channel7->CCR  = 0U;
-    DMA1_Channel7->CPAR = (uint32_t)&TIM4->CCR1;
+    DMA1_Channel7->CPAR = (uint32_t)s_ccr;
     DMA1->IFCR = DMA_IFCR_CGIF7;
 }
 

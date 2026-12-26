@@ -1,7 +1,8 @@
-/* ws2812.h — phát màu ra thanh WS2812 trên PB6 bằng TIM4 kênh 1 + DMA1 kênh 7.
+/* ws2812.h — phát màu ra bóng WS2812B bằng TIM4 kênh WS2812_TIM_CH + DMA1 kênh 7
+ * (platformio.ini đặt kênh 2 = PB7; mặc định trong tệp này là kênh 1 = PB6).
  *
- * Mỗi bit WS2812 là 1 chu kỳ PWM 800 kHz (1,25 µs). Bit 0 giữ mức cao ~0,4 µs,
- * bit 1 giữ ~0,8 µs. DMA chép độ rộng xung của từng bit vào TIM4->CCR1 mỗi lần
+ * Mỗi bit là 1 chu kỳ PWM 800 kHz (1,25 µs). Bit 0 giữ mức cao 0,28 µs, bit 1
+ * giữ 0,75 µs, chạy được cả WS2812/WS2812B lẫn WS2818. DMA chép độ rộng xung của từng bit vào TIM4->CCRx mỗi lần
  * bộ định thời tràn (TIM4_UP → DMA1 kênh 7), nên CPU không phải đợi và ngắt
  * khác (USART, SysTick) không làm sai định thời.
  */
@@ -11,7 +12,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define WS2812_NLED     8U       /* thanh 8 bóng (03-PHAN-CUNG.md mục 2)       */
+#ifndef WS2812_TIM_CH
+#define WS2812_TIM_CH   1        /* TIM4 kênh 1..4 = chân PB6..PB9 */
+#endif
+#ifndef WS2812_OPEN_DRAIN
+#define WS2812_OPEN_DRAIN 0
+#endif
+#define WS2812_NLED     8U       /* bộ đệm cho 8 bóng; lắp thật 3 bóng rời/nút */
 #define WS2812_RESET_US 300U     /* WS2812B đời mới cần im mức thấp ≥ 280 µs   */
 
 void ws2812_begin(void);

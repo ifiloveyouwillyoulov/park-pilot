@@ -6,12 +6,12 @@
 
 | Số | Đầu việc | Đầu ra | Thời lượng | Tiến độ (21/12/2026) |
 |---|---|---|---|---|
-| 1 | Đặt hàng và nhận linh kiện | Đủ linh kiện theo bảng vật tư | 1 đến 2 tuần | 🔄 Đã có ESP32 + 2 STM32 128 KB + ST-Link V2; chờ cảm biến, MAX3485/485, LED, servo |
+| 1 | Đặt hàng và nhận linh kiện | Đủ linh kiện theo bảng vật tư | 1 đến 2 tuần | 🔄 Đã có ESP32, 3 Blue Pill (2 × 128 KB + 1 × 64 KB lỗi), ST-Link V2, 1 MAX485, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED SSD1306, nguồn DC riêng; còn thiếu 2 mô-đun RS-485, VL53L0X |
 | 2 | Dựng nền phần mềm trên mô phỏng | Mã lõi C99/MISRA-C chạy trên máy, bộ kiểm thử qua hết | 2 tuần | ✅ Hoàn thành (`sim/` 29/29 PASS, `--bus`, `--fsm`, `--random`, `--sweep`) |
 | 3 | Chế tạo sàn mô hình | Sàn 6 ô (2 khu × 3 ô), cổng vào và cổng ra | 1 tuần | ⏳ Chờ lắp cơ khí & gắn linh kiện |
 | 4 | Tích hợp phần cứng với phần mềm | Hệ thống chạy thông từ cảm biến tới đèn | 2 tuần | 🔄 Đã dựng `firmware/` PlatformIO, nạp cả 3 bo, chạy thông bus UART từng nút & PWM WS2812 |
 | 5 | Cải tiến thuật toán và đo số liệu | Bảng so sánh với phương án đối chứng G | 1 tuần | ✅ Hoàn thành trên mô phỏng 6 ô (giảm 3,5% tổng quãng đường, 1390/1771 bộ thắng G) |
-| 6 | Nghiệm thu và trình diễn | Báo cáo, slide, bảng số liệu, buổi trình diễn | 1 tuần | 🔄 Đã xong Báo cáo Word 8 chương & Slide 34 trang; còn đo thực nghiệm trên mô hình thật |
+| 6 | Nghiệm thu và trình diễn | Báo cáo, slide, bảng số liệu, buổi trình diễn | 1 tuần | 🔄 Đã xong Báo cáo Word 8 chương & Slide 47 trang; còn đo thực nghiệm trên mô hình thật |
 
 Đường tới hạn là chuỗi 1, 3, 4, 5, 6, tổng khoảng 7 tuần. Việc đặt hàng phải làm trước nhất.
 
@@ -64,7 +64,7 @@ Biên giới mô-đun trùng biên giới phân công, để hạn chế xung đ
 | slot_fsm | Máy trạng thái ô đỗ, bộ lọc trung vị, bộ đếm ổn định | B |
 | sensor_io | Đọc chân vào số, đọc cảm biến VL53L0X | B |
 | allocator | Đồ thị bãi, hàm chi phí, danh sách chỗ giữ | C |
-| led_driver | Sinh tín hiệu điều khiển thanh đèn địa chỉ | B |
+| led_driver | Sinh tín hiệu điều khiển chuỗi bóng WS2812B rời (`PB7`) | B |
 | telemetry | Đóng gói bản tin JSON, gửi qua MQTT | D |
 
 Chuẩn MISRA-C áp dụng cho 3 mô-đun slot_fsm, allocator và rs485_protocol. Ba mô-đun này chỉ dùng số nguyên, không cấp phát động, không đệ quy.
@@ -108,7 +108,7 @@ Phương án đối chứng G lấy từ bài báo Geng và Cassandras 2013, và
 |---|---|---|
 | Hết tuần 1 | Kho Git có đủ thành viên, 3 giao diện đã chốt, linh kiện đã đặt | ✅ Đã tạo kho Git, chốt 3 giao diện, có nhóm MCU chính |
 | Hết tuần 3 | Mã lõi chạy trên mô phỏng, bộ kiểm thử đơn vị qua hết | ✅ `sim/` đạt 29/29 PASS, viết xong `firmware/` PlatformIO và nạp chạy trên cả 3 bo |
-| Hết tuần 4 | Sàn mô hình xong, cảm biến và đèn đã gắn | ⏳ Đang chờ đủ cảm biến IR, MAX3485/485 và thanh đèn WS2812 |
+| Hết tuần 4 | Sàn mô hình xong, cảm biến và đèn đã gắn | 🔄 Khu A trên bàn: ô 1 chạy trọn vòng cảm biến → đèn; đang lắp IR ô 2–3 và bóng 2–3; còn thiếu 2 mô-đun RS-485 |
 | Hết tuần 6 | Hệ thống chạy thông từ cảm biến tới đèn trên mô hình thật | 🔄 Đã chạy thông giao tiếp bus ESP32 ↔ từng nút STM32 và xung TIM4+DMA WS2812 |
 | Hết tuần 7 | Có bảng số liệu so sánh với phương án đối chứng | ✅ Đã có trọn bộ số liệu mô phỏng 6 ô (30 xe, 1000 kịch bản ngẫu nhiên, 1771 bộ trọng số) |
 | Ba tuần cuối kỳ | Báo cáo cuối kỳ và buổi trình diễn | 🔄 Đã hoàn thành Báo cáo `.docx` & Slide `.pptx` Nhóm 17; chờ lắp nốt mô hình thật |

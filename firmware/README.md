@@ -24,19 +24,21 @@ pio device monitor -e esp32_master        # xem nhật ký ESP32
 pio run -e node_a -t upload               # nạp nút A (cắm ST-Link)
 ```
 
-## Tình trạng nạp (cập nhật 21/12/2026)
+## Tình trạng nạp (cập nhật 26/12/2026)
+
+Bảng chân và tình trạng từng dây nối: `../03-PHAN-CUNG.md` mục 0, 3, 4.
 
 | Nhãn | Flash | Code đã nạp | Thử bus với ESP32 | Ghi chú |
 |---|---|---|---|---|
-| **A** | 128 KB | `node_a` (địa chỉ 1) | ✅ `nut 1 ONLINE FFF` | Bo mới, thay cho bo 64 KB |
-| **B** | 128 KB | `node_b` (địa chỉ 2) | ✅ `nut 2 ONLINE FFF` | |
+| **A** | 128 KB | ⚠️ bo Khu A đang trên bàn chạy `node_b` (địa chỉ 2, đèn `PB7`) | ✅ hiện ở `nut 2`, ô 4–6 | Nạp lại `node_a` khi có ST-Link (đang cho mượn) |
+| **B** | 128 KB | `node_b` (địa chỉ 2) | ✅ `nut 2 ONLINE FFF` | Đã giao thành viên khác |
 | Dự phòng | 64 KB | `node_a` (bản cũ) | ❌ PA10 không nhận được byte nào | Chưa rõ do dây hay chân hỏng; không lắp vào mô hình |
 | ESP32 | (chưa đọc) | `esp32_master` | ✅ hỏi vòng, đặt đèn, báo mất nút đều đúng | Vietduino, CH340, MAC `8C:94:DF:6D:90:D4` |
 
 - 2 bo A và B **trông giống hệt nhau** và đều là chip clone: thanh ghi UID (`0x1FFFF7E8`) đọc ra toàn 0, nên không phân biệt được bằng số hiệu chip. **Phải dán nhãn A/B lên bo** để không lẫn.
-- Lẫn bo thì cắm ST-Link và đọc byte địa chỉ nút (`g_node`, ở `0x20000258` trong bản build hiện tại): `01` là A, `02` là B.
+- Lẫn bo thì cắm ST-Link và đọc byte địa chỉ nút (`g_node`; địa chỉ RAM đổi theo bản build, tra bằng `arm-none-eabi-nm .pio/build/node_a/firmware.elf | grep g_node`, bản 22/12 là `0x20000278`): `01` là A, `02` là B.
 
-Cách thử bus khi chưa có MAX3485 (chỉ 1 nút một lúc): ESP32 GPIO17 → PA10, GPIO16 ← PA9, GND chung. STM32 lấy nguồn từ ST-Link, **không nối 3V3 giữa 2 bo**. Nối đúng thì trong ~1 s log ESP32 chuyển nút đó sang `ONLINE FFF` và chu kỳ bus giảm từ ~40,5 ms xuống ~22,5 ms.
+Cách thử bus không cần mô-đun RS-485 (chỉ 1 nút một lúc): ESP32 GPIO17 → PA10, GPIO16 ← PA9, GND chung. STM32 lấy nguồn từ micro-USB hoặc ST-Link, **không nối 3V3/5V giữa 2 bo**. Nối đúng thì trong ~1 s log ESP32 chuyển nút đó sang `ONLINE FFF` và chu kỳ bus giảm từ ~40,5 ms xuống ~22,5 ms.
 
 Xem nhanh nút có chạy không khi chỉ có ST-Link (không cần nối gì thêm):
 
@@ -51,9 +53,9 @@ $OCD/bin/openocd -s $OCD/openocd/scripts -f interface/stlink.cfg -f target/stm32
 
 | Khối | Tệp | Yêu cầu |
 |---|---|---|
-| Bus RS-485 | `bus_master.cpp` | Hỏi 2 nút mỗi 500 ms, chu kỳ ≤ 50 ms, watchdog 15 s (Bảng 2.7, 2.10) |
-| Cổng và chỉ định ô | `gate.cpp` | Có xe ở cổng vào thì tính hàm chi phí (0,35/0,35/0,15/0,15), giữ chỗ 60 s, mở servo 1,0→2,0 ms, bật mũi tên. Hết chỗ thì giữ thanh chắn đóng (mục 4.5) |
-| Biển cổng | `display.cpp` | Số ô trống từng khu. Khu mất liên lạc hiện `--` và không được cộng vào tổng. Tự nhận LCD 16x2 (0x27/0x3F) hoặc OLED SSD1306 (0x3C/0x3D) |
+| Bus RS-485 | `bus_master.cpp` | Hỏi 2 nút mỗi 100 ms (`BUS_PERIOD_MS`; thiết kế 500 ms), chu kỳ ≤ 50 ms, watchdog 15 s (Bảng 2.7, 2.10). Mã lệnh `0x01` hỏi, `0x02` đặt đèn, `0x11` trả lời |
+| Cổng và chỉ định ô | `gate.cpp` | Có xe ở cổng vào thì tính hàm chi phí (0,35/0,35/0,15/0,15), giữ chỗ 60 s, mở servo 667→1667 µs, bật mũi tên. Hết chỗ thì giữ thanh chắn đóng (mục 4.5) |
+| Biển cổng | `display.cpp` | Số ô trống từng khu. Khu mất liên lạc hiện `--` và không được cộng vào tổng. Tự nhận LCD 16x2 (0x27/0x3F) hoặc OLED SSD1306 (0x3C/0x3D). Bản lắp dùng OLED SSD1306 (`0x3C`, đã thử 23/12) |
 | Dẫn dừng | `guide.cpp` | VL53L0X 30 ms. Xanh trên 90 mm, cam 30–90 mm, đỏ dưới 30 mm |
 | Giám sát | `telemetry.cpp` | JSON lên `parkpilot/status` khi có thay đổi; cảnh báo đỗ lệch hoặc mất nút lên `parkpilot/alert`; Last Will lên `parkpilot/online` |
 
@@ -64,13 +66,13 @@ và broker. Thiếu tệp này thì MQTT tắt, các khối còn lại vẫn ch�
 nằm trong `.gitignore`.
 
 **Thử khi chưa lắp cảm biến:** mở `pio device monitor -e esp32_master` rồi gõ `i`
-(giả xe vào), `o` (giả xe ra), `s` (in trạng thái), `r` (khởi động lại).
+(giả xe vào), `o` (giả xe ra), `s` (in trạng thái), `r` (khởi động lại), `4` (thử riêng OLED: sáng hết → chữ to → đảo màu 3 lần → đếm 3-2-1).
 
-**Thử servo** (SG90: cam → GPIO18 cổng vào / GPIO19 cổng ra, đỏ → 5V/VIN, nâu → GND):
+**Thử servo** (SG90: cam → GPIO18 cổng vào / GPIO19 cổng ra, đỏ → **+ nguồn DC riêng**, nâu → **− nguồn DC**, GND nguồn nối chung GND ESP32):
 `1` / `2` mở thẳng cổng vào / ra rồi tự hạ sau 1,5 s (bỏ qua bước chọn ô, dùng được cả
 khi chưa nối nút); `3` quay cả 2 servo hết dải 0° → 180° hai lần rồi về vị trí đóng.
 Vị trí đóng 667 µs, mở 1667 µs (`SERVO_CLOSED_US`, `SERVO_OPEN_US` trong `config.h`).
-Lắp cuối nên cấp 5 V riêng cho servo, chung GND; log báo `BROWNOUT` là sụt áp.
+Luôn cấp servo từ nguồn DC riêng, không lấy từ chân 5V/VIN của ESP32 (đã thử 21/12, không reset); log báo `BROWNOUT` là sụt áp.
 
 ## Biết bo còn sống không
 
@@ -82,33 +84,43 @@ Lắp cuối nên cấp 5 V riêng cho servo, chung GND; log báo `BROWNOUT` là
 Bo ESP32 khác `esp32dev` mà đèn không nằm ở GPIO2 thì thêm
 `-DPIN_HEARTBEAT=<chân>` vào `build_flags` của `esp32_master`.
 
-## Thanh đèn WS2812 (nút STM32)
+## Đèn WS2812B (nút STM32)
 
-`src/bluepill_node/ws2812.cpp`: PB6 = TIM4 kênh 1, PWM 800 kHz; DMA1 kênh 7 (yêu cầu
-TIM4_UP) chép độ rộng xung từng bit vào `CCR1`, CPU không phải đợi. Bit 0 = 0,40 µs,
-bit 1 = 0,80 µs (29/58 trên 90 nhịp ở 72 MHz). 1 khung 8 bóng ≈ 245 µs, sau đó im
-≥ 300 µs để chốt.
+`src/bluepill_node/ws2812.cpp`: TIM4 PWM 800 kHz; DMA1 kênh 7 (yêu cầu TIM4_UP) chép
+độ rộng xung từng bit vào `CCRx`, CPU không phải đợi. Bit 0 = 0,28 µs, bit 1 = 0,75 µs
+(20/54 trên 90 nhịp ở 72 MHz), im ≥ 300 µs để chốt.
+
+Chân ra chọn bằng `WS2812_TIM_CH` trong `platformio.ini`: 1 = PB6, **2 = PB7 (đang
+dùng từ 22/12)**, 3 = PB8, 4 = PB9.
+
+Linh kiện thật là **bóng WS2812B rời** trên mạch nhỏ 6 chân (`GND DIN 5V` / `GND DOUT 5V`),
+nối tiếp DOUT → DIN. Nối thẳng PB7 → DIN bóng 1, 5V và GND đi thẳng qua các bóng.
+Không cần 74AHCT125 (đã chạy 22/12). Bóng chập chờn thì lắp 1 kΩ từ DIN lên 5V và
+nạp `WS2812_OPEN_DRAIN=1`. Khi lắp đủ bóng, lấy 5 V từ nguồn DC riêng, tụ 1000 µF.
+
+Bảng chia bóng hiện tại vẫn theo thanh 8 bóng (`SLOT_LED`, `WS2812_NLED 8`):
 
 | Bóng | 0–1 | 2 | 3–4 | 5 | 6–7 |
 |---|---|---|---|---|---|
 | Ô | ô 1 | tắt (vạch ngăn) | ô 2 | tắt | ô 3 |
 
-Màu (độ sáng ~15 %, 8 bóng sáng hết ~70 mA): trống = xanh, giữ chỗ = xanh nháy 2 Hz,
-có xe = đỏ, đỗ lệch = vàng, mất liên lạc = trắng mờ. Đổi cách chia bóng ở bảng
-`SLOT_LED`, đổi màu ở `LED_RGB` trong `main.cpp`. Khung được gửi lại mỗi 1 s dù
-không đổi màu.
+Với 3 bóng rời thì bóng 2 lặp lại ô 1, bóng 3 tắt. **Việc cần làm khi có ST-Link:** đổi
+sang `WS2812_NLED 3`, `SLOT_LED = {0}, {1}, {2}` rồi nạp lại.
 
-Nối dây: PB6 → `74AHCT125` (cấp 5 V) → DIN của thanh; GND chung; tụ 1000 µF ở
-nguồn thanh đèn. Thử nhanh không có 74AHCT125: nối thẳng PB6 → DIN, thường vẫn
-chạy nếu thanh đèn cấp ~4,5–5 V và dây ngắn, nhưng không dùng cho bản lắp cuối.
+Màu (độ sáng ~15 %): trống = xanh, giữ chỗ = xanh nháy 2 Hz, có xe = đỏ, đỗ lệch =
+vàng, mất liên lạc = trắng mờ (sau 15 s không có ESP32 hỏi; **không phải lỗi bóng**).
+Đổi màu ở `LED_RGB` trong `main.cpp`. Khung được gửi lại mỗi 1 s dù không đổi màu.
+Lúc khởi động nút tự thử đỏ → xanh lá → xanh dương, mỗi màu 1 s.
+
+Thử đèn khi chưa có ESP32: ghi `1` vào biến `g_ws_cmd` qua ST-Link, nút nháy 3 lần đỏ,
+3 lần xanh lá, 3 lần xanh dương (`2` = giữ màu `g_ws_rgb` 10 s).
 
 ## Chưa làm
 
-- Thanh WS2812: đã có driver, đã kiểm tra thanh ghi trên bo A (21/12): TIM4 ARR = 89, CCR1 = 29/58, DMA1 kênh 7 gửi xong khung, bộ đệm đúng mã GRB, 1 khung/giây. **Chưa thử với thanh đèn thật** (chưa mua). 21/12: đã nạp bản có driver cho 1 bo nữa làm B (địa chỉ 2), kiểm tra thanh ghi đúng như bo A.
+- Đèn: đã chạy với bóng WS2812B thật trên PB7 (22/12), còn đổi bảng chia sang 3 bóng/nút.
 - Chưa có thiết bị nhập loại xe (Bảng 2.1). Mọi xe đều coi là loại 1, và mã lõi
   chưa có trường loại ô.
-- **Chân giả định**, chưa có trong `03-PHAN-CUNG.md`: mũi tên trái/phải/thẳng ở
+- **Chân giả định** (đã ghi trong `03-PHAN-CUNG.md` mục 3, chưa lắp): mũi tên trái/phải/thẳng ở
   GPIO26/27/32, đèn dẫn dừng xanh/cam/đỏ ở GPIO33/13/14. Ngưỡng dẫn dừng giả định
   tỉ lệ 1:10.
-- Cảm biến mặc định tích cực mức thấp (`SENSOR_ACTIVE_LOW=1`). Đo mô-đun thật rồi
-  sửa nếu ngược.
+- Cảm biến tích cực mức thấp (`SENSOR_ACTIVE_LOW=1`): đã đúng với mô-đun IR thật (22/12).
