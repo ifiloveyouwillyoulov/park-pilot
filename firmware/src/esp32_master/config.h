@@ -35,7 +35,7 @@
  * đồng hồ (nhìn từ trên trục), GIẢM xung = quay THEO chiều kim đồng hồ.
  * 27/12: mỗi servo mở đúng 90° từ vị trí nghỉ (đóng), chiều ngược nhau:
  *   cổng vào (GPIO18): nghỉ 667, mở 1667 µs (đã tráo sau khi thử trên bàn 27/12)
- *   cổng ra  (GPIO19): nghỉ 1667, mở 667 µs (đã tráo sau khi thử trên bàn 27/12)
+ *   cổng ra  (GPIO19, theo IR D25): CHỐT 27/12 — đóng 1667, mở 667 µs (90° theo chiều kim đồng hồ)
  * Muốn đổi chiều servo nào thì tráo 2 số CLOSED/OPEN của servo đó. */
 #define SERVO_IN_CLOSED_US    667U   /* 27/12: tráo lại theo thử thật (đóng/mở bị ngược) */
 #define SERVO_IN_OPEN_US     1667U
