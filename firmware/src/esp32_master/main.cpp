@@ -74,6 +74,17 @@ static void log_status(uint32_t now)
                   (unsigned)ESP.getFreeHeap());
 }
 
+/* Lệnh '7': in mức điện thô của 2 IR cổng (D23, D25) mỗi 200 ms trong 15 s. */
+static void gate_ir_raw_test(void)
+{
+    Serial.println("> doc tho IR: D23 (cong vao)  D25 (cong ra), 15 s");
+    for (uint8_t i = 0U; i < 75U; i++) {
+        Serial.printf("IR D23=%d  D25=%d\n", digitalRead(PIN_GATE_IN_IR), digitalRead(PIN_GATE_OUT_IR));
+        esp_task_wdt_reset();
+        delay(200);
+    }
+}
+
 static void help(void)
 {
     Serial.println("Lenh: i = gia xe vao, o = gia xe ra, s = trang thai, r = khoi dong lai, h = tro giup");
@@ -82,6 +93,7 @@ static void help(void)
     Serial.println("      4 = thu man hinh OLED (sang het, chu to, nhay, dem 3-2-1, 3 mui ten)");
     Serial.println("      5 = thu day bus: GPIO17 len/xuong 1 Hz trong 20 s (do o phia nut)");
     Serial.println("      6 = ep che do thu cong (IR mo thang servo); khong co nut nao tren bus thi tu chay kieu nay");
+    Serial.println("      7 = doc tho muc dien IR D23/D25 moi 200 ms trong 15 s");
     Serial.println("Trang thai o: F trong, R giu cho, B co xe, M do lech, X mat lien lac");
 }
 
@@ -98,6 +110,7 @@ static void serial_commands(uint32_t now)
             case '4': Serial.println("> thu man hinh OLED"); display_test(); break;
             case '5': bus_pin_test(); break;
             case '6': gate_bench_toggle(); break;
+            case '7': gate_ir_raw_test(); break;
             case 's': log_status(now); break;
             case 'r': Serial.println("> khoi dong lai"); Serial.flush(); esp_restart(); break;
             case 'h': case '?': help(); break;

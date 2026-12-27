@@ -74,7 +74,7 @@ $OCD/bin/openocd -s $OCD/openocd/scripts -f interface/stlink.cfg -f target/stm32
 | Khối | Tệp | Yêu cầu |
 |---|---|---|
 | Bus RS-485 | `bus_master.cpp` | Hỏi 2 nút mỗi 100 ms (`BUS_PERIOD_MS`; thiết kế 500 ms), chu kỳ ≤ 50 ms, watchdog 15 s (Bảng 2.7, 2.10). Mã lệnh `0x01` hỏi, `0x02` đặt đèn, `0x11` trả lời |
-| Cổng và chỉ định ô | `gate.cpp` | Có xe ở cổng vào thì tính hàm chi phí (0,35/0,35/0,15/0,15), giữ chỗ 60 s, mở servo 90° (nghỉ 667 → mở 1667 µs, chỉnh riêng từng servo trong `config.h`), bật mũi tên. Hết chỗ thì giữ thanh chắn đóng (mục 4.5) |
+| Cổng và chỉ định ô | `gate.cpp` | Có xe ở cổng vào thì tính hàm chi phí (0,35/0,35/0,15/0,15), giữ chỗ 60 s, mở servo 90° (cổng vào 667 → 1667 µs, cổng ra 1667 → 667 µs, chỉnh riêng trong `config.h`), bật mũi tên. Hết chỗ thì giữ thanh chắn đóng (mục 4.5) |
 | Biển cổng | `display.cpp` | Số ô trống từng khu. Khu mất liên lạc hiện `--` và không được cộng vào tổng. Tự nhận LCD 16x2 (0x27/0x3F) hoặc OLED SSD1306 (0x3C/0x3D). Bản lắp dùng OLED SSD1306 (`0x3C`, đã thử 23/12). OLED (27/12): trên là **số chỗ còn lại** (chữ to, `HET CHO` / `LOI BUS`) + số trống Khu A/B; dưới là **mũi tên gợi ý TRAI (Khu A) / PHAI (Khu B)** theo ô hàm chi phí sẽ chọn cho xe kế tiếp; 15 s sau khi chỉ định ô thì ghi `vao o N`. 3 LED mũi tên không bắt buộc |
 | Đèn giao thông dẫn dừng | `guide.cpp` | VL53L0X 30 ms, bù −12 mm. Đỏ ≤ 2,2 cm (DỪNG NGAY), vàng 2,2–4,2 cm (GIẢM TỐC), xanh > 4,2 cm (TIẾN VÀO / SẴN SÀNG). Chống nháy: trễ ngưỡng 4 mm + 3 lần đo liên tiếp. Chân đỏ/vàng/xanh = GPIO14/13/33 |
 | Giám sát | `telemetry.cpp` | JSON lên `parkpilot/status` khi có thay đổi; cảnh báo đỗ lệch hoặc mất nút lên `parkpilot/alert`; Last Will lên `parkpilot/online` |
@@ -86,12 +86,12 @@ và broker. Thiếu tệp này thì MQTT tắt, các khối còn lại vẫn ch�
 nằm trong `.gitignore`.
 
 **Thử khi chưa lắp cảm biến:** mở `pio device monitor -e esp32_master` rồi gõ `i`
-(giả xe vào), `o` (giả xe ra), `s` (in trạng thái), `r` (khởi động lại), `4` (thử riêng OLED: sáng hết → chữ to → đảo màu 3 lần → đếm 3-2-1 → 3 mũi tên), `5` (kiểm dây bus, xem trên), `6` (ép chế độ thử cổng: IR cổng vào thấy xe là mở thẳng servo, bỏ qua bước chọn ô). **Khi không có nút nào trên bus** (sau 15 s đầu), cổng vào **tự** chạy kiểu này như barie thường, không cần gõ `6`. Mỗi lần IR cổng đổi trạng thái ESP32 in `IR GPIO23: THAY XE / het xe`.
+(giả xe vào), `o` (giả xe ra), `s` (in trạng thái), `r` (khởi động lại), `4` (thử riêng OLED: sáng hết → chữ to → đảo màu 3 lần → đếm 3-2-1 → 3 mũi tên), `5` (kiểm dây bus, xem trên), `7` (đọc thô mức điện IR D23/D25 mỗi 200 ms trong 15 s), `6` (ép chế độ thử cổng: IR cổng vào thấy xe là mở thẳng servo, bỏ qua bước chọn ô). **Khi không có nút nào trên bus** (sau 15 s đầu), cổng vào **tự** chạy kiểu này như barie thường, không cần gõ `6`. Mỗi lần IR cổng đổi trạng thái ESP32 in `IR GPIO23: THAY XE / het xe`.
 
 **Thử servo** (SG90: cam → GPIO18 cổng vào / GPIO19 cổng ra, đỏ → **+ nguồn DC riêng**, nâu → **− nguồn DC**, GND nguồn nối chung GND ESP32):
 `1` / `2` mở thẳng cổng vào / ra rồi 2 s sau tự về vị trí nghỉ (bỏ qua bước chọn ô, dùng được cả
 khi chưa nối nút); `3` quay cả 2 servo hết dải 0° → 180° hai lần rồi về vị trí đóng.
-Từng servo có vị trí nghỉ/mở riêng (`SERVO_IN_CLOSED_US/OPEN_US`, `SERVO_OUT_CLOSED_US/OPEN_US` trong `config.h`): hiện cả 2 đều nghỉ 667 → mở 1667 µs (cổng vào đã tráo lại sau khi thử thật 27/12). Tráo 2 số của một servo để đổi chiều.
+Từng servo có vị trí nghỉ/mở riêng (`SERVO_IN_CLOSED_US/OPEN_US`, `SERVO_OUT_CLOSED_US/OPEN_US` trong `config.h`): cổng vào nghỉ 667 → mở 1667 µs, cổng ra nghỉ 1667 → mở 667 µs (cả 2 đã chỉnh theo thử thật 27/12). Tráo 2 số của một servo để đổi chiều.
 Luôn cấp servo từ nguồn DC riêng, không lấy từ chân 5V/VIN của ESP32 (đã thử 21/12, không reset); log báo `BROWNOUT` là sụt áp.
 
 ## Biết bo còn sống không

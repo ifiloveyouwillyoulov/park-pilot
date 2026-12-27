@@ -41,6 +41,7 @@ Sơ đồ dây và cách phân biệt 2 bo: `03-PHAN-CUNG.md` mục 0.2.
 - **IR cổng vào D23 + servo:** thêm lệnh `6` (chế độ thử cổng, bỏ qua chọn ô vì chưa có nút). Che IR → `THAY XE` → servo mở; bỏ tay → `het xe` → 2 s sau đóng; che lại trong 2 s thì vẫn giữ mở. Chạy đúng 3 lượt.
 - **Không có nút nào trên bus thì cổng vào tự mở thẳng theo IR** (barie thường), không cần gõ `6` sau mỗi lần khởi động. Có nút thì vẫn chọn ô, hết chỗ giữ đóng. Thử 3 lượt đúng.
 - **Servo cổng vào bị ngược đóng/mở** khi thử thật → tráo lại: nghỉ 667 µs, mở 1667 µs.
+- **IR cổng ra D25:** lúc đầu báo có xe liên tục, đèn mô-đun không sáng → lỗi dây nguồn mô-đun (đọc thô bằng lệnh mới `7`), sửa dây xong chạy đúng; mức tín hiệu giữ như D23. **Servo cổng ra cũng ngược đóng/mở** → tráo: nghỉ 1667 µs, mở 667 µs. Hai servo giờ quay ngược chiều nhau.
 
 ## 22–26/12/2026 (lắp phần cứng Khu A trên bàn thử)
 

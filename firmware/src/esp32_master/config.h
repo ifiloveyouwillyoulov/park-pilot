@@ -26,17 +26,21 @@
 #define PIN_GATE_OUT_IR   25
 #define PIN_SERVO_IN      18
 #define PIN_SERVO_OUT     19
-#define GATE_IR_ACTIVE_LOW   1    /* GIẢ ĐỊNH: mô-đun LM393 kéo OUT xuống khi thấy xe */
+/* Mức tín hiệu khi thấy xe, riêng từng IR. Mô-đun LM393: OUT xuống 0 khi thấy xe.
+ * 27/12: D25 từng báo "có xe" liên tục nhưng đèn mô-đun không sáng -> lỗi dây/nguồn
+ * mô-đun, không phải ngược mức; giữ 1. Mô-đun nào thật sự ngược thì đặt 0. */
+#define GATE_IN_IR_ACTIVE_LOW    1
+#define GATE_OUT_IR_ACTIVE_LOW   1
 /* SG90: ~11,1 µs/độ (500 µs = 0°, 2500 µs = 180°); TĂNG xung = quay NGƯỢC chiều kim
  * đồng hồ (nhìn từ trên trục), GIẢM xung = quay THEO chiều kim đồng hồ.
  * 27/12: mỗi servo mở đúng 90° từ vị trí nghỉ (đóng), chiều ngược nhau:
  *   cổng vào (GPIO18): nghỉ 667, mở 1667 µs (đã tráo sau khi thử trên bàn 27/12)
- *   cổng ra  (GPIO19): ngược chiều kim đồng hồ  667 -> 1667 µs
+ *   cổng ra  (GPIO19): nghỉ 1667, mở 667 µs (đã tráo sau khi thử trên bàn 27/12)
  * Muốn đổi chiều servo nào thì tráo 2 số CLOSED/OPEN của servo đó. */
 #define SERVO_IN_CLOSED_US    667U   /* 27/12: tráo lại theo thử thật (đóng/mở bị ngược) */
 #define SERVO_IN_OPEN_US     1667U
-#define SERVO_OUT_CLOSED_US   667U
-#define SERVO_OUT_OPEN_US    1667U
+#define SERVO_OUT_CLOSED_US  1667U   /* 27/12: tráo theo thử thật (đóng/mở bị ngược) */
+#define SERVO_OUT_OPEN_US     667U
 #define SERVO_MIN_US       500U   /* 0 độ hết dải SG90, chỉ dùng cho lệnh thử '3' */
 #define SERVO_MAX_US      2500U   /* 180 độ hết dải SG90 */
 #define GATE_DEBOUNCE_MS   100U

@@ -127,7 +127,7 @@ Các chân lấy theo `firmware/src/esp32_master/config.h`.
 | GPIO21 | I2C SDA | Chân SDA của OLED và VL53L0X | SDA của OLED | ✅ 23/12 (OLED `0x3C`) |
 | GPIO22 | I2C SCL | Chân SCK/SCL của OLED và VL53L0X | SCK của OLED | ✅ 23/12 |
 | 3V3 | Nguồn OLED, VL53L0X, 2 IR cổng | Chân VDD/VCC | VDD của OLED | ✅ 23/12 |
-| GPIO18 | Xung servo cổng vào (LEDC 50 Hz, nghỉ 667 µs, mở 1667 µs = 90°; cổng ra GPIO19 cũng vậy; 2 s sau về nghỉ; chỉnh riêng từng servo trong `config.h`) | Dây tín hiệu (cam) SG90 số 1 | Đúng như thiết kế | ✅ 21/12 |
+| GPIO18 | Xung servo cổng vào (LEDC 50 Hz, nghỉ 667 µs, mở 1667 µs = 90°; cổng ra GPIO19 ngược lại: nghỉ 1667, mở 667 µs; 2 s sau về nghỉ) | Dây tín hiệu (cam) SG90 số 1 | Đúng như thiết kế | ✅ 21/12 |
 | GPIO19 | Xung servo cổng ra | Dây tín hiệu SG90 số 2 | Đúng như thiết kế | ✅ 21/12 |
 | GPIO23 | Vào, IR cổng vào | OUT của IR, VCC 3,3 V nên nối thẳng, không cần chia áp | — | ⏳ |
 | GPIO25 | Vào, IR cổng ra | OUT của IR, VCC 3,3 V | — | ⏳ |

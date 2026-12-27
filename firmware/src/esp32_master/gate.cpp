@@ -12,6 +12,7 @@ typedef struct {
     uint8_t  pin_ir;
     uint8_t  pin_servo;
     uint8_t  ch;           /* kênh LEDC */
+    bool     active_low;   /* IR kéo OUT xuống 0 khi thấy xe */
     uint16_t closed_us;    /* vị trí nghỉ */
     uint16_t open_us;      /* nghỉ ± 90° */
     bool     raw;
@@ -22,8 +23,8 @@ typedef struct {
     uint32_t sim_until;    /* xe giả lập bằng lệnh từ cổng nối tiếp */
 } gate_t;
 
-static gate_t s_in  = { PIN_GATE_IN_IR,  PIN_SERVO_IN,  0U, SERVO_IN_CLOSED_US,  SERVO_IN_OPEN_US,  false, false, 0U, false, 0U, 0U };
-static gate_t s_out = { PIN_GATE_OUT_IR, PIN_SERVO_OUT, 1U, SERVO_OUT_CLOSED_US, SERVO_OUT_OPEN_US, false, false, 0U, false, 0U, 0U };
+static gate_t s_in  = { PIN_GATE_IN_IR,  PIN_SERVO_IN,  0U, GATE_IN_IR_ACTIVE_LOW != 0,  SERVO_IN_CLOSED_US,  SERVO_IN_OPEN_US,  false, false, 0U, false, 0U, 0U };
+static gate_t s_out = { PIN_GATE_OUT_IR, PIN_SERVO_OUT, 1U, GATE_OUT_IR_ACTIVE_LOW != 0, SERVO_OUT_CLOSED_US, SERVO_OUT_OPEN_US, false, false, 0U, false, 0U, 0U };
 
 assign_t g_assign = { NO_SLOT, 0U, 0U, 0U };
 
@@ -47,7 +48,7 @@ static void gate_set(gate_t *g, bool open, uint32_t now)
 static bool gate_sense(gate_t *g, uint32_t now)
 {
     const int v = digitalRead(g->pin_ir);
-    const bool hw = GATE_IR_ACTIVE_LOW ? (v == LOW) : (v == HIGH);
+    const bool hw = g->active_low ? (v == LOW) : (v == HIGH);
     const bool raw = hw || ((int32_t)(g->sim_until - now) > 0);
     if (raw != g->raw) { g->raw = raw; g->raw_ms = now; }
     if ((g->stable != g->raw) && ((now - g->raw_ms) >= GATE_DEBOUNCE_MS)) {
@@ -101,8 +102,8 @@ static void arrows_update(uint32_t now)
 
 void gate_begin(void)
 {
-    pinMode(PIN_GATE_IN_IR,  GATE_IR_ACTIVE_LOW ? INPUT_PULLUP : INPUT_PULLDOWN);
-    pinMode(PIN_GATE_OUT_IR, GATE_IR_ACTIVE_LOW ? INPUT_PULLUP : INPUT_PULLDOWN);
+    pinMode(PIN_GATE_IN_IR,  s_in.active_low  ? INPUT_PULLUP : INPUT_PULLDOWN);
+    pinMode(PIN_GATE_OUT_IR, s_out.active_low ? INPUT_PULLUP : INPUT_PULLDOWN);
     pinMode(PIN_ARROW_LEFT, OUTPUT);
     pinMode(PIN_ARROW_RIGHT, OUTPUT);
     pinMode(PIN_ARROW_STRAIGHT, OUTPUT);
