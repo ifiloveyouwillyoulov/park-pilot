@@ -14,8 +14,8 @@ Ghi theo ngày, mới nhất ở trên.
 | Thiết kế kiến trúc | Xong | 4 tầng, 7 mô-đun |
 | Cấu trúc dữ liệu | Xong | Sơ đồ lớp 4 lớp |
 | Sơ đồ nối dây | Xong | Bảng 6.1, hình 6 và hình 7 |
-| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ | Đủ 4 thành viên, đồng bộ bản 6 ô, Mục 7.7 (Bảng 7.6–7.8 + Hình 8), đã gỡ sạch câu chữ giữa kỳ |
-| Slide (`.pptx`) | Xong (47 trang, chuẩn HUST, theo Quy trình 9 bước) | Xem mục 23–24/12 và commit 26/12 |
+| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ (41 bảng) | Đủ 4 thành viên, đồng bộ bản 6 ô, mã `FR01–FR10 / NFR01–NFR08`, kết luận khảo sát, bàn giao tệp, dung lượng `.elf`, dự phòng sự cố, **bóng WS2812B rời trên `PB7`** & kết quả chạy trọn vòng Ô 1 + OLED `0x3C` (27/12) |
+| Slide (`.pptx`) | Xong (47 trang, chuẩn HUST, theo Quy trình 9 bước) | Đủ toàn bộ 41 bảng của báo cáo, 51 link bấm trực tiếp, đồng bộ bóng `WS2812B` rời `PB7` & thực nghiệm 22–26/12 (commit 27/12) |
 | Bản Slide Canva (`.pptx` / `.pdf`) | Xong (đồng bộ bản 6 ô) | Đã xuất `Slide-ParkPilot-Nhom17-Canva.pptx` & `.pdf`, đồng thời dọn bỏ 2 tệp PDF cũ từ 14/12 |
 | Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun MISRA-C + bus RS-485 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường (bộ mặc định đạt tối ưu) |
 | Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch cả 3 bản | `esp32_master` + `node_a`/`node_b` (STM32F `PA0–PA5`), dùng chung mã lõi `sim/`; driver WS2812 TIM4 + DMA, **từ 22/12 ra chân `PB7`** (`WS2812_TIM_CH=2`); ESP32 hỏi bus mỗi 100 ms; lệnh thử servo `1/2/3`, OLED `4`. Còn: đổi bảng đèn sang 3 bóng/nút |
