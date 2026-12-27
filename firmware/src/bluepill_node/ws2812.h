@@ -18,14 +18,14 @@
 #ifndef WS2812_OPEN_DRAIN
 #define WS2812_OPEN_DRAIN 0
 #endif
-#define WS2812_NLED     8U       /* bộ đệm cho 8 bóng; lắp thật 3 bóng rời/nút */
+#define WS2812_NLED     3U       /* 3 bóng WS2812B rời/nút, nối nối tiếp DOUT→DIN */
 #define WS2812_RESET_US 300U     /* WS2812B đời mới cần im mức thấp ≥ 280 µs   */
 
 void ws2812_begin(void);
 
 /* Bắt đầu gửi khung mới, rgb[i] = {R, G, B} của bóng i. Trả về false (bỏ qua)
  * nếu khung trước chưa gửi xong hoặc chưa đủ thời gian chốt. Không chặn: một
- * khung 8 bóng mất ~245 µs, chạy nền bằng DMA. */
+ * khung 3 bóng mất ~90 µs, chạy nền bằng DMA. */
 bool ws2812_show(const uint8_t rgb[][3], uint8_t n);
 
 bool     ws2812_busy(void);

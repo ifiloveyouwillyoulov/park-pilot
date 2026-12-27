@@ -64,25 +64,23 @@ Bảng chân và tình trạng từng dây nối: **`03-PHAN-CUNG.md` mục 0, 3
 
 | Hạng mục | Trạng thái | Kết quả kiểm chứng |
 |---|---|---|
-| ESP32 bộ trung tâm (`esp32_master`) | ✅ Đã nạp, chạy | Vietduino CH340 (`8C:94:DF:6D:90:D4`); hỏi vòng bus **100 ms** (thiết kế 500 ms, hạ từ 22/12 cho đèn đổi nhanh), báo mất nút sau 15 s, heap ổn định (344888 byte), lệnh Serial `i`/`o`/`s`/`r`, `1`/`2`/`3` (servo), `4` (thử OLED) |
-| STM32 nút Khu A (`node_a`, địa chỉ 1) | ⚠️ Cần nạp lại | Bo đang lắp trên bàn hiện chạy firmware `node_b` (địa chỉ 2, đèn `PB7`) nên log ESP32 hiện cảm biến ở ô 4–6. Nạp lại `node_a` khi có ST-Link (đang cho mượn) |
-| STM32 nút Khu B (`node_b`, địa chỉ 2) | ✅ Đã nạp | Blue Pill 128 KB (nhãn **B**), đã giao thành viên khác |
-| Bus ESP32 ↔ 1 nút (nối thẳng UART, không mô-đun) | ✅ Chạy đúng | `GPIO17 → A10`, `GPIO16 ← A9`, `GND`; chu kỳ ~22,5 ms, nút đổi màu đèn theo lệnh `SET_LED` |
-| Cảm biến IR ô 1 (`PA0/PA1`, cấp 3,3 V) | ✅ Đã thử 22/12 | Che 2 cái: có xe (đỏ); che 1 cái: đỗ lệch (vàng); bỏ ra: trống (xanh) |
-| Cảm biến IR ô 2, ô 3 (`PA2–PA5`) | 🔧 Đang lắp | Có ~14–16 module IR (cần 12 ô + 2 cổng) |
-| Đèn WS2812B (bóng rời, `PB7`, TIM4 kênh 2 + DMA1 kênh 7) | ✅ Bóng 1 chạy | Nối thẳng `PB7`, không đệm 74AHCT125; nháy đúng đỏ/xanh lá/xanh dương, đổi màu theo cảm biến. Bóng 2–3 nối tiếp đang lắp; firmware vẫn chia đèn theo thanh 8 bóng, cần nạp bản 3 bóng/nút |
+| ESP32 bộ trung tâm (`esp32_master`) | ✅ Đã nạp, chạy | Vietduino CH340 (`8C:94:DF:6D:90:D4`); hỏi vòng bus **100 ms** (thiết kế 500 ms, hạ từ 22/12 cho đèn đổi nhanh), báo mất nút sau 15 s, heap ổn định (344888 byte), lệnh Serial `i`/`o`/`s`/`r`, `1`/`2`/`3` (servo), `4` (thử OLED), `5` (kiểm dây bus) |
+| STM32 nút Khu A (`node_a_u3`, địa chỉ 1) | ✅ Đủ 3 ô (27/12) | Bus trên USART3 (`B10` phát open-drain, `B11` nhận); 6 IR `PA0–PA5` + 3 bóng `PB7`, che từng ô ra đúng trống/có xe/đỗ lệch |
+| STM32 nút Khu B (`node_b_od`, địa chỉ 2) | ✅ ONLINE, ⚠️ IR ô 1 | Bus `A9` (open-drain) / `A10`. IR ô 1 lỗi: `PA0` không bao giờ thấy, `PA1` luôn thấy |
+| Bus ESP32 ↔ 2 nút (nối thẳng UART, không mô-đun) | ✅ 27/12 | `GPIO17` → `B11` (A) + `A10` (B); `B10` (A) + `A9` (B) chung → `GPIO16`; `GND` chung. Cả 2 ONLINE, không lỗi, vòng hỏi ~4 ms. **Không đặt 1 mô-đun MAX485 ở giữa** (chặn tín hiệu) |
+| Cảm biến IR (`PA0–PA5`, cấp 3,3 V) | ✅ Khu A đủ 3 ô (27/12) | Che 2 cái: có xe (đỏ); che 1 cái: đỗ lệch (vàng); bỏ ra: trống (xanh). Có ~14–16 module IR (cần 12 ô + 2 cổng) |
+| Đèn WS2812B (bóng rời, `PB7`, TIM4 kênh 2 + DMA1 kênh 7) | ✅ 3 bóng/nút (27/12) | Nối thẳng `PB7`, không đệm 74AHCT125; 1 bóng/ô (bóng nối `PB7` = ô 1), đổi màu theo cảm biến |
 | 2 servo thanh chắn (ESP32 `GPIO18/19`) | ✅ Đã thử | Cấp từ **nguồn DC riêng** (GND chung với ESP32), không reset; đóng 667 µs, mở 1667 µs (90°) |
 | OLED SSD1306 0,96" (ESP32 `GPIO21/22`) | ✅ Đã thử 23/12 | Nhận ở `0x3C`, lệnh `4` chạy đủ các bước thử |
-| Bus 2 nút qua RS-485 | ⏳ Thiếu linh kiện | Mới có 1 mô-đun MAX485, cần 3 (1 ESP32 + 2 nút) |
+| Bus 2 nút qua RS-485 | ⏳ Thiếu linh kiện | Mới có 1 mô-đun MAX485, cần 3 (1 ESP32 + 2 nút, mỗi đầu 1 con) |
 | VL53L0X, 2 IR cổng, đèn mũi tên & dẫn dừng | ⏳ Chưa lắp | **Lưu ý an toàn:** IR nối `PA0–PA5` của STM32 **bắt buộc cấp 3,3 V** (chỉ `PA8–PA15` chịu 5 V) |
 
 > **Lưu ý phần cứng khi làm tiếp:** Hai bo Blue Pill 128 KB (A và B) là chip clone có thanh ghi UID đọc ra toàn `0`, cần giữ nhãn dán **A / B** trên bo (nếu lẫn có thể đọc byte đầu của `g_node` qua ST-Link: `01` = Khu A, `02` = Khu B). Bo Blue Pill 64 KB cũ bị lỗi chân nhận `PA10`, để riêng làm dự phòng.
 
 ### 3. Việc cần làm tiếp (Checklist bàn giao)
 
-- [ ] **Khi có lại ST-Link:** nạp `node_a` cho bo Khu A trên bàn; đổi bảng đèn sang **3 bóng/nút, 1 bóng/ô** (`SLOT_LED`, `WS2812_NLED` trong `firmware/src/bluepill_node/`).
-- [ ] **Kiểm 4 cảm biến IR ô 2, ô 3** (`PA2–PA5`, cấp 3,3 V) và vặn biến trở phát hiện ở ~7 cm.
-- [ ] **Đấu bus RS-485 cả 2 nút cùng lúc:** mô-đun 3,3 V cho ESP32 (`GPIO17→DI`, `GPIO16←RO`, `GPIO4→DE+RE`) và 2 mô-đun `MAX485` cho 2 nút (`PA9→DI`, `PA10←RO`, `PA8→DE+RE`), nối chung `GND`, 2 trở `120 Ω` ở 2 đầu bus.
+- [ ] **Khu B: chỉnh/thay IR ô 1** (`PA0` không thấy, `PA1` luôn thấy), rồi che thử đủ 3 ô; vặn biến trở IR nhận ở ~7 cm.
+- [ ] **Đấu bus RS-485 cả 2 nút cùng lúc:** mô-đun 3,3 V cho ESP32 (`GPIO17→DI`, `GPIO16←RO`, `GPIO4→DE+RE`) và 2 mô-đun `MAX485` cho 2 nút (chân bus TX→DI, RX←RO, `PA8→DE+RE`), nối chung `GND`, 2 trở `120 Ω` ở 2 đầu bus; nạp lại bản TX đẩy kéo.
 - [ ] **Đấu nốt ngoại vi ESP32:** `VL53L0X` chung I2C với OLED (`GPIO21/22`); 2 IR cổng (`GPIO23/25`, cấp 3,3 V, nối thẳng); đèn mũi tên (`GPIO26/27/32`) và dẫn dừng (`GPIO33/13/14`) đang là chân `GIẢ ĐỊNH` trong `config.h`.
 - [ ] **Nguồn:** tải nào lấy được từ **nguồn DC riêng** thì lấy từ nguồn (servo, chuỗi bóng khi lắp đủ), không lấy từ chân 5V/3V3 của bo; luôn nối chung GND.
 - [ ] **Bật MQTT & lắp mô hình 1:64:** Tạo `firmware/src/esp32_master/secrets.h` từ `secrets.example.h` để kiểm tra bản tin JSON MQTT, hoàn thiện sàn mô hình 6 ô và đo kiểm thực nghiệm.

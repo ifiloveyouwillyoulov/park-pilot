@@ -40,6 +40,22 @@ static const char *reset_reason_str(esp_reset_reason_t r)
     }
 }
 
+/* Lệnh '5': bỏ UART2, lái tay GPIO17 lên/xuống mỗi 0,5 s trong 20 s để đo ở
+ * phía nút xem dây TX có thông không, rồi bật lại bus. */
+static void bus_pin_test(void)
+{
+    Serial.println("> thu day bus: GPIO17 len/xuong 1 Hz trong 20 s");
+    Serial2.end();
+    pinMode(PIN_BUS_TX, OUTPUT);
+    for (uint8_t i = 0U; i < 40U; i++) {
+        digitalWrite(PIN_BUS_TX, (i & 1U) ? LOW : HIGH);
+        for (uint8_t k = 0U; k < 50U; k++) { esp_task_wdt_reset(); delay(10); }
+    }
+    digitalWrite(PIN_BUS_TX, HIGH);
+    bus_begin();
+    Serial.println("> xong, bus chay lai");
+}
+
 static void log_status(uint32_t now)
 {
     static const char ST[] = "FRBMX";   /* Free Reserved Busy Misparked offline(X) */
@@ -63,7 +79,8 @@ static void help(void)
     Serial.println("Lenh: i = gia xe vao, o = gia xe ra, s = trang thai, r = khoi dong lai, h = tro giup");
     Serial.println("      1 / 2 = thu servo cong vao / cong ra (mo ngay, tu ha sau 1,5 s, bo qua chon o)");
     Serial.println("      3 = quay ca 2 servo het dai 0 -> 180 do, 2 lan");
-    Serial.println("      4 = thu man hinh OLED (sang het, chu to, nhay, dem 3-2-1)");
+    Serial.println("      4 = thu man hinh OLED (sang het, chu to, nhay, dem 3-2-1, 3 mui ten)");
+    Serial.println("      5 = thu day bus: GPIO17 len/xuong 1 Hz trong 20 s (do o phia nut)");
     Serial.println("Trang thai o: F trong, R giu cho, B co xe, M do lech, X mat lien lac");
 }
 
@@ -78,6 +95,7 @@ static void serial_commands(uint32_t now)
             case '2': Serial.println("> thu servo cong ra");  gate_test(1U, now); break;
             case '3': Serial.println("> quay servo 0 -> 180 do"); gate_sweep_test(); break;
             case '4': Serial.println("> thu man hinh OLED"); display_test(); break;
+            case '5': bus_pin_test(); break;
             case 's': log_status(now); break;
             case 'r': Serial.println("> khoi dong lai"); Serial.flush(); esp_restart(); break;
             case 'h': case '?': help(); break;

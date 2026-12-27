@@ -9,6 +9,10 @@ chạy đúng mã đã qua `make test`.
 | `esp32_master` | ESP32 (`esp32dev`) | cáp USB | Bộ trung tâm, chủ bus (6 ô tổng) |
 | `node_a` | STM32F103C8 Blue Pill | ST-Link V2 | Nút khu A (3 ô: `PA0–PA5`), địa chỉ 1 |
 | `node_b` | STM32F103C8 Blue Pill | ST-Link V2 | Nút khu B (3 ô: `PA0–PA5`), địa chỉ 2 |
+| `node_a_u3` | Blue Pill nhãn **A** | ST-Link V2 | **Bàn thử 2 nút (27/12):** địa chỉ 1, bus USART3 (`PB10` TX open-drain, `PB11` RX), nhật ký ra `PA9` |
+| `node_b_od` | Blue Pill nhãn **B** | ST-Link V2 | **Bàn thử 2 nút (27/12):** địa chỉ 2, bus USART1 (`PA9` TX open-drain, `PA10` RX) |
+
+`pio run` không tham số chỉ build 3 bản đầu. 2 bản bàn thử nạp bằng `-e node_a_u3` / `-e node_b_od`.
 
 ## Lệnh
 
@@ -22,23 +26,39 @@ pio device list                           # xem máy có thấy bo không
 pio run -e esp32_master -t upload         # nạp ESP32
 pio device monitor -e esp32_master        # xem nhật ký ESP32
 pio run -e node_a -t upload               # nạp nút A (cắm ST-Link)
+pio run -e node_a_u3 -t upload            # bàn thử 2 nút: bo A
+pio run -e node_b_od -t upload            # bàn thử 2 nút: bo B
 ```
 
-## Tình trạng nạp (cập nhật 26/12/2026)
+## Tình trạng nạp (cập nhật 27/12/2026)
 
 Bảng chân và tình trạng từng dây nối: `../03-PHAN-CUNG.md` mục 0, 3, 4.
 
 | Nhãn | Flash | Code đã nạp | Thử bus với ESP32 | Ghi chú |
 |---|---|---|---|---|
-| **A** | 128 KB | ⚠️ bo Khu A đang trên bàn chạy `node_b` (địa chỉ 2, đèn `PB7`) | ✅ hiện ở `nut 2`, ô 4–6 | Nạp lại `node_a` khi có ST-Link (đang cho mượn) |
-| **B** | 128 KB | `node_b` (địa chỉ 2) | ✅ `nut 2 ONLINE FFF` | Đã giao thành viên khác |
-| Dự phòng | 64 KB | `node_a` (bản cũ) | ❌ PA10 không nhận được byte nào | Chưa rõ do dây hay chân hỏng; không lắp vào mô hình |
-| ESP32 | (chưa đọc) | `esp32_master` | ✅ hỏi vòng, đặt đèn, báo mất nút đều đúng | Vietduino, CH340, MAC `8C:94:DF:6D:90:D4` |
+| **A** | 128 KB | `node_a_u3` (địa chỉ 1, bus `B10/B11`) | ✅ `nut 1 ONLINE` | Đủ 6 IR + 3 bóng, cả 3 ô đúng |
+| **B** | 128 KB | `node_b_od` (địa chỉ 2, bus `A9/A10`) | ✅ `nut 2 ONLINE` | IR ô 1 lỗi: `PA0` không thấy, `PA1` luôn thấy |
+| Dự phòng | 64 KB | `node_a` (bản cũ) | ❌ PA10 không nhận được byte nào | Chưa rõ do dây hay chân hỏng (27/12 phát hiện lỗi giống vậy ở bo A là do mô-đun MAX485 đặt giữa đường); không lắp vào mô hình |
+| ESP32 | (chưa đọc) | `esp32_master` | ✅ hỏi 2 nút, không lỗi, vòng ~4 ms | Vietduino, CH340, MAC `8C:94:DF:6D:90:D4` |
 
 - 2 bo A và B **trông giống hệt nhau** và đều là chip clone: thanh ghi UID (`0x1FFFF7E8`) đọc ra toàn 0, nên không phân biệt được bằng số hiệu chip. **Phải dán nhãn A/B lên bo** để không lẫn.
-- Lẫn bo thì cắm ST-Link và đọc byte địa chỉ nút (`g_node`; địa chỉ RAM đổi theo bản build, tra bằng `arm-none-eabi-nm .pio/build/node_a/firmware.elf | grep g_node`, bản 22/12 là `0x20000278`): `01` là A, `02` là B.
+- Lẫn bo thì cắm ST-Link và đọc byte địa chỉ nút `g_node` (bản 27/12 ở `0x20000268`; địa chỉ RAM đổi theo bản build, tra bằng `arm-none-eabi-nm .pio/build/node_a_u3/firmware.elf | grep g_node`): `01` là A, `02` là B.
 
-Cách thử bus không cần mô-đun RS-485 (chỉ 1 nút một lúc): ESP32 GPIO17 → PA10, GPIO16 ← PA9, GND chung. STM32 lấy nguồn từ micro-USB hoặc ST-Link, **không nối 3V3/5V giữa 2 bo**. Nối đúng thì trong ~1 s log ESP32 chuyển nút đó sang `ONLINE FFF` và chu kỳ bus giảm từ ~40,5 ms xuống ~22,5 ms.
+**Nối bus không cần mô-đun RS-485.** STM32 lấy nguồn từ micro-USB hoặc ST-Link, **không nối 3V3/5V giữa các bo**, GND chung.
+
+| ESP32 | Bo A (`node_a_u3`) | Bo B (`node_b_od`) |
+|---|---|---|
+| GPIO17 (TX) | → `B11` | → `A10` |
+| GPIO16 (RX, ESP32 bật kéo lên) | ← `B10` | ← `A9` |
+| GND | `G` | `G` |
+
+- TX 2 nút nối chung một điểm về GPIO16, được vì cả 2 để open-drain. **Không nối chung TX khi còn bản thường** (`node_a`/`node_b`, đẩy kéo), 2 chân sẽ chập.
+- 1 nút một mình: bản thường, GPIO17 → `PA10`, GPIO16 ← `PA9`.
+- Bus hay lỗi thì thêm trở 4,7 kΩ từ GPIO16 lên 3V3.
+- **Không đặt 1 mô-đun MAX485 ở giữa đường:** mô-đun cần 1 con ở mỗi đầu. Một con phía nút thì DE/RE (`PA8`) luôn thấp, bộ phát tắt, tín hiệu vào DI bị bỏ (đo 27/12: chân nhận của nút toàn 1).
+- Nối đúng thì trong ~1 s log ESP32 chuyển nút sang `ONLINE`. Vòng hỏi: ~40 ms khi cả 2 nút vắng, ~22 ms khi 1 nút, ~4 ms khi đủ 2 nút.
+
+**Kiểm dây bus (lệnh `5` của ESP32):** ESP32 bỏ UART, lái `GPIO17` lên/xuống 1 Hz trong 20 s rồi bật lại bus. Trong lúc đó đọc chân nhận của nút qua ST-Link (`mdw 0x40010808` → bit 10 là `PA10`; `mdw 0x40010C08` → bit 11 là `PB11`) hoặc đo đồng hồ: thấy 0/1 xen kẽ là dây thông, toàn 1 là hở.
 
 Xem nhanh nút có chạy không khi chỉ có ST-Link (không cần nối gì thêm):
 
@@ -55,7 +75,7 @@ $OCD/bin/openocd -s $OCD/openocd/scripts -f interface/stlink.cfg -f target/stm32
 |---|---|---|
 | Bus RS-485 | `bus_master.cpp` | Hỏi 2 nút mỗi 100 ms (`BUS_PERIOD_MS`; thiết kế 500 ms), chu kỳ ≤ 50 ms, watchdog 15 s (Bảng 2.7, 2.10). Mã lệnh `0x01` hỏi, `0x02` đặt đèn, `0x11` trả lời |
 | Cổng và chỉ định ô | `gate.cpp` | Có xe ở cổng vào thì tính hàm chi phí (0,35/0,35/0,15/0,15), giữ chỗ 60 s, mở servo 667→1667 µs, bật mũi tên. Hết chỗ thì giữ thanh chắn đóng (mục 4.5) |
-| Biển cổng | `display.cpp` | Số ô trống từng khu. Khu mất liên lạc hiện `--` và không được cộng vào tổng. Tự nhận LCD 16x2 (0x27/0x3F) hoặc OLED SSD1306 (0x3C/0x3D). Bản lắp dùng OLED SSD1306 (`0x3C`, đã thử 23/12) |
+| Biển cổng | `display.cpp` | Số ô trống từng khu. Khu mất liên lạc hiện `--` và không được cộng vào tổng. Tự nhận LCD 16x2 (0x27/0x3F) hoặc OLED SSD1306 (0x3C/0x3D). Bản lắp dùng OLED SSD1306 (`0x3C`, đã thử 23/12). OLED còn hiện **mũi tên lớn TRAI/THANG/PHAI + số ô** ở nửa dưới trong 15 s sau khi chỉ định ô (cùng lúc 3 LED mũi tên) |
 | Dẫn dừng | `guide.cpp` | VL53L0X 30 ms. Xanh trên 90 mm, cam 30–90 mm, đỏ dưới 30 mm |
 | Giám sát | `telemetry.cpp` | JSON lên `parkpilot/status` khi có thay đổi; cảnh báo đỗ lệch hoặc mất nút lên `parkpilot/alert`; Last Will lên `parkpilot/online` |
 
@@ -66,7 +86,7 @@ và broker. Thiếu tệp này thì MQTT tắt, các khối còn lại vẫn ch�
 nằm trong `.gitignore`.
 
 **Thử khi chưa lắp cảm biến:** mở `pio device monitor -e esp32_master` rồi gõ `i`
-(giả xe vào), `o` (giả xe ra), `s` (in trạng thái), `r` (khởi động lại), `4` (thử riêng OLED: sáng hết → chữ to → đảo màu 3 lần → đếm 3-2-1).
+(giả xe vào), `o` (giả xe ra), `s` (in trạng thái), `r` (khởi động lại), `4` (thử riêng OLED: sáng hết → chữ to → đảo màu 3 lần → đếm 3-2-1 → 3 mũi tên), `5` (kiểm dây bus, xem trên).
 
 **Thử servo** (SG90: cam → GPIO18 cổng vào / GPIO19 cổng ra, đỏ → **+ nguồn DC riêng**, nâu → **− nguồn DC**, GND nguồn nối chung GND ESP32):
 `1` / `2` mở thẳng cổng vào / ra rồi tự hạ sau 1,5 s (bỏ qua bước chọn ô, dùng được cả
@@ -98,14 +118,13 @@ nối tiếp DOUT → DIN. Nối thẳng PB7 → DIN bóng 1, 5V và GND đi th�
 Không cần 74AHCT125 (đã chạy 22/12). Bóng chập chờn thì lắp 1 kΩ từ DIN lên 5V và
 nạp `WS2812_OPEN_DRAIN=1`. Khi lắp đủ bóng, lấy 5 V từ nguồn DC riêng, tụ 1000 µF.
 
-Bảng chia bóng hiện tại vẫn theo thanh 8 bóng (`SLOT_LED`, `WS2812_NLED 8`):
+Bảng chia bóng (`SLOT_LED`, `WS2812_NLED 3`, sửa 27/12): 1 bóng/ô, tính từ bóng nối vào `PB7`.
 
-| Bóng | 0–1 | 2 | 3–4 | 5 | 6–7 |
-|---|---|---|---|---|---|
-| Ô | ô 1 | tắt (vạch ngăn) | ô 2 | tắt | ô 3 |
+| Bóng | 0 (nối `PB7`) | 1 | 2 |
+|---|---|---|---|
+| Ô | ô 1 | ô 2 | ô 3 |
 
-Với 3 bóng rời thì bóng 2 lặp lại ô 1, bóng 3 tắt. **Việc cần làm khi có ST-Link:** đổi
-sang `WS2812_NLED 3`, `SLOT_LED = {0}, {1}, {2}` rồi nạp lại.
+Đã nạp cả 2 bo (27/12).
 
 Màu (độ sáng ~15 %): trống = xanh, giữ chỗ = xanh nháy 2 Hz, có xe = đỏ, đỗ lệch =
 vàng, mất liên lạc = trắng mờ (sau 15 s không có ESP32 hỏi; **không phải lỗi bóng**).
@@ -117,7 +136,7 @@ Thử đèn khi chưa có ESP32: ghi `1` vào biến `g_ws_cmd` qua ST-Link, nú
 
 ## Chưa làm
 
-- Đèn: đã chạy với bóng WS2812B thật trên PB7 (22/12), còn đổi bảng chia sang 3 bóng/nút.
+- RS-485 thật: mới 1 mô-đun MAX485, cần 3. Khi lắp phải nạp lại bản TX đẩy kéo.
 - Chưa có thiết bị nhập loại xe (Bảng 2.1). Mọi xe đều coi là loại 1, và mã lõi
   chưa có trường loại ô.
 - **Chân giả định** (đã ghi trong `03-PHAN-CUNG.md` mục 3, chưa lắp): mũi tên trái/phải/thẳng ở

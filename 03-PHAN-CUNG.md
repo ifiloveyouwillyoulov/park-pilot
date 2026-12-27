@@ -11,24 +11,24 @@ Ký hiệu tình trạng dùng trong tài liệu:
 | ⏳ | Chưa nối hoặc chưa có linh kiện |
 | ➖ | Không dùng trong cấu hình thử hiện tại |
 
-## 0. Linh kiện đang có và hiện trạng lắp (26/12/2026)
+## 0. Linh kiện đang có và hiện trạng lắp (27/12/2026)
 
 ### 0.1. Linh kiện: đang có, cần theo thiết kế, nối vào đâu
 
 | Linh kiện | Đang có | Cần theo thiết kế | Nối vào | Tình trạng |
 |---|---|---|---|---|
 | Vietduino ESP32 (ESP32-D0WD-V3, USB CH340, MAC `8C:94:DF:6D:90:D4`) | 1 | 1 | Bộ trung tâm | ✅ Nạp `esp32_master`, chạy ổn |
-| STM32F103C8T6 Blue Pill 128 KB | 2 | 2 | Nút Khu A (`addr=1`), Khu B (`addr=2`) | ✅ Cả 2 nạp được. Khu B đã giao cho thành viên khác |
+| STM32F103C8T6 Blue Pill 128 KB | 2 | 2 | Nút Khu A (`addr=1`), Khu B (`addr=2`) | ✅ 27/12: cả 2 chạy chung bus, ONLINE cùng lúc. **Khu A** nạp `node_a_u3` (bus `B10/B11`), **Khu B** nạp `node_b_od` (bus `A9/A10`). Dán nhãn A/B lên bo |
 | STM32F103C8T6 Blue Pill 64 KB | 1 | 0 | Dự phòng | ❌ Chân nhận `PA10` hỏng, không dùng cho bus |
-| ST-Link V2 | 1 | 1 | SWD của Blue Pill (`DIO`, `CLK`, `GND`, `3.3`) | ⚠️ Đang cho mượn, tạm thời không nạp được STM32 |
-| Mô-đun TTL ↔ RS-485 loại MAX485 (chân `DI DE RE RO`) | 1 | 3 (1 cho ESP32, 1 cho mỗi nút) | Đang để ở nút STM32 | ➖ Thử trên bàn đang nối thẳng UART, không qua mô-đun (mục 4.2) |
-| Mô-đun hồng ngoại LM393 (ô đỗ) | ~14–16 cái IR tổng (gồm cả IR cổng, chưa đếm chính xác) | 12 (2 cái/ô × 6 ô) | `PA0–PA5` của mỗi nút, VCC **3,3 V** | ✅ 2 cái ở `PA0/PA1`. 🔧 4 cái ở `PA2–PA5` |
+| ST-Link V2 | 1 | 1 | SWD của Blue Pill (`DIO`, `CLK`, `GND`, `3.3`) | ✅ Đã có lại (27/12) |
+| Mô-đun TTL ↔ RS-485 loại MAX485 (chân `DI DE RE RO`) | 1 | 3 (1 cho ESP32, 1 cho mỗi nút) | Chưa dùng | ➖ 27/12: đặt 1 mô-đun giữa ESP32 và nút thì **mất tín hiệu ESP32 → nút** (1 mô-đun không chạy được, mục 4.2). Bàn thử nối thẳng UART |
+| Mô-đun hồng ngoại LM393 (ô đỗ) | ~14–16 cái IR tổng (gồm cả IR cổng, chưa đếm chính xác) | 12 (2 cái/ô × 6 ô) | `PA0–PA5` của mỗi nút, VCC **3,3 V** | ✅ Khu A: đủ 6 cái `PA0–PA5`, cả 3 ô ra đúng trống/có xe/đỗ lệch (27/12). ⚠️ Khu B: IR ô 1 (`PA0` không bao giờ thấy, `PA1` luôn thấy) cần chỉnh/thay |
 | Mô-đun hồng ngoại cổng | Lấy trong số IR ở dòng trên | 2 | ESP32 `GPIO23`, `GPIO25`, VCC 3,3 V | ⏳ Chưa lắp |
-| Bóng WS2812B rời, mạch nhỏ 6 chân (`GND DIN 5V` / `GND DOUT 5V`) | ≥ 3 | 6 (1 bóng/ô, 3 bóng/nút) | `PB7` của nút, nối tiếp DOUT → DIN | ✅ Bóng 1. 🔧 Bóng 2 và 3 |
+| Bóng WS2812B rời, mạch nhỏ 6 chân (`GND DIN 5V` / `GND DOUT 5V`) | ≥ 3 | 6 (1 bóng/ô, 3 bóng/nút) | `PB7` của nút, nối tiếp DOUT → DIN | ✅ Khu A: 3 bóng, 1 bóng/ô (27/12) |
 | Động cơ servo SG90 | 2 | 2 | Dây tín hiệu vào ESP32 `GPIO18` (cổng vào), `GPIO19` (cổng ra). **Đỏ/nâu lấy từ nguồn DC riêng, không lấy từ ESP32** | ✅ Đã thử 21/12 bằng nguồn DC riêng, không có lần reset nào |
 | Màn hình OLED 0,96" SSD1306 I2C (chân `GND VDD SCK SDA`) | 1 | 1 | ESP32 `GPIO21/22`, địa chỉ `0x3C` | ✅ Đã thử 23/12 (lệnh `4`), hiện đang tháo ra |
 | Cảm biến khoảng cách VL53L0X | ⏳ | 1 | ESP32 `GPIO21/22`, địa chỉ `0x29` | ⏳ Chưa cắm. ESP32 báo `KHONG THAY o 0x29` |
-| LED mũi tên (3) và LED dẫn dừng (3), kèm trở hạn dòng | ⏳ | 6 | ESP32 `GPIO26, 27, 32` và `33, 13, 14` | ⏳ Chưa lắp |
+| LED mũi tên (3) và LED dẫn dừng (3), kèm trở hạn dòng | ⏳ | 6 | ESP32 `GPIO26, 27, 32` và `33, 13, 14` | ⏳ Chưa lắp. Từ 27/12 mũi tên **cũng hiện trên OLED** (mũi tên lớn + số ô, 15 s), nên 3 LED mũi tên có thể không cần lắp |
 | Đệm mức 74AHCT125 | 0 | 0 (bỏ) | — | ➖ Không cần: bóng 5 V chạy được khi nối thẳng `PB7` (mục 6.2) |
 | Nguồn DC riêng | 1 | 1 bộ 5 V – 3 A | Mục 5 | ✅ Đang cấp cho 2 servo |
 | Tụ 470 µF / 1000 µF / 100 nF | ⏳ | Mục 5 | Mục 5 | ⏳ |
@@ -36,22 +36,26 @@ Ký hiệu tình trạng dùng trong tài liệu:
 
 Đơn giá và tổng chi phí xem bảng BOM ở `06-QUY-TRINH-9-BUOC.md` mục 5.6.2.
 
-### 0.2. Bộ thử trên bàn đang lắp (nút Khu A + ESP32)
+### 0.2. Bộ thử trên bàn đang lắp (ESP32 + 2 nút, 27/12)
 
 ```
- USB máy tính ── ESP32 ── GPIO17 ───────► A10 ┐
-                          GPIO16 ◄─────── A9  │ Blue Pill (micro-USB cấp điện)
-                          GND ─────────── G   │
-                          GPIO21/22 ─ OLED    │  A0/A1 ◄─ 2 IR ô 1 (3,3 V)
-                          GPIO18/19 ─ 2 servo │  A2–A5 ◄─ 4 IR ô 2, ô 3 (3,3 V)
-                                              │  B7 ──► bóng 1 ─► bóng 2 ─► bóng 3 (5 V)
-                                              ┘
+                        ┌──────────────► B11 ┐ Nút Khu A (node_a_u3, địa chỉ 1)
+ USB ── ESP32 ── GPIO17 ┤                    │  A0–A5 ◄─ 6 IR (3,3 V)
+                        └──────────────► A10 │  B7 ──► bóng 1 ─► bóng 2 ─► bóng 3
+                 GPIO16 ◄──┬──────────── B10 ┘
+                           │               ┌ Nút Khu B (node_b_od, địa chỉ 2)
+                           └──────────── A9│  A0–A5 ◄─ 6 IR, B7 ──► 3 bóng
+                 GND ───────── G (A) ─── G (B)
+                 GPIO21/22 ─ OLED, GPIO18/19 ─ 2 servo (nguồn DC riêng)
 ```
 
-Lưu ý về bo đang trên bàn:
-- **Bo bạn gọi là node A hiện chạy firmware `node_b`, địa chỉ 2.** Vì vậy log ESP32 hiện cảm biến của bo này ở **ô 4–6**, không phải ô 1–3. Khi có lại ST-Link phải nạp `node_a`, nếu không sẽ trùng địa chỉ với bo Khu B khi lắp chung bus.
-- Firmware đang nạp vẫn chia đèn theo thanh 8 bóng: bóng 1 = ô 1, bóng 2 lặp lại ô 1, bóng 3 tắt. Muốn mỗi bóng hiện một ô thì phải sửa code và nạp lại, cần ST-Link.
-- Lần thử cuối (23/12), ESP32 báo nút `OFFLINE`, nghĩa là dây UART giữa 2 bo bị lỏng hoặc STM32 mất nguồn. Lần sau cắm lại phải kiểm 3 dây `GPIO17 → A10`, `GPIO16 → A9`, `GND`.
+Kết quả 27/12: `nut 1 ONLINE | nut 2 ONLINE`, **số lỗi bus đứng yên** (không đè khung), một vòng hỏi 2 nút ~4 ms.
+
+Lưu ý:
+- **Nối thẳng, không qua mô-đun MAX485.** `GPIO17` tỏa 2 nhánh tới RX của 2 nút; TX của 2 nút (`B10` của A, `A9` của B) nối chung một điểm rồi về `GPIO16`. TX 2 nút để **open-drain** (cờ `BUS_TX_OPEN_DRAIN=1`), ESP32 bật kéo lên `GPIO16`. Nếu bus hay lỗi, thêm trở 4,7 kΩ từ `GPIO16` lên `3V3`.
+- **Khu A chạy bus trên USART3 (`B10` phát, `B11` nhận).** Lúc thử, `A10` của bo này không nhận được gì; nguyên nhân thật là đoạn đi qua mô-đun MAX485 (mục 4.2), chân `A10` chưa chắc hỏng. Giữ `B10/B11` cho bo này; muốn về `A9/A10` thì nạp `node_a`.
+- **Kiểm dây bus nhanh:** gõ `5` vào cổng Serial của ESP32 → `GPIO17` lên/xuống 1 Hz trong 20 s. Đọc chân RX của nút qua ST-Link (hoặc đo đồng hồ) phải thấy 0/1 xen kẽ; toàn 1 là dây hở.
+- **Phân biệt 2 bo:** chip clone UID = 0, dán nhãn A/B. Lẫn thì đọc byte `g_node` (`0x20000268`) qua ST-Link: `01` = A, `02` = B; hoặc đọc `GPIOB_CRH` (`0x40010C04`): chữ số `d` ở vị trí `PB10` là bo A.
 
 ## 1. Kiến trúc phần cứng (chốt 6 ô: 2 khu × 3 ô)
 
@@ -89,8 +93,8 @@ Các chân lấy theo `firmware/src/esp32_master/config.h`.
 
 | Chân | Chức năng | Nối tới (thiết kế RS-485) | Đang nối trên bàn | Tình trạng |
 |---|---|---|---|---|
-| GPIO17 | UART2 TX | Chân DI của mô-đun thu phát | Thẳng vào **A10** của nút STM32 | ✅ 21–22/12 |
-| GPIO16 | UART2 RX | Chân RO của mô-đun thu phát (mô-đun phải chạy 3,3 V, mục 6.1) | Thẳng vào **A9** của nút STM32 | ✅ 21–22/12 |
+| GPIO17 | UART2 TX | Chân DI của mô-đun thu phát | Thẳng vào **B11** (Khu A) và **A10** (Khu B) | ✅ 27/12 |
+| GPIO16 | UART2 RX (bật kéo lên) | Chân RO của mô-đun thu phát (mô-đun phải chạy 3,3 V, mục 6.1) | Chung **B10** (Khu A) + **A9** (Khu B), TX 2 nút open-drain | ✅ 27/12 |
 | GPIO4 | Điều khiển hướng DE và RE | DE và RE của mô-đun nối chung | Để trống | ➖ Chỉ cần khi có mô-đun |
 | GPIO21 | I2C SDA | Chân SDA của OLED và VL53L0X | SDA của OLED | ✅ 23/12 (OLED `0x3C`) |
 | GPIO22 | I2C SCL | Chân SCK/SCL của OLED và VL53L0X | SCK của OLED | ✅ 23/12 |
@@ -100,7 +104,7 @@ Các chân lấy theo `firmware/src/esp32_master/config.h`.
 | GPIO23 | Vào, IR cổng vào | OUT của IR, VCC 3,3 V nên nối thẳng, không cần chia áp | — | ⏳ |
 | GPIO25 | Vào, IR cổng ra | OUT của IR, VCC 3,3 V | — | ⏳ |
 | GPIO26, GPIO27, GPIO32 | Đèn mũi tên Trái, Phải, Thẳng | LED + trở hạn dòng xuống GND | — | ⏳ Chân đang là giả định trong code |
-| GPIO33, GPIO13, GPIO14 | Đèn dẫn dừng Xanh, Cam, Đỏ | LED + trở hạn dòng xuống GND | — | ⏳ Chân đang là giả định trong code |
+| GPIO33, GPIO13, GPIO14 | Đèn dẫn dừng kiểu đèn giao thông: Xanh = còn xa, tiến tiếp; Vàng = sắp tới, giảm tốc; Đỏ = đủ chỗ, dừng (theo VL53L0X) | LED + trở hạn dòng xuống GND | — | ⏳ Chân đang là giả định trong code |
 | GPIO2 | Đèn nhịp tim trên bo, nháy 1 Hz | Có sẵn trên bo | — | — |
 | GND | Đất chung | Nối chung toàn hệ thống | Với GND của STM32, OLED và GND nguồn DC (servo) | ✅ |
 
@@ -128,19 +132,19 @@ Trên Blue Pill, chân in là `A0`, `B7`, `G`, `3.3`, `5V`; trong tài liệu vi
 |---|---|---|---|
 | PA0 | Ô 1, cảm biến S1 | OUT (hoặc DO) của IR; VCC → `3.3`, GND → `G` | ✅ 22/12 |
 | PA1 | Ô 1, cảm biến S2 | OUT của IR | ✅ 22/12: che 1 cái ra đỗ lệch, che 2 cái ra có xe |
-| PA2 | Ô 2, cảm biến S1 | OUT của IR | 🔧 |
-| PA3 | Ô 2, cảm biến S2 | OUT của IR | 🔧 |
-| PA4 | Ô 3, cảm biến S1 | OUT của IR | 🔧 |
-| PA5 | Ô 3, cảm biến S2 | OUT của IR | 🔧 |
+| PA2 | Ô 2, cảm biến S1 | OUT của IR | ✅ 27/12 |
+| PA3 | Ô 2, cảm biến S2 | OUT của IR | ✅ 27/12 |
+| PA4 | Ô 3, cảm biến S1 | OUT của IR | ✅ 27/12 |
+| PA5 | Ô 3, cảm biến S2 | OUT của IR | ✅ 27/12 |
 | PA6, PA7 | Dự phòng cho ô 4 nếu mở rộng | Để trống | — |
-| PA9 | USART1 TX | **Nối thẳng:** GPIO16 (RX) của ESP32. **RS-485:** DI của MAX485 | ✅ Nối thẳng |
-| PA10 | USART1 RX (chịu 5 V) | **Nối thẳng:** GPIO17 (TX) của ESP32. **RS-485:** RO của MAX485 | ✅ Nối thẳng |
+| PA9 | USART1 TX | **Nối thẳng:** GPIO16 (RX) của ESP32. **RS-485:** DI của MAX485 | ✅ Khu B (open-drain). Khu A dùng `PB10` |
+| PA10 | USART1 RX (chịu 5 V) | **Nối thẳng:** GPIO17 (TX) của ESP32. **RS-485:** RO của MAX485 | ✅ Khu B. Khu A dùng `PB11` |
 | PA8 | Điều khiển hướng DE và RE | **RS-485:** DE và RE của MAX485 chập chung. Nối thẳng thì để trống | ➖ |
 | **PB7** | Dữ liệu đèn WS2812B (TIM4 kênh 2 + DMA1 kênh 7) | DIN của bóng 1, **nối thẳng**, không đệm | ✅ 22/12: nháy đúng đỏ, xanh lá, xanh dương |
 | 5V | Nguồn cho bóng WS2812B | Chân 5V phía IN của bóng 1 | ✅ (chỉ có điện khi Blue Pill cắm micro-USB) |
 | 3.3 | Nguồn cho cảm biến IR | VCC của cả 6 IR | ✅ |
-| PB10 | USART3 TX, nhật ký gỡ lỗi (tùy chọn) | RX của mạch USB-UART | ➖ |
-| SWD (`DIO`, `CLK`, `GND`, `3.3`) | Nạp và gỡ lỗi | ST-Link V2 cùng tên chân | ⚠️ ST-Link đang cho mượn |
+| PB10 / PB11 | Bản thường: `PB10` = nhật ký gỡ lỗi. Bản `node_a_u3`: **bus** (`PB10` TX open-drain → GPIO16, `PB11` RX ← GPIO17), nhật ký chuyển ra `PA9` | ✅ Khu A (27/12) |
+| SWD (`DIO`, `CLK`, `GND`, `3.3`) | Nạp và gỡ lỗi | ST-Link V2 cùng tên chân | ✅ |
 | GND (`G`) | Đất chung | GND của ESP32, cảm biến, bóng | ✅ |
 
 ### 4.2. Hai cách nối bus
@@ -153,8 +157,9 @@ Trên Blue Pill, chân in là `A0`, `B7`, `G`, `3.3`, `5V`; trong tài liệu vi
 | GPIO16 (RX) | A9 (TX) |
 | GND | G |
 
-- Chỉ dùng khi thử **1 nút**, dây ngắn dưới 1 m.
-- Muốn treo 2 nút trên cùng dây thì phải nạp bản `BUS_TX_OPEN_DRAIN=1` (xem `platformio.ini`).
+- Dây ngắn dưới 1 m. 1 nút: bản `node_a`/`node_b` thường.
+- **2 nút chung dây (đang dùng 27/12):** nạp `node_a_u3` + `node_b_od` (TX open-drain), nối như sơ đồ mục 0.2. Không được nối chung TX của 2 nút khi còn bản thường (đẩy kéo), 2 chân sẽ chập nhau.
+- **Không đặt 1 mô-đun MAX485 ở giữa.** MAX485 đổi UART sang vi sai A/B, cần 1 con ở **mỗi đầu**. Một con đặt phía nút thì DE/RE nối `A8` luôn ở mức thấp (đang nghe), bộ phát tắt, tín hiệu vào DI bị bỏ; RO chỉ phản ánh A/B mà không ai lái. Đo 27/12: qua mô-đun thì chân nhận của nút toàn 1, nối thẳng thì thấy tín hiệu.
 
 **Cách 2, RS-485 (thiết kế, dùng khi bảo vệ):** mỗi bo cần **1 mô-đun**. Cấu hình 1 ESP32 + 2 nút cần **3 mô-đun**, hiện mới có 1.
 

@@ -916,7 +916,7 @@ Hệ thống pha trộn linh kiện chạy ở mức nguồn **5 V** (MAX485, WS
    - Chọn độ rộng xung mức cao cho Bit `0` và Bit `1` nằm trong miền giao thoa của cả **WS2812B** lẫn biến thể **WS2818** ($T_{0H} \in [0,22;\, 0,38]\ \mu\text{s}$, $T_{1H} \in [0,58;\, 1,00]\ \mu\text{s}$ — khắc phục hiện tượng xung $0,40\ \mu\text{s}$ làm chip WS2818 hiểu nhầm bit `0` thành bit `1` gây sáng trắng toàn dải):
      $$\text{CCR}_{\text{bit 0}} = 20 \text{ nhịp} \implies T_{0H} = \frac{20}{72\text{ MHz}} \approx 0,278\ \mu\text{s}$$
      $$\text{CCR}_{\text{bit 1}} = 54 \text{ nhịp} \implies T_{1H} = \frac{54}{72\text{ MHz}} = 0,750\ \mu\text{s}$$
-   - Khoảng lặng chốt khung (`RESET` mức thấp): đặt `WS2812_RESET_US = 300 µs` ($\ge 280\ \mu\text{s}$ của WS2812B đời mới). Mỗi lần `TIM4` tràn (`UDE`), `DMA1_Channel7` tự động chép giá trị độ rộng bit kế tiếp từ mảng SRAM (`WS2812_NLED × 24 bit`, firmware hiện cấp sẵn cho tối đa 8 bóng = 192 phần tử, + phần tử `0` khóa đuôi) vào thanh ghi `TIM4->CCRx`, đảm bảo **0% sai lệch định thời (jitter)** ngay cả khi CPU đang xử lý ngắt nhận khung UART RS-485.
+   - Khoảng lặng chốt khung (`RESET` mức thấp): đặt `WS2812_RESET_US = 300 µs` ($\ge 280\ \mu\text{s}$ của WS2812B đời mới). Mỗi lần `TIM4` tràn (`UDE`), `DMA1_Channel7` tự động chép giá trị độ rộng bit kế tiếp từ mảng SRAM (`WS2812_NLED × 24 bit`, firmware cấp cho 3 bóng/nút = 72 phần tử, + phần tử `0` khóa đuôi) vào thanh ghi `TIM4->CCRx`, đảm bảo **0% sai lệch định thời (jitter)** ngay cả khi CPU đang xử lý ngắt nhận khung UART RS-485.
 
 2. **Tính toán xung `LEDC PWM` trên ESP32 điều khiển 2 động cơ Servo SG90:**
    - Cấu hình ngoại vi `LEDC` ở tần số $f_{\text{servo}} = 50\text{ Hz}$ (chu kỳ $T = 20.000\ \mu\text{s}$), độ phân giải **16-bit** ($2^{16} = 65.536$ mức).

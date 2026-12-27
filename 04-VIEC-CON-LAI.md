@@ -2,7 +2,7 @@
 
 Tài liệu tổng hợp danh sách việc phần cứng còn lại để các thành viên trong nhóm kéo Git về làm tiếp, kèm bảng phân công trình bày, đối chiếu tiêu chí đánh giá và câu hỏi phản biện.
 
-## 1. Checklist phần cứng & tích hợp (cập nhật 26/12/2026)
+## 1. Checklist phần cứng & tích hợp (cập nhật 27/12/2026)
 
 Bảng chân và tình trạng từng dây nối: `03-PHAN-CUNG.md` mục 0, 3, 4.
 
@@ -17,18 +17,16 @@ Bảng chân và tình trạng từng dây nối: `03-PHAN-CUNG.md` mục 0, 3, 
 8. [x] 22/12: chạy trọn vòng **cảm biến IR ô 1 (`PA0/PA1`, 3,3 V) → STM32 → ESP32 → lệnh đèn → bóng WS2812B** trên bo Khu A; ESP32 hạ chu kỳ hỏi xuống 100 ms (`BUS_PERIOD_MS`).
 9. [x] 21/12: 2 servo SG90 (`GPIO18/19`) chạy bằng **nguồn DC riêng** (GND chung với ESP32), không reset; đóng 667 µs, mở 1667 µs.
 10. [x] 23/12: OLED SSD1306 0,96" trên `GPIO21/22` nhận ở `0x3C`, lệnh thử `4` chạy đủ.
+11. [x] 27/12: Khu A đủ 6 IR (`PA0–PA5`) + 3 bóng (1 bóng/ô), cả 3 ô ra đúng trống/có xe/đỗ lệch.
+12. [x] 27/12: **2 nút chạy chung bus** nối thẳng UART, TX open-drain (`node_a_u3` bus `B10/B11`, `node_b_od` bus `A9/A10`): cả 2 ONLINE, không lỗi, vòng hỏi ~4 ms. Lệnh `5` của ESP32 để kiểm dây bus.
 
 ### Việc cần làm tiếp (cho thành viên nhận bàn giao)
-1. [ ] **Khi có lại ST-Link (đang cho mượn):**
-   - Nạp `node_a` cho bo Khu A trên bàn. Bo này hiện chạy firmware `node_b` (địa chỉ 2), nên log ESP32 hiện cảm biến của nó ở ô 4–6.
-   - Đổi bảng đèn sang **3 bóng/nút, 1 bóng/ô** (`WS2812_NLED`, `SLOT_LED` trong `firmware/src/bluepill_node/`). Firmware hiện vẫn chia theo thanh 8 bóng: bóng 2 lặp lại ô 1, bóng 3 tắt.
-2. [ ] **Đấu bus RS-485 chạy song song cả 2 nút cùng lúc:**
-   - Mới có **1 mô-đun MAX485**, cần 3: 1 mô-đun 3,3 V cho ESP32 (`GPIO17`→DI, `GPIO16`←RO, `GPIO4`→DE+RE) và 1 `MAX485` cho mỗi nút (`PA9`→DI, `PA10`←RO, `PA8`→DE+RE), nối chung `GND`, 2 trở `120 Ω` ở 2 đầu mút bus.
-   - *Mẹo thử tạm khi chưa đủ mô-đun:* đặt `-DBUS_TX_OPEN_DRAIN=1` trong `firmware/platformio.ini` để cấu hình `PA9` dạng open-drain, treo 2 nút trên cùng dây UART.
-3. [ ] **Đấu nốt cảm biến IR ô 2, ô 3 (`PA2–PA5`):**
-   - **BẮT BUỘC cấp nguồn 3,3 V** cho module IR (các chân `PA0–PA7` của STM32F103 không chịu được 5 V).
-   - Vặn biến trở nhận xe ở ~7 cm. Nhóm có khoảng 14–16 module IR (cần 12 ô + 2 cổng).
-4. [ ] **Đấu nốt bóng WS2812B 2 và 3** nối tiếp `DOUT → DIN` sau bóng 1 (5V, GND đi thẳng qua). Khi lắp đủ bóng, lấy 5 V từ **nguồn DC riêng** thay vì chân 5V của Blue Pill, kèm tụ `1000 µF`.
+1. [ ] **Khu B: chỉnh/thay IR ô 1.** `PA0` không bao giờ thấy, `PA1` luôn thấy (đọc qua ST-Link 27/12), nên ô 1 kẹt đỗ lệch. Kiểm đèn báo trên mạch IR, vặn biến trở, hoặc thay; sau đó che thử đủ 3 ô Khu B.
+2. [ ] **Bus RS-485 thật (khi bảo vệ cần dây dài):**
+   - Mới có **1 mô-đun MAX485**, cần 3: 1 mô-đun 3,3 V cho ESP32 (`GPIO17`→DI, `GPIO16`←RO, `GPIO4`→DE+RE) và 1 `MAX485` cho mỗi nút (DI/RO vào chân bus của nút, `PA8`→DE+RE), nối chung `GND`, 2 trở `120 Ω` ở 2 đầu mút bus.
+   - **Không đặt 1 mô-đun ở giữa** (đã thử 27/12: chặn tín hiệu). Khi lắp RS-485 thì nạp lại bản thường (`node_a`/`node_b`, TX đẩy kéo); Khu A nếu vẫn dùng `B10/B11` thì cần thêm bản `node_a_u3` không open-drain.
+3. [ ] **Chỉnh cảm biến khi lên mô hình:** IR cấp **3,3 V** (chân `PA0–PA7` không chịu 5 V), vặn biến trở nhận xe ở ~7 cm. Nhóm có khoảng 14–16 module IR (cần 12 ô + 2 cổng).
+4. [ ] **Nguồn bóng khi lắp đủ 6 bóng:** lấy 5 V từ **nguồn DC riêng** thay vì chân 5V của Blue Pill, kèm tụ `1000 µF`, GND chung.
 5. [ ] **Đấu nốt ngoại vi phía bộ trung tâm ESP32:**
    - Cảm biến khoảng cách `VL53L0X` (`0x29`) chung I2C với OLED trên `GPIO21` (SDA) / `GPIO22` (SCL).
    - 2 cảm biến IR cổng vào/ra (`GPIO23`, `GPIO25`), cấp 3,3 V, nối thẳng không cần chia áp.
@@ -40,7 +38,7 @@ Bảng chân và tình trạng từng dây nối: `03-PHAN-CUNG.md` mục 0, 3, 
    - Lắp toàn bộ lên sàn mô hình 6 ô (tỉ lệ 1:64, xe Hot Wheels) và đo kiểm thực nghiệm.
 8. [ ] **Quản trị kho Git & hồ sơ nhóm:**
    - Đảm bảo đã mời đủ 3 thành viên (Hy, Lâm, Hiệp) vào **Settings → Collaborators** trên GitHub để mỗi bạn tự `git pull` / `git push` phần việc của mình.
-   - Giữ nhãn dán **A** và **B** trên 2 bo STM32 128 KB (chip clone có UID = 0 nên không phân biệt được qua UID; nếu lẫn thì đọc byte đầu biến `g_node` qua ST-Link: `01` = A, `02` = B).
+   - Giữ nhãn dán **A** và **B** trên 2 bo STM32 128 KB (chip clone có UID = 0 nên không phân biệt được qua UID; nếu lẫn thì đọc byte đầu biến `g_node` qua ST-Link: `01` = A, `02` = B). Bo A chạy bus trên `B10/B11`, bo B trên `A9/A10`.
 
 ---
 

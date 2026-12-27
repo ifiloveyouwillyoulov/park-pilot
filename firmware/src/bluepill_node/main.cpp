@@ -45,7 +45,16 @@ static const uint32_t SENSOR_PIN[SLOT_PER_NODE][2] = {
     { PA0, PA1 }, { PA2, PA3 }, { PA4, PA5 }
 };
 
-static HardwareSerial DebugSerial(PB11, PB10);
+#ifndef BUS_ON_USART3
+#define BUS_ON_USART3 0          /* 1: bus sang USART3 PB10 TX / PB11 RX (bo hỏng chân PA10) */
+#endif
+#if BUS_ON_USART3
+static HardwareSerial BusSerial(PB11, PB10);   /* bus  : USART3 */
+#define DebugSerial Serial1                    /* nhật ký: USART1 TX ra PA9 */
+#else
+static HardwareSerial DebugSerial(PB11, PB10); /* nhật ký: USART3 TX ra PB10 */
+#define BusSerial Serial1                      /* bus  : USART1 PA9/PA10 */
+#endif
 static node_t g_node;
 
 /* Lệnh thử đèn, ghi qua SWD (openocd "mwb <địa chỉ g_ws_cmd> <lệnh>"):
@@ -67,10 +76,9 @@ static uint8_t read_sensor(uint32_t pin)
     return (uint8_t)(SENSOR_ACTIVE_LOW ? (v == LOW) : (v == HIGH));
 }
 
-/* Bảng cũ cho thanh 8 bóng: mỗi ô 2 bóng, bóng 2 và 5 tắt làm vạch ngăn.
- * Lắp thật dùng 3 bóng rời/nút: đổi thành { {0,0}, {1,1}, {2,2} } và WS2812_NLED 3
- * khi nạp lại (chỉ số bóng tính từ đầu vào DIN). */
-static const uint8_t SLOT_LED[SLOT_PER_NODE][2] = { { 0, 1 }, { 3, 4 }, { 6, 7 } };
+/* 3 bóng rời/nút, 1 bóng/ô: bóng 0 (gần PB7 nhất) = ô 1, bóng 1 = ô 2, bóng 2 = ô 3.
+ * (Bảng cũ cho thanh 8 bóng là { {0,1}, {3,4}, {6,7} }.) */
+static const uint8_t SLOT_LED[SLOT_PER_NODE][2] = { { 0, 0 }, { 1, 1 }, { 2, 2 } };
 
 /* Màu {R, G, B}, theo thứ tự enum led_t. Để độ sáng thấp (~15 %): 8 bóng sáng hết
  * cũng chỉ ~70 mA, cấp từ cổng USB được, và đủ thấy trên mô hình. */
@@ -157,8 +165,8 @@ static void led_test(uint8_t cmd)
 static void bus_reply(const uint8_t *tx, uint16_t len)
 {
     digitalWrite(PIN_DE, HIGH);
-    (void)Serial1.write(tx, len);
-    Serial1.flush();                 /* chờ byte cuối ra khỏi thanh ghi dịch */
+    (void)BusSerial.write(tx, len);
+    BusSerial.flush();                 /* chờ byte cuối ra khỏi thanh ghi dịch */
     digitalWrite(PIN_DE, LOW);
 }
 
@@ -166,8 +174,8 @@ static void bus_reply(const uint8_t *tx, uint16_t len)
 static void bus_poll(uint32_t now)
 {
     if ((rx_len > 0U) && ((now - rx_last) > FRAME_GAP_MS)) { rx_len = 0U; }
-    while (Serial1.available() > 0) {
-        const uint8_t b = (uint8_t)Serial1.read();
+    while (BusSerial.available() > 0) {
+        const uint8_t b = (uint8_t)BusSerial.read();
         rx_last = now;
         if ((rx_len == 0U) && (b != SPG_SOF0)) { continue; }
         if ((rx_len == 1U) && (b != SPG_SOF1)) { rx_len = 0U; continue; }
@@ -201,12 +209,16 @@ void setup()
         pinMode(SENSOR_PIN[k][1], INPUT_PULLUP);
     }
 
-    Serial1.begin(BUS_BAUD);         /* USART1 trên PA9/PA10 */
+    BusSerial.begin(BUS_BAUD);       /* USART1 PA9/PA10, hoặc USART3 PB10/PB11 */
 #if BUS_TX_OPEN_DRAIN
-    /* Thử bus không có MAX3485: nhiều nút chung 1 dây về RX của ESP32. PA9 để
+    /* Thử bus không có MAX3485: nhiều nút chung 1 dây về RX của ESP32. Chân TX để
      * AF open-drain (CNF=11, MODE=01) thì nút rảnh thả dây, không đè nút đang
      * trả lời; ESP32 kéo lên. Bỏ cờ này khi lắp MAX3485 (DI cần mức đẩy kéo). */
-    GPIOA->CRH = (GPIOA->CRH & ~(0xFUL << 4)) | (0xDUL << 4);
+#if BUS_ON_USART3
+    GPIOB->CRH = (GPIOB->CRH & ~(0xFUL << 8)) | (0xDUL << 8);   /* PB10 */
+#else
+    GPIOA->CRH = (GPIOA->CRH & ~(0xFUL << 4)) | (0xDUL << 4);   /* PA9  */
+#endif
 #endif
     ws2812_begin();
     /* Tự kiểm tra đèn: đỏ → xanh lá → xanh dương, mỗi màu 1 giây. Nhìn là biết

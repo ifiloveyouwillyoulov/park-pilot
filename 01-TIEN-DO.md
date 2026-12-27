@@ -18,11 +18,23 @@ Ghi theo ngày, mới nhất ở trên.
 | Slide (`.pptx`) | Xong (47 trang, chuẩn HUST, theo Quy trình 9 bước) | Đủ toàn bộ 41 bảng của báo cáo, 51 link bấm trực tiếp, đồng bộ bóng `WS2812B` rời `PB7` & thực nghiệm 22–26/12 (commit 27/12) |
 | Bản Slide Canva (`.pptx` / `.pdf`) | Xong (đồng bộ bản 6 ô) | Đã xuất `Slide-ParkPilot-Nhom17-Canva.pptx` & `.pdf`, đồng thời dọn bỏ 2 tệp PDF cũ từ 14/12 |
 | Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun MISRA-C + bus RS-485 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường (bộ mặc định đạt tối ưu) |
-| Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch cả 3 bản | `esp32_master` + `node_a`/`node_b` (STM32F `PA0–PA5`), dùng chung mã lõi `sim/`; driver WS2812 TIM4 + DMA, **từ 22/12 ra chân `PB7`** (`WS2812_TIM_CH=2`); ESP32 hỏi bus mỗi 100 ms; lệnh thử servo `1/2/3`, OLED `4`. Còn: đổi bảng đèn sang 3 bóng/nút |
-| Nạp thử phần cứng | Xong nạp 3 bo; chạy trọn vòng 1 ô | Đã nạp cả 3 bo (21/12). Bus ESP32 ↔ 1 nút nối thẳng UART (~22,5 ms). 22/12: cảm biến IR ô 1 → STM32 → ESP32 → bóng WS2812B đổi màu đúng. Servo (nguồn DC riêng) và OLED `0x3C` đã thử. **Bo Khu A trên bàn đang chạy firmware `node_b` (địa chỉ 2), cần nạp lại `node_a` khi có ST-Link** |
+| Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch cả 3 bản | `esp32_master` + `node_a`/`node_b` (STM32F `PA0–PA5`), dùng chung mã lõi `sim/`; driver WS2812 TIM4 + DMA, **từ 22/12 ra chân `PB7`** (`WS2812_TIM_CH=2`); ESP32 hỏi bus mỗi 100 ms; lệnh thử servo `1/2/3`, OLED `4`, dây bus `5`; bảng đèn 3 bóng/nút; bản bàn thử 2 nút `node_a_u3`/`node_b_od` (27/12) |
+| Nạp thử phần cứng | Xong nạp 3 bo; chạy trọn vòng 1 ô | Đã nạp cả 3 bo (21/12). Bus ESP32 ↔ 1 nút nối thẳng UART (~22,5 ms). 22/12: cảm biến IR ô 1 → STM32 → ESP32 → bóng WS2812B đổi màu đúng. Servo (nguồn DC riêng) và OLED `0x3C` đã thử. **27/12: 2 nút chạy chung bus nối thẳng UART (TX open-drain), cả 2 ONLINE, không lỗi, vòng hỏi ~4 ms; Khu A đủ 3 ô** |
 | Kho Git | Đã đồng bộ lên `main` (21/12) | https://github.com/ifiloveyouwillyoulov/park-pilot — đã gộp nhánh `hardware-bringup` vào `main` và đẩy đầy đủ `firmware/`, `sim/` 6 ô, README & tiến độ (lưu ý mời đủ Collaborator cho cả nhóm) |
-| Đặt hàng linh kiện | Đã có phần lớn | ESP32, 3 Blue Pill (1 bo 64 KB lỗi `PA10`), ST-Link V2 (đang cho mượn), 1 MAX485, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED SSD1306, nguồn DC riêng. Còn thiếu: 2 mô-đun RS-485, VL53L0X, LED mũi tên/dẫn dừng. Chi tiết: `03-PHAN-CUNG.md` mục 0.1 |
-| Lắp ráp mô hình | Đang lắp Khu A trên bàn | IR ô 2–3 (`PA2–PA5`) và bóng 2–3 đang lắp; chưa dựng sàn 1:64 |
+| Đặt hàng linh kiện | Đã có phần lớn | ESP32, 3 Blue Pill (1 bo 64 KB lỗi `PA10`), ST-Link V2, 1 MAX485, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED SSD1306, nguồn DC riêng. Còn thiếu: 2 mô-đun RS-485, VL53L0X, LED mũi tên/dẫn dừng. Chi tiết: `03-PHAN-CUNG.md` mục 0.1 |
+| Lắp ráp mô hình | Khu A xong trên bàn, Khu B đang chỉnh | Khu A đủ 6 IR + 3 bóng (27/12); Khu B lỗi IR ô 1; chưa dựng sàn 1:64 |
+
+## 27/12/2026 (đủ 3 ô Khu A, 2 nút chung bus)
+
+Sơ đồ dây và cách phân biệt 2 bo: `03-PHAN-CUNG.md` mục 0.2.
+
+- **Có lại ST-Link.** Nạp bảng đèn 3 bóng/nút (`WS2812_NLED 3`, 1 bóng/ô). Khu A che từng ô ra đủ trống (`F`) / có xe (`B`) / đỗ lệch (`M`), bóng của từng ô đổi màu theo.
+- **Bo đầu tiên trên bàn: IR ô 1 lỗi.** Đọc thanh ghi `GPIOA_IDR` qua ST-Link 40 lần: `PA0` không bao giờ thấy, `PA1` luôn thấy → ô 1 kẹt đỗ lệch (vàng `R40 G24` trông gần đỏ). Code không sai. Bo này giờ làm **Khu B**, cảm biến ô 1 cần chỉnh/thay.
+- **Đổi sang bo 128 KB còn lại cho Khu A: ESP32 báo OFFLINE.** Kiểm qua ST-Link: USART1 cấu hình đúng (115200, bật thu/ngắt), nhưng bộ đệm nhận trống, chân nhận không bao giờ xuống 0. Đã thử chuyển bus sang USART3 (`B10/B11`), vẫn không có gì.
+- **Thêm lệnh `5` cho ESP32:** lái tay `GPIO17` lên/xuống 1 Hz trong 20 s để đo phía nút. Qua mô-đun MAX485: chân nhận của nút toàn 1. Cắm thẳng `GPIO17 → B11`: thấy 0/1 xen kẽ, nút **ONLINE** ngay. **Kết luận:** một mô-đun MAX485 đặt giữa đường chặn tín hiệu (cần 1 con mỗi đầu); STM32 và ESP32 đều tốt.
+- **2 nút chung bus nối thẳng UART:** thêm open-drain cho TX trên USART3; 2 bản build mới `node_a_u3` (địa chỉ 1, bus `B10/B11`) và `node_b_od` (địa chỉ 2, bus `A9/A10`). Kết quả: `nut 1 ONLINE | nut 2 ONLINE`, số lỗi bus đứng yên, vòng hỏi 2 nút ~4 ms (trước 40 ms do chờ nút vắng).
+- **Kiểm lại ESP32 + Khu A (cuối ngày):** ESP32 chạy ổn, heap đứng yên 344888. Khu A ONLINE, không gây lỗi bus, không reset trong lúc đo; lần reset gần nhất là POR (mất nguồn), khớp với hiện tượng 3 bóng thỉnh thoảng nháy đỏ/xanh lá/xanh dương (màn tự kiểm lúc khởi động) → nghi nguồn/cáp, không phải code. Khu B lúc đó OFFLINE (chưa cắm/hở dây), tạm gác.
+- **Mũi tên chỉ hướng lên OLED:** khi vừa chỉ định ô, nửa dưới màn hiện mũi tên lớn TRAI/THANG/PHAI + "vao o N" trong 15 s (`display.cpp`). Build OK, **chưa nạp thử**.
 
 ## 22–26/12/2026 (lắp phần cứng Khu A trên bàn thử)
 
@@ -36,7 +48,7 @@ Bảng chân và tình trạng từng dây: `03-PHAN-CUNG.md` mục 0, 3, 4.
 - **Độ trễ đèn:** ESP32 hạ chu kỳ hỏi bus 500 → 100 ms (`BUS_PERIOD_MS`). Phần trễ chính vẫn ở nút: lọc 3 mẫu × 500 ms + chờ ổn định 2 s (đỗ lệch 5 s).
 - **Servo:** 2 SG90 lấy điện từ **nguồn DC riêng** (GND chung với ESP32), không reset. Quy ước: tải nào lấy được từ nguồn DC thì lấy từ nguồn, không lấy từ chân 5V/3V3 của bo.
 - **23/12, OLED SSD1306 0,96"** (`GND VDD SCK SDA`) nối `3V3`, `GPIO22`, `GPIO21`: ESP32 nhận ở `0x3C`. Thêm lệnh Serial `4` thử riêng màn hình (sáng hết, chữ to, đảo màu, đếm 3-2-1), chạy đủ. Phần hiển thị do Trần Minh Hiệp (vai trò D) phụ trách.
-- **Đang lắp:** 4 IR ô 2–3 (`PA2–PA5`) và bóng 2–3. Firmware nút vẫn chia đèn theo thanh 8 bóng (bóng 2 lặp ô 1, bóng 3 tắt), cần nạp bản 3 bóng/nút.
+- **Đang lắp:** 4 IR ô 2–3 (`PA2–PA5`) và bóng 2–3. 27/12: code nút đã đổi sang 3 bóng/nút, 1 bóng/ô (`WS2812_NLED 3`); chờ ST-Link để nạp.
 
 ## 23–24/12/2026 (chuẩn hóa cấu trúc dự án & đồng bộ 2 bộ Slide theo Quy trình thiết kế 9 bước)
 
