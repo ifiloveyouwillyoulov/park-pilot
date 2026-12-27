@@ -28,7 +28,7 @@ Ký hiệu tình trạng dùng trong tài liệu:
 | Động cơ servo SG90 | 2 | 2 | Dây tín hiệu vào ESP32 `GPIO18` (cổng vào), `GPIO19` (cổng ra). **Đỏ/nâu lấy từ nguồn DC riêng, không lấy từ ESP32** | ✅ Đã thử 21/12 bằng nguồn DC riêng, không có lần reset nào |
 | Màn hình OLED 0,96" SSD1306 I2C (chân `GND VDD SCK SDA`) | 1 | 1 | ESP32 `GPIO21/22`, địa chỉ `0x3C` | ✅ Đã thử 23/12 (lệnh `4`), hiện đang tháo ra |
 | Cảm biến khoảng cách VL53L0X | ⏳ | 1 | ESP32 `GPIO21/22`, địa chỉ `0x29` | ⏳ Chưa cắm. ESP32 báo `KHONG THAY o 0x29` |
-| LED mũi tên (3) và LED dẫn dừng (3), kèm trở hạn dòng | ⏳ | 6 | ESP32 `GPIO26, 27, 32` và `33, 13, 14` | ⏳ Chưa lắp. Từ 27/12 mũi tên **cũng hiện trên OLED** (mũi tên lớn + số ô, 15 s), nên 3 LED mũi tên có thể không cần lắp |
+| LED mũi tên (3) và LED dẫn dừng (3), kèm trở hạn dòng | ⏳ | 6 | ESP32 `GPIO26, 27, 32` và `33, 13, 14` | ⏳ Chưa lắp. Từ 27/12 mũi tên **cũng hiện trên OLED** (mũi tên lớn + số ô, 15 s), nên 3 LED mũi tên có thể không cần lắp. OLED giờ hiện số chỗ còn lại + gợi ý TRAI (Khu A) / PHAI (Khu B) |
 | Đệm mức 74AHCT125 | 0 | 0 (bỏ) | — | ➖ Không cần: bóng 5 V chạy được khi nối thẳng `PB7` (mục 6.2) |
 | Nguồn DC riêng | 1 | 1 bộ 5 V – 3 A | Mục 5 | ✅ Đang cấp cho 2 servo |
 | Tụ 470 µF / 1000 µF / 100 nF | ⏳ | Mục 5 | Mục 5 | ⏳ |
@@ -56,6 +56,34 @@ Lưu ý:
 - **Khu A chạy bus trên USART3 (`B10` phát, `B11` nhận).** Lúc thử, `A10` của bo này không nhận được gì; nguyên nhân thật là đoạn đi qua mô-đun MAX485 (mục 4.2), chân `A10` chưa chắc hỏng. Giữ `B10/B11` cho bo này; muốn về `A9/A10` thì nạp `node_a`.
 - **Kiểm dây bus nhanh:** gõ `5` vào cổng Serial của ESP32 → `GPIO17` lên/xuống 1 Hz trong 20 s. Đọc chân RX của nút qua ST-Link (hoặc đo đồng hồ) phải thấy 0/1 xen kẽ; toàn 1 là dây hở.
 - **Phân biệt 2 bo:** chip clone UID = 0, dán nhãn A/B. Lẫn thì đọc byte `g_node` (`0x20000268`) qua ST-Link: `01` = A, `02` = B; hoặc đọc `GPIOB_CRH` (`0x40010C04`): chữ số `d` ở vị trí `PB10` là bo A.
+
+### 0.3. Sơ đồ cắm trọn bộ (chốt 27/12)
+
+**Nguồn:** ESP32 lấy điện từ USB máy tính. **Nguồn DC riêng 5 V** nuôi 2 servo và (nên) cả 6 bóng WS2812B. **Mọi GND nối chung:** ESP32, nguồn DC, 2 Blue Pill.
+
+| ESP32 | Nối tới | Ghi chú |
+|---|---|---|
+| D17 | `B11` (Khu A) + `A10` (Khu B) | Bus, ESP32 phát |
+| D16 | `B10` (Khu A) + `A9` (Khu B) | Bus, ESP32 nhận |
+| D21 | SDA của OLED + SDA của VL53L0X | I2C chung |
+| D22 | SCK của OLED + SCL của VL53L0X | I2C chung |
+| 3V3 | VDD OLED, VIN VL53L0X, VCC 2 IR cổng | |
+| D18 | Dây cam servo cổng vào | Đỏ → +5 V nguồn DC, nâu → GND |
+| D19 | Dây cam servo cổng ra | Đỏ → +5 V nguồn DC, nâu → GND |
+| D23 | OUT IR cổng vào | |
+| D25 | OUT IR cổng ra | |
+| D14 / D13 / D33 | Đèn giao thông Đỏ / Vàng / Xanh | Mô-đun 4 chân cắm thẳng; LED rời thì thêm 220–330 Ω |
+| D26 / D27 / D32 | (Không bắt buộc) 3 LED mũi tên | Mũi tên đã hiện trên OLED |
+| GND | GND mọi thứ | |
+
+| Blue Pill | Khu A (`node_a_u3`) | Khu B (`node_b_od`) |
+|---|---|---|
+| Bus phát | `B10` → D16 | `A9` → D16 |
+| Bus nhận | `B11` ← D17 | `A10` ← D17 |
+| IR ô 1 / 2 / 3 | `A0 A1` / `A2 A3` / `A4 A5`, VCC 3.3 | như Khu A |
+| Đèn | `B7` → DIN bóng 1 → bóng 2 → bóng 3 | như Khu A |
+| 5 V bóng | +5 V nguồn DC (hoặc chân 5V khi cắm micro-USB) | như Khu A |
+| GND | GND chung | GND chung |
 
 ## 1. Kiến trúc phần cứng (chốt 6 ô: 2 khu × 3 ô)
 
@@ -99,12 +127,12 @@ Các chân lấy theo `firmware/src/esp32_master/config.h`.
 | GPIO21 | I2C SDA | Chân SDA của OLED và VL53L0X | SDA của OLED | ✅ 23/12 (OLED `0x3C`) |
 | GPIO22 | I2C SCL | Chân SCK/SCL của OLED và VL53L0X | SCK của OLED | ✅ 23/12 |
 | 3V3 | Nguồn OLED, VL53L0X, 2 IR cổng | Chân VDD/VCC | VDD của OLED | ✅ 23/12 |
-| GPIO18 | Xung servo cổng vào (LEDC 50 Hz, đóng 667 µs, mở 1667 µs) | Dây tín hiệu (cam) SG90 số 1 | Đúng như thiết kế | ✅ 21/12 |
+| GPIO18 | Xung servo cổng vào (LEDC 50 Hz, nghỉ 667 µs, mở 1667 µs = 90°; cổng ra GPIO19 cũng vậy; 2 s sau về nghỉ; chỉnh riêng từng servo trong `config.h`) | Dây tín hiệu (cam) SG90 số 1 | Đúng như thiết kế | ✅ 21/12 |
 | GPIO19 | Xung servo cổng ra | Dây tín hiệu SG90 số 2 | Đúng như thiết kế | ✅ 21/12 |
 | GPIO23 | Vào, IR cổng vào | OUT của IR, VCC 3,3 V nên nối thẳng, không cần chia áp | — | ⏳ |
 | GPIO25 | Vào, IR cổng ra | OUT của IR, VCC 3,3 V | — | ⏳ |
 | GPIO26, GPIO27, GPIO32 | Đèn mũi tên Trái, Phải, Thẳng | LED + trở hạn dòng xuống GND | — | ⏳ Chân đang là giả định trong code |
-| GPIO33, GPIO13, GPIO14 | Đèn dẫn dừng kiểu đèn giao thông: Xanh = còn xa, tiến tiếp; Vàng = sắp tới, giảm tốc; Đỏ = đủ chỗ, dừng (theo VL53L0X) | LED + trở hạn dòng xuống GND | — | ⏳ Chân đang là giả định trong code |
+| GPIO33, GPIO13, GPIO14 | Đèn giao thông dẫn dừng Xanh, Vàng, Đỏ (theo VL53L0X): xanh > 4,2 cm tiến vào, vàng 2,2–4,2 cm giảm tốc, đỏ ≤ 2,2 cm dừng ngay | LED + trở hạn dòng xuống GND | — | ⏳ Chân đang là giả định trong code |
 | GPIO2 | Đèn nhịp tim trên bo, nháy 1 Hz | Có sẵn trên bo | — | — |
 | GND | Đất chung | Nối chung toàn hệ thống | Với GND của STM32, OLED và GND nguồn DC (servo) | ✅ |
 

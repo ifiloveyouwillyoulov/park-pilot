@@ -5,8 +5,9 @@
  *   0x3C / 0x3D  OLED SSD1306 128x64 (chế độ chữ U8x8)
  * Không thấy màn hình thì chỉ in ra cổng nối tiếp, phần còn lại vẫn chạy.
  * Khu mất liên lạc hiện "--" và không được cộng vào tổng chỗ trống (mục 2.1.3 b).
- * OLED: 15 s sau khi chỉ định ô, nửa dưới hiện mũi tên lớn TRAI/THANG/PHAI (cùng
- * lúc với 3 LED mũi tên GPIO26/27/32), hết giờ thì về 2 dòng dẫn dừng/lỗi bus.
+ * OLED: hàng trên là số chỗ còn lại (chữ to) và số trống từng khu; nửa dưới là
+ * mũi tên lớn gợi ý rẽ TRAI (Khu A) / PHAI (Khu B) theo ô hàm chi phí sẽ chọn,
+ * 15 s sau khi chỉ định ô thì đổi thành "vao o N" của xe vừa vào.
  */
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
@@ -117,7 +118,7 @@ static bool arrow_px(dir_t dir, uint8_t x, uint8_t y)
     return arrow_up_px(x, y);
 }
 
-static void draw_arrow(dir_t dir, uint8_t slot)
+static void draw_arrow(dir_t dir, const char *sub)
 {
     static const char *const NAME[3] = { "TRAI", "THANG", "PHAI" };
     for (uint8_t r = 4U; r < 8U; r++) { s_oled.clearLine(r); }
@@ -137,12 +138,10 @@ static void draw_arrow(dir_t dir, uint8_t slot)
         s_oled.drawTile(1U, (uint8_t)(4U + ty), 4U, tiles);
     }
     s_oled.draw2x2String(6U, 4U, NAME[dir]);
-    char b[12];
-    (void)snprintf(b, sizeof b, "vao o %u", (unsigned)(slot + 1U));
-    s_oled.drawString(6U, 7U, b);
+    s_oled.drawString(6U, 7U, sub);
 }
 
-/* Hướng đi tới ô theo nhánh, cùng quy ước với 3 LED mũi tên (config.h). */
+/* Hướng đi tới ô theo nhánh: nhánh 0 = Khu A, nhánh 1 = Khu B (config.h). */
 static dir_t slot_dir(uint8_t slot)
 {
     const uint8_t pin = (g_park.branch_of[slot] == 0U) ? (uint8_t)ARROW_BRANCH0
@@ -150,6 +149,95 @@ static dir_t slot_dir(uint8_t slot)
     if (pin == PIN_ARROW_LEFT)  { return DIR_LEFT; }
     if (pin == PIN_ARROW_RIGHT) { return DIR_RIGHT; }
     return DIR_STRAIGHT;
+}
+
+/* ---- OLED: mỗi hàng chữ (0..7) có bản nhớ, nội dung không đổi thì không ghi I2C ---- */
+static char s_row[8][18];
+
+static void oled_small(uint8_t row, const char *txt)
+{
+    char pad[18];
+    (void)snprintf(pad, sizeof pad, " %-16s", txt);  /* ký tự đầu ' ' = chữ thường */
+    if (strcmp(pad, s_row[row]) == 0) { return; }
+    memcpy(s_row[row], pad, sizeof pad);
+    s_oled.drawString(0U, row, &pad[1]);
+}
+
+static bool oled_big(uint8_t row, const char *txt)    /* chữ 2x2: chiếm hàng row, row+1; true nếu vừa vẽ lại */
+{
+    char pad[18];
+    (void)snprintf(pad, sizeof pad, "B%-8s", txt);   /* ký tự đầu 'B' = chữ to */
+    if (strcmp(pad, s_row[row]) == 0) { return false; }
+    memcpy(s_row[row], pad, sizeof pad);
+    s_row[row + 1U][0] = '\0';
+    s_oled.clearLine(row);
+    s_oled.clearLine((uint8_t)(row + 1U));
+    s_oled.draw2x2String(0U, row, &pad[1]);
+    return true;
+}
+
+static void oled_forget(void) { memset(s_row, 0, sizeof s_row); s_arrow_shown = 0xFFU; }
+
+static const weights_t W_DISP = { W1, W2, W3, W4 };
+
+/* Màn hình OLED 128x64:
+ *   hàng 0-1  CON n cho  (chữ to)  | HET CHO | LOI BUS
+ *   hàng 2    Khu A:x  B:y         ("--" = khu mất liên lạc)
+ *   hàng 3    "Goi y huong di:" hoặc "Moi vao o N:" (15 s sau khi chỉ định ô)
+ *   hàng 4-7  mũi tên lớn TRAI/PHAI + "khu A"/"vao o N"
+ * Gợi ý = ô hàm chi phí sẽ chọn cho xe kế tiếp (alloc_choose chỉ đọc, không giữ chỗ). */
+static void oled_update(uint8_t fa, uint8_t fb, unsigned total, bool recent, uint32_t now)
+{
+    (void)now;
+    char b[24];
+    const bool bus_dead = (fa == 0xFFU) && (fb == 0xFFU);
+
+    if (bus_dead)          { (void)oled_big(0U, "LOI BUS"); }
+    else if (total == 0U)  { (void)oled_big(0U, "HET CHO"); }
+    else {
+        (void)snprintf(b, sizeof b, "CON %u", total);
+        if (oled_big(0U, b)) { s_oled.drawString(11U, 1U, "cho"); }   /* cạnh chữ to */
+    }
+
+    char za[8], zb[8];
+    zone_txt(za, sizeof za, 'A', fa);
+    zone_txt(zb, sizeof zb, 'B', fb);
+    (void)snprintf(b, sizeof b, "Khu %s  %s", za, zb);
+    oled_small(2U, b);
+
+    uint8_t slot = NO_SLOT;
+    if (recent && (g_assign.slot != NO_SLOT)) {
+        slot = g_assign.slot;
+        (void)snprintf(b, sizeof b, "Moi vao o %u:", (unsigned)(slot + 1U));
+    } else if (!bus_dead) {
+        slot = alloc_choose(&g_park, &W_DISP, POLICY_PARKPILOT);
+        (void)snprintf(b, sizeof b, "Goi y huong di:");
+    } else {
+        b[0] = '\0';
+    }
+    oled_small(3U, (slot == NO_SLOT) ? "" : b);
+
+    if (slot != NO_SLOT) {
+        const dir_t   d   = slot_dir(slot);
+        const uint8_t key = (uint8_t)(((recent ? 1U : 0U) << 7) | ((uint8_t)d << 4) | slot);
+        if (key != s_arrow_shown) {
+            char sub[12];
+            if (recent) { (void)snprintf(sub, sizeof sub, "vao o %u", (unsigned)(slot + 1U)); }
+            else        { (void)snprintf(sub, sizeof sub, "khu %c", (slot < SLOT_PER_NODE) ? 'A' : 'B'); }
+            draw_arrow(d, sub);
+            s_arrow_shown = key;
+            for (uint8_t r = 4U; r < 8U; r++) { s_row[r][0] = '\0'; }
+        }
+    } else {
+        if (s_arrow_shown != 0xFFU) {
+            for (uint8_t r = 4U; r < 8U; r++) { s_oled.clearLine(r); s_row[r][0] = '\0'; }
+            s_arrow_shown = 0xFFU;
+        }
+        oled_small(4U, "");
+        oled_small(5U, bus_dead ? "  Kiem tra bus" : "  Bai da day");
+        oled_small(6U, bus_dead ? "" : "  Vui long cho");
+        oled_small(7U, "");
+    }
 }
 
 void display_update(uint32_t now)
@@ -160,17 +248,18 @@ void display_update(uint32_t now)
     const uint8_t fa = zone_free(0U);
     const uint8_t fb = zone_free(1U);
     const unsigned total = (unsigned)(((fa == 0xFFU) ? 0U : fa) + ((fb == 0xFFU) ? 0U : fb));
+    const bool recent = (g_assign.at_ms != 0U) && ((now - g_assign.at_ms) < ARROW_HOLD_MS);
 
-    char za[8], zb[8], l0[24], l1[24], l2[24], l3[24];
+    if (s_kind == DISP_OLED) { oled_update(fa, fb, total, recent, now); return; }
+
+    /* LCD 16x2 (dự phòng): 2 dòng chữ */
+    char za[8], zb[8], l0[24], l1[24];
     zone_txt(za, sizeof za, 'A', fa);
     zone_txt(zb, sizeof zb, 'B', fb);
     (void)snprintf(l0, sizeof l0, "Trong %s %s", za, zb);
-
-    const bool recent = (g_assign.at_ms != 0U) && ((now - g_assign.at_ms) < ARROW_HOLD_MS);
-    if (recent && (g_assign.slot == NO_SLOT)) {
-        (void)snprintf(l1, sizeof l1, "HET CHO  0");
-    } else if (recent) {
-        (void)snprintf(l1, sizeof l1, "Moi vao o %u", (unsigned)(g_assign.slot + 1U));
+    if (recent && (g_assign.slot != NO_SLOT)) {
+        (void)snprintf(l1, sizeof l1, "Vao o %u  %s", (unsigned)(g_assign.slot + 1U),
+                       (slot_dir(g_assign.slot) == DIR_LEFT) ? "<TRAI" : "PHAI>");
     } else if (total == 0U) {
         (void)snprintf(l1, sizeof l1, "HET CHO  0");
     } else {
@@ -178,28 +267,6 @@ void display_update(uint32_t now)
     }
     put_line(0U, l0);
     put_line(1U, l1);
-
-    if ((s_kind == DISP_OLED) && recent && (g_assign.slot != NO_SLOT)) {
-        /* 15 s sau khi chỉ định ô: nửa dưới OLED là mũi tên lớn thay 2 dòng dưới */
-        const uint8_t key = (uint8_t)((uint8_t)slot_dir(g_assign.slot) * 16U + g_assign.slot);
-        if (key != s_arrow_shown) {
-            draw_arrow(slot_dir(g_assign.slot), g_assign.slot);
-            s_arrow_shown = key;
-        }
-    } else if (s_kind == DISP_OLED) {        /* OLED có thêm 2 dòng */
-        if (s_arrow_shown != 0xFFU) {          /* vừa hết mũi tên: xoá, ép vẽ lại */
-            for (uint8_t r = 4U; r < 8U; r++) { s_oled.clearLine(r); }
-            s_shown[2][0] = '\0';
-            s_shown[3][0] = '\0';
-            s_arrow_shown = 0xFFU;
-        }
-        const uint16_t mm = guide_last_mm();
-        if (mm == 0U) { (void)snprintf(l2, sizeof l2, "Dan dung: --"); }
-        else          { (void)snprintf(l2, sizeof l2, "Dan dung:%4umm", (unsigned)mm); }
-        (void)snprintf(l3, sizeof l3, "Bus loi %lu", (unsigned long)g_master.err_frames);
-        put_line(2U, l2);
-        put_line(3U, l3);
-    }
 }
 
 /* Lệnh '4': thử riêng màn hình, không cần nút nào trên bus.
@@ -251,11 +318,11 @@ void display_test(void)
     for (uint8_t d = 0U; d < 3U; d++) {
         static const char *const DN[3] = { "trai", "thang", "phai" };
         Serial.printf("Thu OLED: mui ten %s\n", DN[d]);
-        draw_arrow((dir_t)d, (uint8_t)d);
+        draw_arrow((dir_t)d, "vao o 1");
         test_wait(1000U);
     }
     s_oled.clearDisplay();
     memset(s_shown, 0, sizeof s_shown);      /* ép vẽ lại màn hình thường */
-    s_arrow_shown = 0xFFU;
+    oled_forget();
     Serial.println("Thu OLED: xong");
 }

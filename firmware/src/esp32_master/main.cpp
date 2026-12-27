@@ -77,10 +77,11 @@ static void log_status(uint32_t now)
 static void help(void)
 {
     Serial.println("Lenh: i = gia xe vao, o = gia xe ra, s = trang thai, r = khoi dong lai, h = tro giup");
-    Serial.println("      1 / 2 = thu servo cong vao / cong ra (mo ngay, tu ha sau 1,5 s, bo qua chon o)");
+    Serial.println("      1 / 2 = thu servo cong vao / cong ra (quay 90 do, cho 2 s ve vi tri nghi, bo qua chon o)");
     Serial.println("      3 = quay ca 2 servo het dai 0 -> 180 do, 2 lan");
     Serial.println("      4 = thu man hinh OLED (sang het, chu to, nhay, dem 3-2-1, 3 mui ten)");
     Serial.println("      5 = thu day bus: GPIO17 len/xuong 1 Hz trong 20 s (do o phia nut)");
+    Serial.println("      6 = ep che do thu cong (IR mo thang servo); khong co nut nao tren bus thi tu chay kieu nay");
     Serial.println("Trang thai o: F trong, R giu cho, B co xe, M do lech, X mat lien lac");
 }
 
@@ -96,6 +97,7 @@ static void serial_commands(uint32_t now)
             case '3': Serial.println("> quay servo 0 -> 180 do"); gate_sweep_test(); break;
             case '4': Serial.println("> thu man hinh OLED"); display_test(); break;
             case '5': bus_pin_test(); break;
+            case '6': gate_bench_toggle(); break;
             case 's': log_status(now); break;
             case 'r': Serial.println("> khoi dong lai"); Serial.flush(); esp_restart(); break;
             case 'h': case '?': help(); break;

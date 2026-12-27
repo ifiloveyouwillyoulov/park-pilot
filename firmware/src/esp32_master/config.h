@@ -27,37 +27,49 @@
 #define PIN_SERVO_IN      18
 #define PIN_SERVO_OUT     19
 #define GATE_IR_ACTIVE_LOW   1    /* GIẢ ĐỊNH: mô-đun LM393 kéo OUT xuống khi thấy xe */
-/* SG90: ~11,1 µs/độ (500 µs = 0°, 2500 µs = 180°); tăng xung thì quay ngược chiều
- * kim đồng hồ (nhìn từ trên trục). 21/12: vị trí đóng dời 30° theo chiều kim đồng hồ
- * so với 1000 µs cũ (1000 − 30 × 11,1 ≈ 667), mở vẫn quay đúng 90° từ vị trí đóng.
- * Nếu servo quay ngược với ý muốn thì đổi thành 1333U / 2333U. */
-#define SERVO_CLOSED_US    667U   /* vị trí đóng (trạng thái ban đầu) */
-#define SERVO_OPEN_US     1667U   /* đóng + 90° */
+/* SG90: ~11,1 µs/độ (500 µs = 0°, 2500 µs = 180°); TĂNG xung = quay NGƯỢC chiều kim
+ * đồng hồ (nhìn từ trên trục), GIẢM xung = quay THEO chiều kim đồng hồ.
+ * 27/12: mỗi servo mở đúng 90° từ vị trí nghỉ (đóng), chiều ngược nhau:
+ *   cổng vào (GPIO18): nghỉ 667, mở 1667 µs (đã tráo sau khi thử trên bàn 27/12)
+ *   cổng ra  (GPIO19): ngược chiều kim đồng hồ  667 -> 1667 µs
+ * Muốn đổi chiều servo nào thì tráo 2 số CLOSED/OPEN của servo đó. */
+#define SERVO_IN_CLOSED_US    667U   /* 27/12: tráo lại theo thử thật (đóng/mở bị ngược) */
+#define SERVO_IN_OPEN_US     1667U
+#define SERVO_OUT_CLOSED_US   667U
+#define SERVO_OUT_OPEN_US    1667U
 #define SERVO_MIN_US       500U   /* 0 độ hết dải SG90, chỉ dùng cho lệnh thử '3' */
 #define SERVO_MAX_US      2500U   /* 180 độ hết dải SG90 */
 #define GATE_DEBOUNCE_MS   100U
-#define GATE_CLOSE_DELAY_MS 1500U /* xe đã qua hẳn bao lâu thì hạ thanh chắn */
+#define GATE_CLOSE_DELAY_MS 2000U /* mở xong (hoặc xe đã qua hẳn) 2 s thì hạ về vị trí nghỉ */
+#define GATE_RETRY_MS      2000U  /* hết chỗ mà xe vẫn chờ ở cổng: bao lâu thử lại */
 
 /* ---- mũi tên tại nút giao. GIẢ ĐỊNH: chân chưa có trong 03-PHAN-CUNG.md ---- */
 #define PIN_ARROW_LEFT    26
 #define PIN_ARROW_RIGHT   27
 #define PIN_ARROW_STRAIGHT 32
 #define ARROW_HOLD_MS     15000U  /* giữ mũi tên sau khi chỉ định ô */
-/* GIẢ ĐỊNH: nhánh 0 (lối gần cổng) rẽ trái, nhánh 1 (lối phía trong) đi thẳng.
- * Đổi theo mặt bằng thật. Hết chỗ hoặc không có xe thì tắt cả 3 mũi tên. */
+/* Nhánh 0 = Khu A rẽ TRÁI, nhánh 1 = Khu B rẽ PHẢI (06-QUY-TRINH-9-BUOC.md, đầu ra
+ * mũi tên). Đổi theo mặt bằng thật. Hết chỗ hoặc không có xe thì tắt cả 3 mũi tên.
+ * Từ 27/12 mũi tên hiện trên OLED, 3 LED này không bắt buộc lắp. */
 #define ARROW_BRANCH0     PIN_ARROW_LEFT
-#define ARROW_BRANCH1     PIN_ARROW_STRAIGHT
+#define ARROW_BRANCH1     PIN_ARROW_RIGHT
 
-/* ---- đèn dẫn dừng 3 vùng ở ô trình diễn. GIẢ ĐỊNH: chân chưa có trong tài liệu ---- */
+/* ---- đèn giao thông dẫn dừng ở ô trình diễn (VL53L0X) ---- */
 #define PIN_STOP_GREEN    33
-#define PIN_STOP_ORANGE   13
+#define PIN_STOP_YELLOW   13
 #define PIN_STOP_RED      14
-/* Ngưỡng thật 90 cm và 30 cm (mục 2.1.3), chia theo tỉ lệ tấm trình diễn.
- * GIẢ ĐỊNH tỉ lệ 1:10, chỉnh lại khi có tấm thật. */
-#define GUIDE_SLOW_MM       90U
-#define GUIDE_STOP_MM       30U
-#define GUIDE_DETECT_MM    300U   /* xa hơn mức này coi như chưa có xe, tắt đèn */
-#define GUIDE_PERIOD_MS     30U   /* Bảng 2.1 */
+/* 3 vùng 2 cm - 4 cm - 6,5 cm + chống nháy (ngưỡng nhóm chốt 27/12).
+ * d = số đo - OFFSET_MM (bù sai số vùng sát mặt của VL53L0X).
+ *   d <= ZONE_RED_MM      đỏ   : DỪNG NGAY (đỗ okay)
+ *   d <= ZONE_YELLOW_MM   vàng : sắp tới, GIẢM TỐC
+ *   d >  ZONE_YELLOW_MM   xanh : TIẾN VÀO (<= ZONE_GREEN_MM) / SẴN SÀNG (xa hơn) */
+#define OFFSET_MM           12U
+#define ZONE_RED_MM         22U   /* <= 2,2 cm */
+#define ZONE_YELLOW_MM      42U   /* 2,2 - 4,2 cm */
+#define ZONE_GREEN_MM       65U   /* 4,2 - 6,5 cm */
+#define HYST_MM              4U   /* phải vượt ngưỡng 4 mm mới đổi vùng */
+#define STABLE_COUNT_NEED    3U   /* 3 lần đo liên tiếp cùng vùng mới đổi màu */
+#define GUIDE_PERIOD_MS     30U   /* Bảng 2.1; 3 lần đo = ~90 ms */
 
 /* ---- đèn nhịp tim, watchdog, nhật ký ---- */
 #ifndef PIN_HEARTBEAT

@@ -35,6 +35,12 @@ Sơ đồ dây và cách phân biệt 2 bo: `03-PHAN-CUNG.md` mục 0.2.
 - **2 nút chung bus nối thẳng UART:** thêm open-drain cho TX trên USART3; 2 bản build mới `node_a_u3` (địa chỉ 1, bus `B10/B11`) và `node_b_od` (địa chỉ 2, bus `A9/A10`). Kết quả: `nut 1 ONLINE | nut 2 ONLINE`, số lỗi bus đứng yên, vòng hỏi 2 nút ~4 ms (trước 40 ms do chờ nút vắng).
 - **Kiểm lại ESP32 + Khu A (cuối ngày):** ESP32 chạy ổn, heap đứng yên 344888. Khu A ONLINE, không gây lỗi bus, không reset trong lúc đo; lần reset gần nhất là POR (mất nguồn), khớp với hiện tượng 3 bóng thỉnh thoảng nháy đỏ/xanh lá/xanh dương (màn tự kiểm lúc khởi động) → nghi nguồn/cáp, không phải code. Khu B lúc đó OFFLINE (chưa cắm/hở dây), tạm gác.
 - **Mũi tên chỉ hướng lên OLED:** khi vừa chỉ định ô, nửa dưới màn hiện mũi tên lớn TRAI/THANG/PHAI + "vao o N" trong 15 s (`display.cpp`). Build OK, **chưa nạp thử**.
+- **Chia việc màn hình / đèn (cuối ngày):** VL53L0X chỉ lái **đèn giao thông 3 màu** (ngưỡng nhóm chốt: bù −12 mm, đỏ ≤ 2,2 cm, vàng ≤ 4,2 cm, xanh > 4,2 cm; trễ 4 mm + 3 lần đo liên tiếp). **OLED** chỉ báo **số chỗ còn lại** và **gợi ý rẽ trái (Khu A) / phải (Khu B)** theo ô hàm chi phí sẽ chọn. Nhánh 1 đổi từ "thẳng" sang "phải" cho khớp thiết kế.
+- **Thử trên bàn (ESP32 chưa nối nút):** I2C thấy `0x29` (VL53L0X) + `0x3C` (OLED). Đèn giao thông chạy đủ 4 vùng (16 mm đỏ, 27–36 mm vàng, 63 mm xanh tiến vào, 81 mm xanh sẵn sàng), không nháy loạn. Dây đỏ/xanh của mô-đun đèn bị cắm đảo (đỏ phải vào D14, xanh D33). Lệnh `4` OLED chạy đủ. Servo quay không làm ESP32 reset.
+- **Servo đổi chiều riêng:** cổng vào quay 90° theo chiều kim đồng hồ (nghỉ 1667 → mở 667 µs), cổng ra 90° ngược chiều (667 → 1667 µs), 2 s sau về nghỉ (`GATE_CLOSE_DELAY_MS` 1500 → 2000). Servo cổng vào đổi vị trí nghỉ nên phải gắn lại cánh tay. Xe đứng chờ lúc hết chỗ: cứ 2 s thử chỉ định lại.
+- **IR cổng vào D23 + servo:** thêm lệnh `6` (chế độ thử cổng, bỏ qua chọn ô vì chưa có nút). Che IR → `THAY XE` → servo mở; bỏ tay → `het xe` → 2 s sau đóng; che lại trong 2 s thì vẫn giữ mở. Chạy đúng 3 lượt.
+- **Không có nút nào trên bus thì cổng vào tự mở thẳng theo IR** (barie thường), không cần gõ `6` sau mỗi lần khởi động. Có nút thì vẫn chọn ô, hết chỗ giữ đóng. Thử 3 lượt đúng.
+- **Servo cổng vào bị ngược đóng/mở** khi thử thật → tráo lại: nghỉ 667 µs, mở 1667 µs.
 
 ## 22–26/12/2026 (lắp phần cứng Khu A trên bàn thử)
 

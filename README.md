@@ -70,7 +70,7 @@ Bảng chân và tình trạng từng dây nối: **`03-PHAN-CUNG.md` mục 0, 3
 | Bus ESP32 ↔ 2 nút (nối thẳng UART, không mô-đun) | ✅ 27/12 | `GPIO17` → `B11` (A) + `A10` (B); `B10` (A) + `A9` (B) chung → `GPIO16`; `GND` chung. Cả 2 ONLINE, không lỗi, vòng hỏi ~4 ms. **Không đặt 1 mô-đun MAX485 ở giữa** (chặn tín hiệu) |
 | Cảm biến IR (`PA0–PA5`, cấp 3,3 V) | ✅ Khu A đủ 3 ô (27/12) | Che 2 cái: có xe (đỏ); che 1 cái: đỗ lệch (vàng); bỏ ra: trống (xanh). Có ~14–16 module IR (cần 12 ô + 2 cổng) |
 | Đèn WS2812B (bóng rời, `PB7`, TIM4 kênh 2 + DMA1 kênh 7) | ✅ 3 bóng/nút (27/12) | Nối thẳng `PB7`, không đệm 74AHCT125; 1 bóng/ô (bóng nối `PB7` = ô 1), đổi màu theo cảm biến |
-| 2 servo thanh chắn (ESP32 `GPIO18/19`) | ✅ Đã thử | Cấp từ **nguồn DC riêng** (GND chung với ESP32), không reset; đóng 667 µs, mở 1667 µs (90°) |
+| 2 servo thanh chắn (ESP32 `GPIO18/19`) | ✅ Đã thử | Cấp từ **nguồn DC riêng** (GND chung với ESP32), không reset; 27/12: mỗi servo nghỉ 667 µs, mở 1667 µs (90°), 2 s sau về vị trí nghỉ |
 | OLED SSD1306 0,96" (ESP32 `GPIO21/22`) | ✅ Đã thử 23/12 | Nhận ở `0x3C`, lệnh `4` chạy đủ các bước thử |
 | Bus 2 nút qua RS-485 | ⏳ Thiếu linh kiện | Mới có 1 mô-đun MAX485, cần 3 (1 ESP32 + 2 nút, mỗi đầu 1 con) |
 | VL53L0X, 2 IR cổng, đèn mũi tên & dẫn dừng | ⏳ Chưa lắp | **Lưu ý an toàn:** IR nối `PA0–PA5` của STM32 **bắt buộc cấp 3,3 V** (chỉ `PA8–PA15` chịu 5 V) |

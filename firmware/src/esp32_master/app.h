@@ -38,6 +38,7 @@ void gate_update(uint32_t now);
 void gate_sim_car(uint8_t exit_gate); /* lệnh 'i' / 'o' trên cổng nối tiếp */
 void gate_test(uint8_t exit_gate, uint32_t now); /* lệnh '1' / '2': mở thẳng servo để thử */
 void gate_sweep_test(void);                     /* lệnh '3': quay hết dải 0°–180° */
+void gate_bench_toggle(void);                   /* lệnh '6': IR mở thẳng servo, bỏ qua chọn ô */
 bool gate_in_open(void);
 bool gate_out_open(void);
 

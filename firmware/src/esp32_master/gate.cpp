@@ -12,6 +12,8 @@ typedef struct {
     uint8_t  pin_ir;
     uint8_t  pin_servo;
     uint8_t  ch;           /* kênh LEDC */
+    uint16_t closed_us;    /* vị trí nghỉ */
+    uint16_t open_us;      /* nghỉ ± 90° */
     bool     raw;
     bool     stable;       /* có xe, sau chống dội */
     uint32_t raw_ms;       /* lúc raw đổi lần cuối */
@@ -20,12 +22,13 @@ typedef struct {
     uint32_t sim_until;    /* xe giả lập bằng lệnh từ cổng nối tiếp */
 } gate_t;
 
-static gate_t s_in  = { PIN_GATE_IN_IR,  PIN_SERVO_IN,  0U, false, false, 0U, false, 0U, 0U };
-static gate_t s_out = { PIN_GATE_OUT_IR, PIN_SERVO_OUT, 1U, false, false, 0U, false, 0U, 0U };
+static gate_t s_in  = { PIN_GATE_IN_IR,  PIN_SERVO_IN,  0U, SERVO_IN_CLOSED_US,  SERVO_IN_OPEN_US,  false, false, 0U, false, 0U, 0U };
+static gate_t s_out = { PIN_GATE_OUT_IR, PIN_SERVO_OUT, 1U, SERVO_OUT_CLOSED_US, SERVO_OUT_OPEN_US, false, false, 0U, false, 0U, 0U };
 
 assign_t g_assign = { NO_SLOT, 0U, 0U, 0U };
 
 static const weights_t W = { W1, W2, W3, W4 };
+static bool s_bench = false;   /* lệnh '6': IR mở thẳng servo, bỏ qua chọn ô (thử khi chưa có nút) */
 
 /* SG90: chu kỳ 20 ms. LEDC 16 bit ở 50 Hz, một bước = 20000/65536 micro giây. */
 static void servo_write_us(uint8_t ch, uint32_t us)
@@ -37,7 +40,7 @@ static void gate_set(gate_t *g, bool open, uint32_t now)
 {
     g->open = open;
     g->clear_ms = now;
-    servo_write_us(g->ch, open ? SERVO_OPEN_US : SERVO_CLOSED_US);
+    servo_write_us(g->ch, open ? g->open_us : g->closed_us);
 }
 
 /* Trả về true đúng một lần khi xe vừa tới cảm biến. */
@@ -49,6 +52,8 @@ static bool gate_sense(gate_t *g, uint32_t now)
     if (raw != g->raw) { g->raw = raw; g->raw_ms = now; }
     if ((g->stable != g->raw) && ((now - g->raw_ms) >= GATE_DEBOUNCE_MS)) {
         g->stable = g->raw;
+        Serial.printf("[%s] IR GPIO%u: %s\n", (g == &s_out) ? "cong ra" : "cong vao",
+                      (unsigned)g->pin_ir, g->stable ? "THAY XE" : "het xe");
         return g->stable;
     }
     return false;
@@ -112,7 +117,18 @@ void gate_begin(void)
 
 void gate_update(uint32_t now)
 {
-    if (gate_sense(&s_in, now) && !s_in.open) { admit_car(now); }
+    /* Không nút nào trên bus (chưa cắm / mất bus) thì cổng vào chạy như barie thường:
+     * IR thấy xe là mở, không chọn ô. Lệnh '6' ép chế độ này cả khi có nút. */
+    const bool direct = s_bench || ((g_master.online[0] == 0U) && (g_master.online[1] == 0U));
+    if (gate_sense(&s_in, now) && !s_in.open) {
+        if (direct) { gate_set(&s_in, true, now); Serial.println("[cong vao] (khong chon o) mo thanh chan"); }
+        else        { admit_car(now); }
+    }
+    /* Xe đứng chờ ở cổng vào lúc hết chỗ: cứ 2 s thử chỉ định lại, có ô trống là mở. */
+    if (!direct && s_in.stable && !s_in.open && (g_assign.slot == NO_SLOT) &&
+        ((now - g_assign.at_ms) >= GATE_RETRY_MS)) {
+        admit_car(now);
+    }
     gate_auto_close(&s_in, now);
 
     if (gate_sense(&s_out, now) && !s_out.open) {
@@ -137,9 +153,11 @@ void gate_test(uint8_t exit_gate, uint32_t now)
 {
     gate_t *g = (exit_gate != 0U) ? &s_out : &s_in;
     gate_set(g, true, now);
-    Serial.printf("[thu servo] %s GPIO%u -> %u us (mo), tu ha sau %u ms\n",
+    Serial.printf("[thu servo] %s GPIO%u: %u -> %u us (90 do %s), ve %u us sau %u ms\n",
                   (exit_gate != 0U) ? "cong ra" : "cong vao", (unsigned)g->pin_servo,
-                  (unsigned)SERVO_OPEN_US, (unsigned)GATE_CLOSE_DELAY_MS);
+                  (unsigned)g->closed_us, (unsigned)g->open_us,
+                  (g->open_us < g->closed_us) ? "theo chieu kim dong ho" : "nguoc chieu kim dong ho",
+                  (unsigned)g->closed_us, (unsigned)GATE_CLOSE_DELAY_MS);
 }
 
 /* Lệnh '3': quay cả 2 servo hết dải 0° → 180° rồi về vị trí đóng, để xem servo
@@ -158,6 +176,13 @@ void gate_sweep_test(void)
     gate_set(&s_in, false, now);
     gate_set(&s_out, false, now);
     Serial.println("[thu servo] ve vi tri dong");
+}
+
+void gate_bench_toggle(void)
+{
+    s_bench = !s_bench;
+    Serial.printf("> che do thu cong: %s\n", s_bench ? "BAT (IR mo thang servo, bo qua chon o)"
+                                                    : "TAT (cong vao phai chon duoc o moi mo)");
 }
 
 bool gate_in_open(void)  { return s_in.open; }
