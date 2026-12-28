@@ -28,11 +28,11 @@ Ký hiệu tình trạng dùng trong tài liệu:
 | Động cơ servo SG90 | 2 | 2 | Dây tín hiệu vào ESP32 `GPIO18` (cổng vào), `GPIO19` (cổng ra). **Đỏ/nâu lấy từ nguồn DC riêng, không lấy từ ESP32** | ✅ Đã thử 21/12 bằng nguồn DC riêng, không có lần reset nào |
 | Màn hình OLED 0,96" SSD1306 I2C (chân `GND VDD SCK SDA`) | 1 | 1 | ESP32 `GPIO21/22`, địa chỉ `0x3C` | ✅ Đã thử 23/12 (lệnh `4`), hiện đang tháo ra |
 | Cảm biến khoảng cách VL53L0X | 1 | 1 | ESP32 `GPIO21/22`, địa chỉ `0x29` | ✅ Đã nhận `0x29` chung I2C với OLED; bù `-12 mm`, ngưỡng `22/42/65 mm`, trễ `4 mm` + `3 mẫu` (27/12) |
-| LED mũi tên (3) và LED dẫn dừng (3), kèm trở hạn dòng | ⏳ | 6 | ESP32 `GPIO26, 27, 32` và `33, 13, 14` | ⏳ Chưa lắp. Từ 27/12 mũi tên **cũng hiện trên OLED** (mũi tên lớn + số ô, 15 s), nên 3 LED mũi tên có thể không cần lắp. OLED giờ hiện số chỗ còn lại + gợi ý TRAI (Khu A) / PHAI (Khu B) |
+| LED mũi tên (3) và LED dẫn dừng (3), kèm trở hạn dòng | ⏳ | 6 | ESP32 `GPIO26, 27, 32` và `33, 13, 14` | ✅ Đèn dẫn dừng 3 màu (27/12). ⏳ LED mũi tên chưa lắp. Từ 27/12 mũi tên **cũng hiện trên OLED** (mũi tên lớn + số ô, 15 s), nên 3 LED mũi tên có thể không cần lắp. OLED giờ hiện số chỗ còn lại + gợi ý TRAI (Khu A) / PHAI (Khu B) |
 | Đệm mức 74AHCT125 | 0 | 0 (bỏ) | — | ➖ Không cần: bóng 5 V chạy được khi nối thẳng `PB7` (mục 6.2) |
 | Nguồn DC riêng | 1 | 1 bộ 5 V – 3 A | Mục 5 | ✅ Đang cấp cho 2 servo |
 | Tụ 470 µF / 1000 µF / 100 nF | ⏳ | Mục 5 | Mục 5 | ⏳ |
-| Điện trở 120 Ω, dây xoắn đôi | ⏳ | 2 trở, 1 đoạn dây | 2 đầu bus RS-485 | ⏳ Chỉ cần khi chạy RS-485 thật |
+| Điện trở 120 Ω, dây xoắn đôi | ⏳ | 2 trở, 1 đoạn dây | 2 đầu bus RS-485 | ➖ Không lắp trên mô hình 1:64, chỉ cần khi chạy RS-485 thật (Bước 8) |
 
 Đơn giá và tổng chi phí xem bảng BOM ở `06-QUY-TRINH-9-BUOC.md` mục 5.6.2.
 
@@ -87,7 +87,9 @@ Lưu ý:
 
 ## 1. Kiến trúc phần cứng (chốt 6 ô: 2 khu × 3 ô)
 
-Một bộ điều khiển trung tâm (ESP32), 2 nút cảm biến (STM32F103C8T6 Khu A và Khu B), nối chung trên **1 trục bus RS-485 nửa song công** (`A`, `B`, `GND`).
+Một bộ điều khiển trung tâm (ESP32), 2 nút cảm biến (STM32F103C8T6 Khu A và Khu B), nối chung trên **1 bus UART đa điểm Open-Drain 3,3 V nửa song công** (`GPIO17` phát, `GPIO16` nhận, `GND` chung; sơ đồ dây ở mục 0.2). Mô hình 1:64 không lắp MAX485 và trở 120 Ω.
+
+Sơ đồ dưới đây là phương án RS-485 vi sai, **chỉ dùng cho PCB Bước 8 khi kéo cáp dài**:
 
 ```
    STM32F Khu A (addr=1)            ESP32 (chủ bus)            STM32F Khu B (addr=2)
@@ -99,7 +101,7 @@ Một bộ điều khiển trung tâm (ESP32), 2 nút cảm biến (STM32F103C8T
   [120Ω]--+---------- bus RS-485 A/B xoắn đôi + GND chung -----------------+--[120Ω]
 ```
 
-Điện trở kết cuối **120 ôm** đặt ở **2 đầu xa nhất của bus** (tại MAX485 Khu A và MAX485 Khu B nếu ESP32 nằm giữa), **không đặt cái thứ 3 ở giữa**. Tất cả các nút nối chung điểm đất (`GND`) với bộ điều khiển. Thiếu 1 trong 2 điều kiện này thì triệu chứng là dữ liệu sai ngẫu nhiên chứ không mất hẳn tín hiệu, rất khó chẩn đoán.
+Khi lắp theo phương án này, điện trở kết cuối **120 ôm** đặt ở **2 đầu xa nhất của bus** (tại MAX485 Khu A và MAX485 Khu B nếu ESP32 nằm giữa), **không đặt cái thứ 3 ở giữa**. Tất cả các nút nối chung điểm đất (`GND`) với bộ điều khiển. Thiếu 1 trong 2 điều kiện này thì triệu chứng là dữ liệu sai ngẫu nhiên chứ không mất hẳn tín hiệu, rất khó chẩn đoán.
 
 ## 2. Danh sách linh kiện
 
@@ -129,10 +131,10 @@ Các chân lấy theo `firmware/src/esp32_master/config.h`.
 | 3V3 | Nguồn OLED, VL53L0X, 2 IR cổng | Chân VDD/VCC | VDD của OLED | ✅ 23/12 |
 | GPIO18 | Xung servo cổng vào (LEDC 50 Hz, nghỉ 667 µs, mở 1667 µs = 90°; cổng ra GPIO19 ngược lại: nghỉ 1667, mở 667 µs; 2 s sau về nghỉ) | Dây tín hiệu (cam) SG90 số 1 | Đúng như thiết kế | ✅ 21/12 |
 | GPIO19 | Xung servo cổng ra | Dây tín hiệu SG90 số 2 | Đúng như thiết kế | ✅ 21/12 |
-| GPIO23 | Vào, IR cổng vào | OUT của IR, VCC 3,3 V nên nối thẳng, không cần chia áp | — | ⏳ |
-| GPIO25 | Vào, IR cổng ra | OUT của IR, VCC 3,3 V | — | ⏳ |
+| GPIO23 | Vào, IR cổng vào | OUT của IR, VCC 3,3 V nên nối thẳng, không cần chia áp | — | ✅ 27–28/12 |
+| GPIO25 | Vào, IR cổng ra | OUT của IR, VCC 3,3 V | — | ✅ 27–28/12 |
 | GPIO26, GPIO27, GPIO32 | Đèn mũi tên Trái, Phải, Thẳng | LED + trở hạn dòng xuống GND | — | ⏳ Chân đang là giả định trong code |
-| GPIO33, GPIO13, GPIO14 | Đèn giao thông dẫn dừng Xanh, Vàng, Đỏ (theo VL53L0X): xanh > 4,2 cm tiến vào, vàng 2,2–4,2 cm giảm tốc, đỏ ≤ 2,2 cm dừng ngay | LED + trở hạn dòng xuống GND | — | ⏳ Chân đang là giả định trong code |
+| GPIO33, GPIO13, GPIO14 | Đèn giao thông dẫn dừng Xanh, Vàng, Đỏ (theo VL53L0X): xanh > 4,2 cm tiến vào, vàng 2,2–4,2 cm giảm tốc, đỏ ≤ 2,2 cm dừng ngay | LED + trở hạn dòng xuống GND | — | ✅ 27/12 |
 | GPIO2 | Đèn nhịp tim trên bo, nháy 1 Hz | Có sẵn trên bo | — | — |
 | GND | Đất chung | Nối chung toàn hệ thống | Với GND của STM32, OLED và GND nguồn DC (servo) | ✅ |
 
@@ -489,17 +491,17 @@ Mã ở mục 8.1 và 8.5 chưa kiểm được độc lập vì 8.1 cần thư 
 
 Lắp theo thứ tự này để mỗi bước đều kiểm được trước khi sang bước sau.
 
-| Bước | Việc | Tình trạng (26/12) |
+| Bước | Việc | Tình trạng (28/12) |
 |---|---|---|
 | 1 | Cấp nguồn cho từng bo riêng lẻ, đo điện áp tại chân nguồn mỗi bo, xác nhận 5 V và 3,3 V | ✅ |
 | 2 | Nạp chương trình cho cả 3 bo, xác nhận nạp được và chạy được | ✅ 21/12 |
 | 3 | Nối bus giữa ESP32 và 1 nút, chưa gắn cảm biến. Gửi khung hỏi, xác nhận khung trả lời đúng mã kiểm tra | ✅ Nối thẳng UART, khoảng 22,5 ms/vòng |
-| 4 | Nối nút thứ hai vào bus, đặt điện trở kết cuối ở 2 đầu, chạy vòng quét 2 nút | ⏳ Cần thêm 2 mô-đun RS-485 |
+| 4 | Nối nút thứ hai vào bus (UART Open-Drain, không cần trở kết cuối), chạy vòng quét 2 nút | ✅ 27/12, ~4 ms/vòng, 0 lỗi |
 | 5 | Gắn 1 cảm biến hồng ngoại, vặn biến trở tới khi phát hiện đúng ở khoảng 7 cm, ghi lại vị trí biến trở | ✅ Ô 1 (`PA0/PA1`). Chưa đo đúng 7 cm trên sàn |
-| 6 | Gắn nốt các cảm biến còn lại (12 cái cho 6 ô), vặn theo vị trí đã ghi, kiểm từng cái | 🔧 Khu A: `PA2–PA5` |
-| 7 | Gắn đèn: bóng WS2812B rời nối tiếp vào PB7 | ✅ Bóng 1. 🔧 Bóng 2, 3 (cần nạp lại code 3 bóng) |
+| 6 | Gắn nốt các cảm biến còn lại (12 cái cho 6 ô), vặn theo vị trí đã ghi, kiểm từng cái | ✅ Khu A đủ 6 IR (27/12). ⚠️ Khu B: IR ô 1 cần chỉnh/thay |
+| 7 | Gắn đèn: bóng WS2812B rời nối tiếp vào PB7 | ✅ Khu A đủ 3 bóng (27/12). 🔧 Khu B chưa thử đủ 3 bóng |
 | 8 | Gắn servo, kiểm trên đường nguồn tách riêng, quan sát điện áp đường 1 lúc servo khởi động | ✅ Servo chạy bằng nguồn DC riêng, ESP32 không reset. Chưa đo bằng đồng hồ |
-| 9 | Gắn VL53L0X và màn hình lên I2C, quét địa chỉ xác nhận thấy cả 2 thiết bị (VL53L0X mặc định 0x29) | ✅ OLED `0x3C`. ⏳ VL53L0X |
+| 9 | Gắn VL53L0X và màn hình lên I2C, quét địa chỉ xác nhận thấy cả 2 thiết bị (VL53L0X mặc định 0x29) | ✅ OLED `0x3C`, VL53L0X `0x29` (27/12) |
 | 10 | Chạy toàn hệ thống, đối chiếu trạng thái máy báo với quan sát trực tiếp 100 lượt | ⏳ |
 
 ## 10. Việc cần quyết khi có linh kiện trong tay

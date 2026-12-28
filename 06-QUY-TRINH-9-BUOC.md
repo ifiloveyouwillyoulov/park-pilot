@@ -17,7 +17,7 @@
 | **Bước 4** | **Thiết kế sơ đồ khối** | Thực hiện đầy đủ | Sơ đồ khối phần cứng phân tán trên **bus UART đa điểm Open-Drain `3,3 V`** (bỏ mạch trung gian `TTL–RS485`), kiến trúc 4 tầng / 7 mô-đun, dung lượng `.elf`, khung nhị phân `CRC-16/MODBUS`, API MQTT & FSM |
 | **Bước 5** | **Tính toán thiết kế & Chọn linh kiện** | Thực hiện đầy đủ | Tính toán hình học 1:64, nguồn `5 V–3 A` tách nhánh, thời gian quét bus `~4 ms` (`115.200 bps` Open-Drain), xử lý 3 giao diện điện áp `5 V/3,3 V`, định thời `TIM4+DMA` (`WS2812B`), `VL53L0X` chống nháy, Servo đối xứng & BOM **`880.000 đ`** |
 | **Bước 6** | **Đánh giá & Chọn phương án tối ưu** | Thực hiện đầy đủ | Bảng so sánh đa tiêu chí các phương án phần cứng/truyền thông/cảm biến đã xét (bao gồm lý do tối giản `TTL–RS485` trên mô hình `1:64`) và khảo sát vét cạn **1.771 bộ trọng số (`--sweep`)** |
-| **Bước 7** | **Chế tạo mẫu & Kiểm thử** | Thực hiện đầy đủ (Điểm dừng học phần) | Kiểm thử C99 MISRA-C (**29/29 PASS**), vét cạn lỗi CRC (**3.240/3.240**), chống nhiễu FSM (**1.000 lượt**), mô phỏng (**30 xe & 1.000 kịch bản**), chạy thật **3 bo MCU chung bus `~4 ms`** + đủ ngoại vi (`27–28/12`) & **bảng dự phòng sự cố** |
+| **Bước 7** | **Chế tạo mẫu & Kiểm thử** | Đang thực hiện (Điểm dừng học phần): còn Khu B ô 1 và đèn, MQTT, gắn sàn, 4 phép đo | Kiểm thử C99 MISRA-C (**29/29 PASS**), vét cạn lỗi CRC (**3.240/3.240**), chống nhiễu FSM (**1.000 lượt**), mô phỏng (**30 xe & 1.000 kịch bản**), chạy thật **3 bo MCU chung bus `~4 ms`** + đủ ngoại vi (`27–28/12`) & **bảng dự phòng sự cố** |
 | **Bước 8** | **Thương mại hóa sản phẩm** | Ngoài phạm vi học phần *(nêu định hướng)* | Lộ trình chuyển từ bộ kit mô hình lên PCB công nghiệp `12–24 V`, gắn transceiver vi sai `SN65HVD72DR` + TVS ESD/EMC cho cáp dài, vỏ `IP54/IP65` và tối ưu giá thành SMT |
 | **Bước 9** | **Bán hàng, Triển khai & Bảo trì** | Ngoài phạm vi học phần *(nêu định hướng)* | Định vị phân khúc B2B bãi đỗ quy mô vừa, gói giải pháp phần cứng + phần mềm giám sát, quy trình thi công bus RS-485 và bảo trì thay nóng theo cụm nút |
 
@@ -564,7 +564,7 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 |---|---|
 | **S — Specific (Cụ thể)** | Thiết kế, chế tạo phần mềm lõi chuẩn MISRA-C, firmware vi điều khiển và mô hình bãi đỗ thu nhỏ tỉ lệ **1:64 gồm 6 ô chia 2 khu (Khu A: 3 ô, Khu B: 3 ô)** sử dụng 1 trung tâm ESP32 nối bus RS-485 với 2 nút STM32 Blue Pill, thực hiện đủ 5 chức năng HLR-1 đến HLR-5 |
 | **M — Measurable (Đo được)** | Đánh giá bằng 6 thước đo định lượng: (1) Thời gian đáp ứng đèn `≤ 3 s`; (2) Tỉ lệ báo sai `< 1%`; (3) Phát hiện đỗ lệch `> 90%`; (4) Vượt qua `100%` bộ kiểm thử đơn vị & lỗi CRC 1–2 bit; (5) Giảm quãng đường trung bình so với đối chứng **G**; (6) Không sụt áp reset MCU khi 2 servo khởi động đồng thời |
-| **A — Achievable (Khả thi)** | Toàn bộ linh kiện phổ thông sẵn có trong nước với tổng ngân sách vật tư **< 1.200.000 VNĐ** (thực tế BOM **~974.000 VNĐ**); nhánh phần mềm có trình mô phỏng C99 trên máy tính chạy song song không phụ thuộc thời gian chờ giao linh kiện |
+| **A — Achievable (Khả thi)** | Toàn bộ linh kiện phổ thông sẵn có trong nước với tổng ngân sách vật tư **< 1.200.000 VNĐ** (thực tế BOM **880.000 VNĐ**); nhánh phần mềm có trình mô phỏng C99 trên máy tính chạy song song không phụ thuộc thời gian chờ giao linh kiện |
 | **R — Relevant (Phù hợp)** | Bám sát đề cương học phần *Hệ thống nhúng và thiết kế giao tiếp*: kết hợp lập trình nhúng nhiều vi điều khiển khác kiến trúc (Xtensa ESP32 + ARM Cortex-M3 STM32), thiết kế giao tiếp có dây công nghiệp (RS-485, I2C, PWM/DMA), giao tiếp không dây (Wi-Fi/MQTT) và áp dụng chuẩn mã an toàn **MISRA-C** |
 | **T — Time-bound (Có thời hạn)** | Hoàn thành toàn bộ từ khảo sát đến nghiệm thu trình diễn trong quỹ thời gian **7 tuần** theo đường tới hạn (Critical Path) của học kỳ |
 
@@ -587,12 +587,12 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 
 | Giai đoạn / Tuần | Đầu việc trọng tâm (WBS) | Nhánh thực hiện | Đầu ra nghiệm thu (Milestone Deliverable) | Đường tới hạn |
 |---|---|---|---|---|
-| **Tuần 1** | Khảo sát 3 phân khúc sản phẩm, 3 bài báo, 2 kho GitHub; biên dịch tái hiện kho `aymanmali`; chốt SPEC, BOM, **chốt 3 giao diện** và đặt mua linh kiện | Cả nhóm | Báo cáo khảo sát Bước 1–2; kho Git khởi tạo đủ cấu trúc; đơn đặt hàng vật tư | **Có** *(Đặt linh kiện)* |
+| **Tuần 1** | Khảo sát 3 phân khúc sản phẩm, 8 bài báo, 2 kho GitHub; biên dịch tái hiện kho `aymanmali`; chốt SPEC, BOM, **chốt 3 giao diện** và đặt mua linh kiện | Cả nhóm | Báo cáo khảo sát Bước 1–2; kho Git khởi tạo đủ cấu trúc; đơn đặt hàng vật tư | **Có** *(Đặt linh kiện)* |
 | **Tuần 2** | Hiện thực các mô-đun lõi độc lập trên PC: `rs485_protocol`, `slot_fsm`, `park_graph`, `allocator` theo chuẩn C99 / MISRA-C | Nhánh Phần mềm | Mã nguồn biên dịch sạch `-Wall -Wextra -Werror`; vượt qua unit test từng mô-đun riêng lẻ | Không *(Song song)* |
 | **Tuần 3** | Hiện thực mô-đun tích hợp chủ–tớ `bus_node`, trình mô phỏng `sim_main` / `sim_demo` (30 xe, `--bus`, `--fsm`, `--random`, `--sweep`) & nhận lô linh kiện MCU | Cả hai nhánh | `make test` đạt **29/29 PASS**; có đầy đủ bảng số liệu & biểu đồ so sánh với đối chứng **G**; kiểm tra sống 3 bo MCU | **Có** *(Nhận & kiểm bo)* |
 | **Tuần 4** | Xây dựng project PlatformIO `firmware/` dùng chung mã lõi `sim/`; viết driver WS2812 (`TIM4+DMA`), UART RS-485, Servo PWM, I2C OLED/VL53L0X, MQTT | Phần mềm nhúng + Phần cứng | Build sạch cả 3 môi trường `esp32_master`, `node_a`, `node_b`; gia công tấm sàn mô hình 1:64 (6 ô) | **Có** *(Gia công & FW)* |
-| **Tuần 5** | Nạp firmware lên ESP32 và 2 bo STM32 Blue Pill; kiểm chứng giao tiếp bus thật giữa các bo, kiểm tra watchdog 15 s, đo xung WS2812 qua SWD & thử tải 2 servo | Tích hợp Phần cứng – Phần mềm | Cả 3 bo chạy ổn định, hỏi đáp UART ~22,5 ms, phát hiện sớm bo lỗi chân phần cứng để thay dự phòng | **Có** *(Bring-up mạch)* |
-| **Tuần 6** | Lắp hoàn chỉnh 12 cảm biến IR ô + 2 IR cổng, MAX3485/MAX485 + trở 120 Ω, bóng WS2812B rời, màn hình OLED I2C, VL53L0X và đi nguồn 5 V tách 2 nhánh | Tích hợp Mô hình hoàn chỉnh | Hệ thống chạy thông toàn trình từ cảm biến → bus RS-485 → thuật toán chỉ định → đèn/cổng/MQTT | **Có** *(Lắp ráp tổng)* |
+| **Tuần 5** | Nạp firmware lên ESP32 và 2 bo STM32 Blue Pill; kiểm chứng giao tiếp bus thật giữa các bo, kiểm tra watchdog 15 s, đo xung WS2812 qua SWD & thử tải 2 servo | Tích hợp Phần cứng – Phần mềm | Cả 3 bo chạy ổn định, hỏi đáp UART ~4 ms khi đủ 2 nút (~22,5 ms khi thử từng nút), phát hiện sớm bo lỗi chân phần cứng để thay dự phòng | **Có** *(Bring-up mạch)* |
+| **Tuần 6** | Lắp hoàn chỉnh 12 cảm biến IR ô + 2 IR cổng, bus UART Open-Drain 3,3 V, bóng WS2812B rời, màn hình OLED I2C, VL53L0X và đi nguồn 5 V tách 2 nhánh | Tích hợp Mô hình hoàn chỉnh | Hệ thống chạy thông toàn trình từ cảm biến → bus UART Open-Drain → thuật toán chỉ định → đèn/cổng/MQTT | **Có** *(Lắp ráp tổng)* |
 | **Tuần 7** | Thực hiện 4 phép đo vật lý thực nghiệm (độ trễ đèn 60 fps, 100 lượt vào/ra, thước kẹp dẫn dừng, đo sụt áp nguồn), hoàn thiện báo cáo, slide & bảo vệ | Cả nhóm | Bộ số liệu kiểm thử Bước 7 hoàn chỉnh, mô hình demo ổn định, báo cáo & kịch bản bảo vệ | **Có** *(Nghiệm thu)* |
 
 ---
@@ -606,7 +606,7 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 | Vị trí / Gói việc | Họ và tên — MSSV *(điền chốt)* | Chức danh / Mảng phụ trách chính | Mô-đun phần mềm & Khối phần cứng chịu trách nhiệm | Công cụ / Lệnh kiểm chứng độc lập |
 |---|---|---|---|---|
 | **Thành viên 1** | **Lê Tuấn Minh** — `202414936` *(Nhóm trưởng)* | **Điều phối thuật toán, Kiến trúc tổng thể & Tích hợp hệ thống** *(Vai trò C)* | `sim/park_graph.c/.h`, `sim/allocator.c/.h`, `sim/sim_main.c`, `sim/scenario.h`, `firmware/src/esp32_master/main.cpp`, `gate.cpp`; quản trị kho Git | `./sim`, `./sim --random 1000`, `./sim --peak`, `./sim --sweep`, điều khiển cổng vào/ra ESP32 |
-| **Thành viên 2** | **Võ Phan Phượng Hy** — `202414919` | **Giao thức truyền thông nối tiếp & Mạng chủ–tớ RS-485** *(Vai trò A)* | `sim/rs485_protocol.c/.h`, `sim/bus_node.c/.h`, `firmware/src/esp32_master/bus_master.cpp`; mạch thu phát MAX3485 / MAX485 & trở kết cuối 120 Ω | `make test` (nhóm RS-485 & bus_node: 16/16 ca), `./sim --bus` (vét cạn 3.240 lỗi bit), log bus thật |
+| **Thành viên 2** | **Võ Phan Phượng Hy** — `202414919` | **Giao thức truyền thông nối tiếp & Mạng chủ–tớ RS-485** *(Vai trò A)* | `sim/rs485_protocol.c/.h`, `sim/bus_node.c/.h`, `firmware/src/esp32_master/bus_master.cpp`; bus UART đa điểm Open-Drain 3,3 V | `make test` (nhóm RS-485 & bus_node: 16/16 ca), `./sim --bus` (vét cạn 3.240 lỗi bit), log bus thật |
 | **Thành viên 3** | **Vũ Thành Lâm** — `202414929` | **Xử lý tín hiệu cảm biến, Máy trạng thái FSM, Driver định thời & MISRA-C** *(Vai trò B)* | `sim/slot_state.h`, `sim/slot_fsm.c/.h`, `sim/test_all.c`, `firmware/src/bluepill_node/*` (`main.cpp`, `ws2812.cpp/.h`), `firmware/src/esp32_master/guide.cpp` (VL53L0X) | `make test` (nhóm FSM: 7/7 ca), `./sim --fsm --noise 20`, kiểm tra SWD/ST-Link & thanh đèn WS2812 |
 | **Thành viên 4** | **Trần Minh Hiệp** — `202414909` | **Thiết kế phần cứng, Nguồn & Khớp mức áp, Mô hình cơ khí 1:64, Hiển thị & MQTT** *(Vai trò D)* | `03-PHAN-CUNG.md`, `firmware/src/esp32_master/config.h`, `display.cpp` (OLED/LCD I2C), `telemetry.cpp` (Wi-Fi/MQTT); mạng nguồn 5 V tách nhánh & sàn mô hình 6 ô | Đo đồng hồ vạn năng (nguồn/sụt áp/chia áp), quét bus I2C, kiểm tra bản tin JSON trên MQTT Broker |
 
@@ -650,10 +650,10 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
   - [ ] Viết mô-đun giao thức `sim/rs485_protocol.h/.c` tuân thủ chuẩn **MISRA-C**: hàm tính `spg_crc16_modbus` (đa thức `0xA001`), hàm tự bổ sung `spg_encode_frame` và bộ giải mã kiểm lỗi `spg_decode_frame` (`SPG_ERR_MAGIC`, `SPG_ERR_LEN`, `SPG_ERR_CRC`).
   - [ ] Viết mô-đun giao tiếp chủ–tớ `sim/bus_node.h/.c`: xử lý khung tại nút (`node_on_frame`), vòng nhận phản hồi tại trung tâm (`master_on_reply`, bảo toàn trạng thái `SLOT_RESERVED` khi nút báo trống), tự đồng bộ lại đèn (`master_led_frame_needed`) và cặp hàm giám sát mất liên lạc 15 giây (`node_watchdog`, `master_watchdog`).
   - [ ] Viết trình điều khiển chủ bus RS-485 trên ESP32 (`firmware/src/esp32_master/bus_master.cpp`, điều khiển UART2 `GPIO17/16` + chân hướng `DE/RE GPIO4`) và luồng trả lời khung trên STM32 (`USART1 PA9/PA10 + PA8`).
-  - [ ] Đấu nối và kiểm tra lớp vật lý bus RS-485: module `MAX3485` (phía ESP32 3,3 V), 2 module `MAX485` (phía 2 nút STM32), dây xoắn đôi A/B, đất chung `GND` và gắn đúng 2 điện trở kết cuối `120 Ω` tại 2 đầu mút bus.
+  - [ ] Đấu nối và kiểm tra lớp vật lý bus UART đa điểm Open-Drain `3,3 V`: `GPIO17` → `PB11` (Khu A) + `PA10` (Khu B), gộp `PB10` + `PA9` → `GPIO16` (bật kéo lên), chung `GND`; không lắp `MAX485` và trở `120 Ω` trên mô hình 1:64.
 - **Kiểm thử & Nghiệm thu bàn giao (Bước 7):**
   - [ ] Viết và chạy đạt **16/16 ca kiểm thử** (`8/8` cho `rs485_protocol` + `8/8` cho `bus_node`) trong `sim/test_all.c`.
-  - [ ] Xây dựng chế độ kiểm chứng `./sim --bus` quét vét cạn toàn bộ tổ hợp đảo 1 bit và 2 bit trên khung 10 byte (đạt **3.240/3.240 = 100%**), đồng thời đo kiểm chu kỳ hỏi đáp thực tế (~22,5 ms) và thử rút cáp kiểm chứng báo `OFFLINE` sau đúng 15 giây trên mạch thật.
+  - [ ] Xây dựng chế độ kiểm chứng `./sim --bus` quét vét cạn toàn bộ tổ hợp đảo 1 bit và 2 bit trên khung 10 byte (đạt **3.240/3.240 = 100%**), đồng thời đo kiểm chu kỳ hỏi đáp thực tế (~4 ms khi đủ 2 nút) và thử rút cáp kiểm chứng báo `OFFLINE` sau đúng 15 giây trên mạch thật.
 
 ---
 
@@ -706,7 +706,7 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 | Hạng mục công việc theo quy trình | Lê Tuấn Minh (C) | Võ Phan Phượng Hy (A) | Vũ Thành Lâm (B) | Trần Minh Hiệp (D) |
 |---|---|---|---|---|
 | **Bước 1:** Khảo sát 3 phân khúc sản phẩm thương mại & BOM tham chiếu | C | I | C | **R / A** |
-| **Bước 1:** Khảo sát 3 bài báo khoa học & 2 kho mã nguồn mở (biên dịch tái hiện) | **R / A** *(Bài 1, 3)* | **R** *(Kho 2 RS-485)* | **R** *(Bài 2, Kho 1)* | C |
+| **Bước 1:** Khảo sát 8 bài báo khoa học & 2 kho mã nguồn mở (biên dịch tái hiện) | **R / A** *(Bài 1, 3)* | **R** *(Kho 2 RS-485)* | **R** *(Bài 2, Kho 1)* | C |
 | **Bước 2:** Chốt đặc tả I/O, 12 ngưỡng SPEC & ràng buộc dự án | **A / R** | C *(Thông số bus)* | **R** *(FSM, MISRA-C)* | **R** *(Nguồn, Cơ khí)* |
 | **Bước 3:** Lập kế hoạch, chốt 3 giao diện (`slot_state`, `rs485`, `pinout`) & kho Git | **R / A** | **R** *(Giao diện 1)* | **R** *(Giao diện 2)* | **R** *(Giao diện 3)* |
 | **Bước 4:** Thiết kế sơ đồ khối phần cứng, kiến trúc 4 tầng & cấu trúc dữ liệu | **R / A** | C | C | **R** *(Sơ đồ khối HW)* |
@@ -723,10 +723,10 @@ Toàn bộ yêu cầu kỹ thuật dưới đây được dẫn xuất trực ti
 
 | Thành viên — MSSV | Hạng mục sản phẩm bàn giao | Tệp bàn giao cụ thể trong kho `park-pilot` | Hạn hoàn thành | Trạng thái & Kết quả nghiệm thu |
 |---|---|---|---|---|
-| **Lê Tuấn Minh**<br>`202414936`<br>*(Nhóm trưởng · Vai trò C)* | 1. Khảo sát thuật toán & Tổng hợp quy trình 9 bước<br>2. Đồ thị bãi 6 ô, Hàm chi phí MADM `int32_t` & Giữ chỗ 60 s<br>3. Khung mô phỏng 30 xe / 1.000 kịch bản / 1.771 sweep<br>4. Firmware trung tâm ESP32, cổng Servo & Quản trị Git | - `06-QUY-TRINH-9-BUOC.md`, `01-KHAO-SAT.md`<br>- `sim/park_graph.h/.c`, `sim/allocator.h/.c`<br>- `sim/scenario.h`, `sim/sim_main.c`, `sim/sim_chart.png`<br>- `firmware/src/esp32_master/main.cpp`, `gate.cpp`, `app.h` | Tuần 1<br>Tuần 2<br>Tuần 3<br>Tuần 4–6 | **Hoàn thành** (Chốt 5 HLR, `FR/NFR`)<br>**Hoàn thành** (`6/6` unit test PASS)<br>**Hoàn thành** (`-3,5%` quãng đường vs G)<br>**Hoàn thành** (Đã nạp ESP32 & cân Servo) |
-| **Võ Phan Phượng Hy**<br>`202414919`<br>*(Vai trò A)* | 1. Khảo sát & biên dịch tái hiện kho `aymanmali` (MIT)<br>2. Giao thức RS-485 (`spg_encode_frame`, CRC-16 `0xA001`)<br>3. Giao tiếp chủ–tớ 2 chiều, tự sửa lỗi đèn & watchdog 15 s<br>4. Driver chủ bus ESP32 & đấu nối `MAX3485/MAX485 + 120 Ω` | - `01-KHAO-SAT.md` (Mục kho mã MIT `[5]`)<br>- `sim/rs485_protocol.h/.c`<br>- `sim/bus_node.h/.c`<br>- `firmware/src/esp32_master/bus_master.cpp` | Tuần 1<br>Tuần 2<br>Tuần 3<br>Tuần 4–6 | **Hoàn thành** (`3/3` test gốc `0x4B37`)<br>**Hoàn thành** (`8/8` test + `3.240/3.240` lỗi bit)<br>**Hoàn thành** (`8/8` test tích hợp chủ–tớ)<br>**Hoàn thành** (Quét mạch thật `~22,5 ms`) |
-| **Vũ Thành Lâm**<br>`202414929`<br>*(Vai trò B)* | 1. Khảo sát cảm biến (`Mohandes`, `adwar1209`, `Swann/Hella`)<br>2. Lọc trung vị `3/5 mẫu` & FSM 5 trạng thái (`2 s / 5 s`)<br>3. Bộ kiểm thử tự động 29 ca & mô phỏng nhiễu cảm biến<br>4. Firmware nút STM32, DMA WS2812 `800 kHz` & ToF `VL53L0X` | - `02-THIET-KE.md` (Mục FSM & MISRA-C)<br>- `sim/slot_state.h`, `sim/slot_fsm.h/.c`<br>- `sim/test_all.c`, `sim/sim_demo.c`<br>- `firmware/src/bluepill_node/main.cpp`, `ws2812.h/.cpp`, `guide.cpp` | Tuần 1<br>Tuần 2<br>Tuần 3<br>Tuần 4–6 | **Hoàn thành** (Chốt `FR01, FR02, FR07`)<br>**Hoàn thành** (`7/7` test FSM, 100% MISRA-C)<br>**Hoàn thành** (`29/29 PASS`, `0,0%` báo sai)<br>**Hoàn thành** (Nạp 2 bo 128 KB & đo SWD) |
-| **Trần Minh Hiệp**<br>`202414909`<br>*(Vai trò D)* | 1. Khảo sát 9 sản phẩm 3 phân khúc & đối chiếu PCB/BOM<br>2. Thiết kế nguồn `5V–3A` tách 2 nhánh, 3 mạch khớp áp & sơ đồ chân<br>3. Firmware tự nhận màn hình I2C & Telemetry MQTT (*Last Will*)<br>4. Gia công sàn mô hình 1:64 (`400 × 300 mm`) & đo kiểm nguồn | - `01-KHAO-SAT.md` (Mục 3 phân khúc `[6–14]`)<br>- `03-PHAN-CUNG.md`, `esp32_master/config.h`<br>- `firmware/src/esp32_master/display.cpp`, `telemetry.cpp`<br>- Mô hình vật lý 6 ô + ô trình diễn dẫn dừng | Tuần 1<br>Tuần 2–4<br>Tuần 4–5<br>Tuần 5–7 | **Hoàn thành** (Đủ 9 SP + giá & link)<br>**Hoàn thành** (BOM `974.000 đ`, bảo vệ `PA0–5`)<br>**Hoàn thành** (JSON `< 256 B` *report-on-change*)<br>**Hoàn thành** (`0` lần `BROWNOUT_RST` tải Servo) |
+| **Lê Tuấn Minh**<br>`202414936`<br>*(Nhóm trưởng · Vai trò C)* | 1. Khảo sát thuật toán & Tổng hợp quy trình 9 bước<br>2. Đồ thị bãi 6 ô, Hàm chi phí MADM `int32_t` & Giữ chỗ 60 s<br>3. Khung mô phỏng 30 xe / 1.000 kịch bản / 1.771 sweep<br>4. Firmware trung tâm ESP32, cổng Servo & Quản trị Git | - `06-QUY-TRINH-9-BUOC.md`, `01-TIEN-DO.md`<br>- `sim/park_graph.h/.c`, `sim/allocator.h/.c`<br>- `sim/scenario.h`, `sim/sim_main.c`, `sim/sim_chart.png`<br>- `firmware/src/esp32_master/main.cpp`, `gate.cpp`, `app.h` | Tuần 1<br>Tuần 2<br>Tuần 3<br>Tuần 4–6 | **Hoàn thành** (Chốt 5 HLR, `FR/NFR`)<br>**Hoàn thành** (`6/6` unit test PASS)<br>**Hoàn thành** (`-3,5%` quãng đường vs G)<br>**Hoàn thành** (Đã nạp ESP32 & cân Servo) |
+| **Võ Phan Phượng Hy**<br>`202414919`<br>*(Vai trò A)* | 1. Khảo sát & biên dịch tái hiện kho `aymanmali` (MIT)<br>2. Giao thức RS-485 (`spg_encode_frame`, CRC-16 `0xA001`)<br>3. Giao tiếp chủ–tớ 2 chiều, tự sửa lỗi đèn & watchdog 15 s<br>4. Driver chủ bus ESP32 & bus UART đa điểm Open-Drain `3,3 V` | - `01-TIEN-DO.md`, `03-PHAN-CUNG.md`<br>- `sim/rs485_protocol.h/.c`<br>- `sim/bus_node.h/.c`<br>- `firmware/src/esp32_master/bus_master.cpp` | Tuần 1<br>Tuần 2<br>Tuần 3<br>Tuần 4–6 | **Hoàn thành** (`3/3` test gốc `0x4B37`)<br>**Hoàn thành** (`8/8` test + `3.240/3.240` lỗi bit)<br>**Hoàn thành** (`8/8` test tích hợp chủ–tớ)<br>**Hoàn thành** (2 nút chung bus `~4 ms`) |
+| **Vũ Thành Lâm**<br>`202414929`<br>*(Vai trò B)* | 1. Khảo sát cảm biến (`Mohandes`, `adwar1209`, `Swann/Hella`)<br>2. Lọc trung vị `3/5 mẫu` & FSM 5 trạng thái (`2 s / 5 s`)<br>3. Bộ kiểm thử tự động 29 ca & mô phỏng nhiễu cảm biến<br>4. Firmware nút STM32, DMA WS2812 `800 kHz` & ToF `VL53L0X` | - `06-QUY-TRINH-9-BUOC.md` (Mục FSM & MISRA-C)<br>- `sim/slot_state.h`, `sim/slot_fsm.h/.c`<br>- `sim/test_all.c`, `sim/sim_demo.c`<br>- `firmware/src/bluepill_node/main.cpp`, `ws2812.h/.cpp`, `guide.cpp` | Tuần 1<br>Tuần 2<br>Tuần 3<br>Tuần 4–6 | **Hoàn thành** (Chốt `FR01, FR02, FR07`)<br>**Hoàn thành** (`7/7` test FSM, 100% MISRA-C)<br>**Hoàn thành** (`29/29 PASS`, `0,0%` báo sai)<br>**Hoàn thành** (Nạp 2 bo 128 KB & đo SWD) |
+| **Trần Minh Hiệp**<br>`202414909`<br>*(Vai trò D)* | 1. Khảo sát 9 sản phẩm 3 phân khúc & đối chiếu PCB/BOM<br>2. Thiết kế nguồn `5V–3A` tách 2 nhánh, 3 mạch khớp áp & sơ đồ chân<br>3. Firmware tự nhận màn hình I2C & Telemetry MQTT (*Last Will*)<br>4. Gia công sàn mô hình 1:64 (`400 × 300 mm`) & đo kiểm nguồn | - `03-PHAN-CUNG.md`, `esp32_master/config.h`<br>- `firmware/src/esp32_master/display.cpp`, `telemetry.cpp`<br>- Mô hình vật lý 6 ô + ô trình diễn dẫn dừng | Tuần 1<br>Tuần 2–4<br>Tuần 4–5<br>Tuần 5–7 | **Hoàn thành** (Đủ 9 SP + giá & link)<br>**Hoàn thành** (BOM `880.000 đ`, bảo vệ `PA0–5`)<br>**Hoàn thành** phần OLED; MQTT đã viết mã, chưa thử với broker<br>**Đang thực hiện** (servo trên bàn thử `0` lần `BROWNOUT_RST`; chưa gắn sàn, chưa đo sụt áp) |
 
 ---
 
@@ -780,7 +780,7 @@ flowchart TB
 | Khối hệ thống | Chức năng đảm nhiệm | Chỉ tiêu chức năng của khối | Chỉ tiêu phi chức năng & Tài nguyên |
 |---|---|---|---|
 | **Khối Nút cảm biến (×2)** | Đọc cảm biến ô đỗ, lọc nhiễu, quản lý FSM cục bộ, phát màu WS2812, trả lời trung tâm | Đọc 6 kênh số mỗi `500 ms`; lọc trung vị 3/5 mẫu; phản hồi khung hỏi trong `< 10 ms` (thực tế `~2,5 ms`); tự chuyển đèn trắng mờ sau `15 s` mất bus | Dòng tiêu thụ `< 50 mA/bo` (chưa tính LED); dùng 6 GPIO vào, 1 USART, 1 kênh `TIM4 + DMA`, `IWDG 4 s` |
-| **Khối Bus RS-485** | Truyền nhận khung nhị phân hai chiều giữa ESP32 và các nút khu vực | Hỗ trợ khung tối đa `71 byte` (khung trạng thái thực tế `10 byte`); phát hiện `100%` lỗi 1–2 bit bằng CRC-16 MODBUS | Tốc độ `115.200 bps 8N1`; cáp xoắn đôi A/B + GND chung; mở rộng tối thiểu `8–32 nút`; trở kết cuối `120 Ω` ở 2 đầu |
+| **Khối Bus RS-485** | Truyền nhận khung nhị phân hai chiều giữa ESP32 và các nút khu vực | Hỗ trợ khung tối đa `71 byte` (khung trạng thái thực tế `10 byte`); phát hiện `100%` lỗi 1–2 bit bằng CRC-16 MODBUS | Tốc độ `115.200 bps 8N1`; cáp xoắn đôi A/B + GND chung; mở rộng tối thiểu `8–32 nút`; mô hình 1:64 chạy UART Open-Drain `3,3 V`, trở kết cuối `120 Ω` ở 2 đầu chỉ lắp ở Bước 8 |
 | **Khối Trung tâm ESP32** | Chủ bus, cập nhật đồ thị bãi, cấp phát & giữ chỗ, điều khiển cổng, dẫn dừng, đẩy MQTT | Hoàn thành 1 vòng quét 2 nút trong `≤ 50 ms`; tính hàm chi phí 6 ô trong `< 10 ms`; tự thu hồi chỗ giữ sau `60 s` | Dòng đỉnh `< 240 mA` (khi phát Wi-Fi); dùng 1 UART, 1 I2C, 2 kênh LEDC PWM, Wi-Fi STA, `TWDT 8 s` |
 | **Khối Hiển thị & Chấp hành** | Biển báo cổng, mũi tên hướng rẽ, đèn dẫn dừng 3 vùng và 2 thanh chắn servo | Cập nhật hiển thị trong `≤ 3 s` từ khi đổi trạng thái; khóa thanh chắn cổng vào khi số ô trống khả dụng `= 0` | Servo chạy trên nhánh 5 V riêng (`667–1.667 µs`); màn hình I2C chỉ ghi lại khi nội dung hiển thị thay đổi |
 
@@ -891,7 +891,7 @@ Hệ thống **không sử dụng cơ sở dữ liệu quan hệ và không dùn
 
 ### 4.6.1. Trình tự khởi động, tự kiểm tra phần cứng (Boot Self-Test) và vòng lặp thời gian thực trên 3 bo
 
-1. **Tại mỗi Nút cảm biến `STM32F103C8T6 Blue Pill` (`node_a` địa chỉ `1`, `node_b` địa chỉ `2`):**
+1. **Tại mỗi Nút cảm biến `STM32F103C8T6 Blue Pill` (`node_a_u3` địa chỉ `1`, `node_b_od` địa chỉ `2`):**
    - **Bước khởi động & Tự chẩn đoán (`setup`):** Khởi tạo cổng log phụ `USART3 (PB10, 115.200 bps)` và kiểm tra cờ `IWatchdog.isReset()` để phát hiện lỗi treo trước đó → Cấu hình `PC13` (nhịp tim), khóa chân `PA8 (DE/RE = LOW)` ở chế độ lắng nghe mặc định trên bus RS-485 và bật `INPUT_PULLUP` cho 6 kênh cảm biến `PA0–PA5` (đảm bảo nếu tuột dây cảm biến thì đọc mức an toàn `0 = không có xe`) → Khởi tạo `USART1 (115.200 bps)` và ngoại vi **`TIM4 + DMA1_Channel7 (800 kHz)`** → Thực hiện **chuỗi tự kiểm tra đèn WS2812B (`Đỏ 1 s → Xanh lá 1 s → Xanh dương 1 s`)** để xác nhận trực quan thứ tự màu `G-R-B` và định thời DMA ngay khi cấp điện → Gọi `node_init()` và kích hoạt **`IWDG` ngưỡng `4,0 giây`**.
    - **Vòng lặp chính không chặn (`loop`):** Liên tục gom khung và phản hồi tức thời trên `USART1` (`bus_poll`, bỏ khung dở nếu ngắt quãng `> 5 ms`); mỗi **`500 ms`** (`SLOT_TICK_MS`) đọc 6 cảm biến `PA0–PA5` đưa vào `slot_tick()` và kiểm tra mất chủ bus `node_watchdog()` (`> 15 s` tự chuyển 3 ô sang đèn **Trắng mờ** và đổi nhịp đèn `PC13` từ **`1 Hz` sang `5 Hz`**); cập nhật DMA đèn `leds_show()` (nháy `2 Hz` cho ô giữ chỗ, làm tươi dự phòng mỗi `1.000 ms`) và nạp lại `IWDG`.
 
@@ -951,7 +951,7 @@ Hệ thống **không sử dụng cơ sở dữ liệu quan hệ và không dùn
 | Nút STM32F103C8T6 Blue Pill | 2 | `~35 mA/bo` | `50 mA/bo` | `100 mA` *(Nhánh 1)* | Chạy 72 MHz, không có khối không dây |
 | Module cảm biến IR LM393 (ô + cổng) | 14 | `~20 mA/cái` | `22 mA/cái` | `~308 mA` *(Nhánh 1)* | 12 cảm biến ô + 2 cảm biến cổng cùng sáng LED báo |
 | Bóng WS2812B rời (1 bóng/ô) | 6 bóng | `~20 mA/bóng` *(sáng 30%)* | `20 mA/bóng` *(giới hạn FW)* | `120 mA` *(Nhánh 1; tính dư theo 16 bóng là 320 mA)* | Firmware giới hạn PWM độ sáng ~15–30% (nếu 100% trắng tới 60 mA/bóng) |
-| Ngoại vi I2C (OLED, VL53L0X) & 3 × MAX485 | 1 cụm | `~45 mA` | `~60 mA` | `60 mA` *(Nhánh 1)* | Khi đang phát dòng vi sai qua tải kết cuối `60 Ω` |
+| Ngoại vi I2C (OLED, VL53L0X) & dự phòng 3 bộ thu phát RS-485 | 1 cụm | `~45 mA` | `~60 mA` | `60 mA` *(Nhánh 1)* | Tính dư cho trường hợp lắp bộ thu phát ở Bước 8 (tải kết cuối `60 Ω`); mô hình 1:64 không lắp |
 | **Động cơ Servo SG90 (thanh chắn cổng)** | **2** | `~10 mA/con` *(nghỉ)* | **`~700 mA/con`** *(khởi động/kẹt)* | **`1.400 mA` *(Nhánh 2)*** | Xung dòng tức thời lúc mô-tơ bắt đầu bứt tốc nâng cần |
 | **TỔNG CỘNG TOÀN HỆ THỐNG** | — | **`~835 mA`** | — | **`I_peak ≈ 2.428 mA (~2,43 A)`** | Điều kiện xấu nhất mọi tải đạt đỉnh đồng thời |
 
@@ -981,15 +981,15 @@ Hệ thống **không sử dụng cơ sở dữ liệu quan hệ và không dùn
    - Đặt thời gian chờ tối đa mỗi nút `REPLY_TIMEOUT_MS = 20 ms` (lớn gấp 8 lần thời gian đáp ứng thực `2,5 ms`).
    - Trường hợp xấu nhất cả 2 nút đều đứt dây không trả lời, một vòng quét trên ESP32 chỉ tốn:
      $$T_{\text{cycle, max}} = 2 \times (T_{\text{poll}} + 20\text{ ms}) + T_{\text{overhead}} \approx 41,5\text{ ms} < 50\text{ ms (đạt chỉ tiêu SPEC)}$$
-   - Khi cả 2 nút đều `ONLINE`, vòng quét hoàn tất chỉ trong `~5–6 ms` (1 nút `ONLINE` + 1 nút `OFFLINE` đo thực tế đúng **`22,5 ms`**), hoàn toàn dư dả cho cả chu kỳ thiết kế `500 ms` lẫn chu kỳ tăng tốc `100 ms` trên firmware.
+   - Khi cả 2 nút đều `ONLINE`, vòng quét hoàn tất chỉ trong `~4 ms` (đo 27/12) (1 nút `ONLINE` + 1 nút `OFFLINE` đo thực tế đúng **`22,5 ms`**), hoàn toàn dư dả cho cả chu kỳ thiết kế `500 ms` lẫn chu kỳ tăng tốc `100 ms` trên firmware.
 3. **Phối hợp trở kháng đường dây vi sai:**
-   - Cặp dây xoắn đôi RS-485 có trở kháng đặc tính danh định $Z_0 \approx 120\ \Omega$. Đặt đúng **2 điện trở kết cuối $R_T = 120\ \Omega$ tại hai đầu mút vật lý xa nhất của trục bus** (MAX485 Khu A và MAX485 Khu B); ESP32 nằm ở điểm rẽ giữa trục **tuyệt đối không gắn trở 120 Ω thứ ba** để giữ tổng trở tải vi sai tương đương $R_{\text{eq}} = 120 \parallel 120 = 60\ \Omega \ge 54\ \Omega$ (giới hạn tải chuẩn TIA/EIA-485-A).
+   - *(Áp dụng cho PCB Bước 8; mô hình 1:64 không lắp MAX485 và trở 120 Ω.)* Cặp dây xoắn đôi RS-485 có trở kháng đặc tính danh định $Z_0 \approx 120\ \Omega$. Đặt đúng **2 điện trở kết cuối $R_T = 120\ \Omega$ tại hai đầu mút vật lý xa nhất của trục bus** (MAX485 Khu A và MAX485 Khu B); ESP32 nằm ở điểm rẽ giữa trục **tuyệt đối không gắn trở 120 Ω thứ ba** để giữ tổng trở tải vi sai tương đương $R_{\text{eq}} = 120 \parallel 120 = 60\ \Omega \ge 54\ \Omega$ (giới hạn tải chuẩn TIA/EIA-485-A).
 
 ---
 
 ## 5.4. Tính toán 3 mạch khớp mức điện áp logic (`5 V ↔ 3,3 V`)
 
-Hệ thống pha trộn linh kiện chạy ở mức nguồn **5 V** (MAX485, WS2812, Servo) với hai họ vi điều khiển chạy mức logic **3,3 V** (ESP32 và STM32F103). Ba giao diện lệch áp được tính toán xử lý triệt để như sau:
+Hệ thống pha trộn linh kiện chạy ở mức nguồn **5 V** (WS2812, Servo, và MAX485 nếu lắp) với hai họ vi điều khiển chạy mức logic **3,3 V** (ESP32 và STM32F103). Ba giao diện lệch áp được tính toán xử lý triệt để như sau:
 
 | Điểm giao tiếp lệch áp | Nguy cơ nếu nối thẳng | Phương án thiết kế & Công thức tính kiểm chứng |
 |---|---|---|
@@ -1024,15 +1024,15 @@ Hệ thống pha trộn linh kiện chạy ở mức nguồn **5 V** (MAX485, WS
 
 | Khối vi điều khiển | Chân vật lý | Chức năng thiết kế | Thiết bị / Mạch đấu nối | Lưu ý kỹ thuật & Chân cấm đã tránh |
 |---|---|---|---|---|
-| **Vietduino ESP32**<br>*(Trung tâm)* | `GPIO17` / `GPIO16` | `UART2_TX` / `UART2_RX` | Chân `DI` / `RO` của `MAX3485` (3,3 V) | Không dùng `UART0` (`GPIO1/3`) vì trùng cổng nạp USB & in log |
-| | `GPIO4` | Hướng truyền `RS485_DE_RE` | Chân `DE` + `/RE` nối chập của `MAX3485` | Điều khiển thu (`LOW`) / phát (`HIGH`) bán song công |
+| **Vietduino ESP32**<br>*(Trung tâm)* | `GPIO17` / `GPIO16` | `UART2_TX` / `UART2_RX` | `GPIO17` → `PB11` (Khu A) + `PA10` (Khu B); `PB10` + `PA9` → `GPIO16` (kéo lên 3,3 V) | Không dùng `UART0` (`GPIO1/3`) vì trùng cổng nạp USB & in log |
+| | `GPIO4` | Hướng truyền `RS485_DE_RE` | Để trống trên mô hình 1:64 | Dành cho chân `DE` + `/RE` của bộ thu phát RS-485 ở Bước 8 |
 | | `GPIO21` / `GPIO22` | `I2C_SDA` / `I2C_SCL` | Màn hình OLED/LCD cổng + `VL53L0X` (`0x29`) | Dùng chung bus I2C khác địa chỉ 7-bit |
 | | `GPIO18` / `GPIO19` | `LEDC PWM` 50 Hz | Tín hiệu Servo SG90 Cổng vào / Cổng ra | Nguồn `5 V` của Servo lấy từ **Nhánh 5 V #2 riêng** |
 | | `GPIO23` / `GPIO25` | `GPIO_IN` số | Chân `OUT` cảm biến IR Cổng vào / Cổng ra | Module IR cổng cấp `3,3 V`; tránh `GPIO6–11` (Flash), `GPIO34–39` (không pull-up), `GPIO0/2/12/15` (Strapping) |
 | | `GPIO26, 27, 32` | `GPIO_OUT` chỉ hướng | Đèn mũi tên nút giao (Trái / Phải / Thẳng) | Các chân I/O đa dụng an toàn lúc khởi động |
 | | `GPIO33, 13, 14` | `GPIO_OUT` dẫn dừng | Đèn dẫn dừng 3 vùng (Xanh / Cam / Đỏ) | Đổi theo ngưỡng khoảng cách `VL53L0X` |
 | **STM32 Blue Pill**<br>*(×2 nút: Khu A, B)* | `PA0` .. `PA5` | `GPIO_IN` (6 kênh IR) | Ô 1 (`PA0, PA1`), Ô 2 (`PA2, PA3`), Ô 3 (`PA4, PA5`) | **Bắt buộc nuôi IR ở `3,3 V`** (`PA0–PA7` không chịu 5 V); `PA6–PA7` dự phòng mở rộng 8 ô |
-| | `PA9` / `PA10` / `PA8` | `USART1_TX / RX` + `DE` | Chân `DI` / `RO` / `DE+RE` của `MAX485` | `PA8–PA10` là chân **FT (chịu 5 V)**, giao tiếp trực tiếp với MAX485 |
+| | Khu A: `PB10` / `PB11`<br>Khu B: `PA9` / `PA10` | `USART3_TX / RX` (`node_a_u3`)<br>`USART1_TX / RX` (`node_b_od`) | TX (Open-Drain) chung về `GPIO16`; RX nhận từ `GPIO17` | `PA8` (`DE`) để trống, dành cho bộ thu phát ở Bước 8 |
 | | `PB7` *(`WS2812_TIM_CH=2`; `PB6` nếu đặt `=1`)* | `TIM4_CH2` + `DMA1_CH7` | Nối thẳng tới `DIN` bóng WS2812B đầu chuỗi | Tránh các chân JTAG mặc định (`PA13–15`, `PB3–4`) |
 | | `PB10` / `PC13` | `USART3_TX` / `LED_BUILTIN` | Cổng log gỡ lỗi phụ / Đèn nhịp tim `1 Hz` (`5 Hz` khi mất bus) | `PC13` chỉ dùng báo trạng thái nội bộ dòng nhỏ |
 
@@ -1079,7 +1079,7 @@ Bước 6 tổng hợp toàn bộ các phép đánh đổi kỹ thuật (trade-o
 | Cây nguồn công nghiệp `12–24 V DC` → Buck `MP1584EN (5V-3A)` → `AMS1117-3.3` | Dùng Adapter `5 V – 3 A` ngoài + LDO `3,3 V` trên kit | Đường dây trên bàn mô hình ngắn `< 1 m`, sụt áp dọc cáp không đáng kể nên chưa cần truyền tải ở mức `24 V DC` |
 | Diode TVS chống sét/ESD đường bus `SM712-02HTG` & TVS nguồn `SMBJ28A` | Giản lược trên mô hình trong nhà | Mô hình đặt cố định trong phòng học, không kéo cáp ngoài trời hay gần biến tần công suất lớn |
 | Diode Schottky `SS34` chống cắm ngược cực nguồn | Khuyến nghị mắc nối tiếp đầu nguồn | Bảo vệ chi phí thấp chống lỗi thao tác cắm nhầm cực nguồn 5 V khi lắp ráp nhóm |
-| Điện trở kết cuối `120 Ω` đóng/ngắt bằng Jumper + IC `SN65HVD72DR (3,3 V)` | Có đủ `120 Ω` ở 2 đầu + `MAX3485 (3,3 V)` | Giữ nguyên 100% nguyên tắc phối hợp trở kháng và an toàn mức áp 3,3 V của chuẩn RS-485 |
+| Điện trở kết cuối `120 Ω` đóng/ngắt bằng Jumper + IC `SN65HVD72DR (3,3 V)` | Không lắp trên mô hình 1:64 (dây `< 0,5 m`, UART Open-Drain `3,3 V`) | Đưa vào PCB Bước 8 khi kéo cáp xoắn đôi dài; khung truyền giữ nguyên |
 | 6 × MOSFET `AO3400A` lái đèn báo công nghiệp `12/24 V` | Không cần (dùng LED địa chỉ `WS2812 5 V`) | Thanh đèn thông minh tích hợp sẵn IC driver dòng hằng bên trong từng bóng LED 5050 |
 
 ---
@@ -1146,12 +1146,12 @@ Quá trình kiểm thử của dự án được tổ chức bài bản qua **3 
 ## 7.3. Chế tạo nguyên mẫu Firmware (`firmware/`) và Kiểm thử trên bo mạch phần cứng thật
 
 - **Liên kết mã nguồn Firmware đa vi điều khiển:** https://github.com/ifiloveyouwillyoulov/park-pilot/tree/main/firmware
-- Nhóm đã xây dựng project PlatformIO đa môi trường (`esp32_master`, `node_a`, `node_b`) liên kết trực tiếp 5 mô-đun lõi từ `sim/`, nạp xuống phần cứng thật và ghi nhận các kết quả đo kiểm thực nghiệm quan trọng:
+- Nhóm đã xây dựng project PlatformIO đa môi trường (`esp32_master`, `node_a_u3` cho Khu A, `node_b_od` cho Khu B) liên kết trực tiếp 5 mô-đun lõi từ `sim/`, nạp xuống phần cứng thật và ghi nhận các kết quả đo kiểm thực nghiệm quan trọng:
 
 | Hạng mục phần cứng đã nạp & đo kiểm | Phương pháp kiểm tra thực tế | Kết quả đo & Phát hiện kỹ thuật trên mạch thật |
 |---|---|---|
 | **1. Bộ trung tâm Vietduino ESP32** (`ESP32-D0WD-V3 rev 3.1`, 240 MHz, MAC `8C:94:DF:6D:90:D4`) | Nạp qua cổng USB-C CH340, theo dõi Serial Monitor `115.200 bps` liên tục | Khởi động sạch (`POWERON`), tự động nhận diện trạng thái ngoại vi I2C, chạy vòng quét bus đều đặn; khi chưa nối nút đúng **sau `15,0 s` báo `nut 1 MAT LIEN LAC`, `nut 2 MAT LIEN LAC`** và chuyển 6 ô sang `X` (`SLOT_OFFLINE`); bộ nhớ Heap đứng yên ở **`344.888 byte`** (không rò bộ nhớ). |
-| **2. Hai nút cảm biến STM32F103 Blue Pill 128 KB** (`node_a` địa chỉ `1` & `node_b` địa chỉ `2`) | Nạp qua mạch nạp `ST-Link V2` (`Verified OK`), đọc trực tiếp biến RAM qua giao diện gỡ lỗi **SWD** khi chip đang chạy | `uwTick` tăng đều, `IWDG 4 s` hoạt động ổn định; đọc RAM xác nhận đúng `addr = 1` (bo A) và `addr = 2` (bo B), 3 ô khởi tạo `SLOT_FREE`, đèn `PC13` nháy `1 Hz` khi có chủ bus và tự chuyển nháy nhanh `5 Hz` + trạng thái đèn trắng mờ sau `15 s` ngắt chủ bus.<br>*(Phát hiện phần cứng quan trọng: sàng lọc và loại ra 1 bo Blue Pill 64 KB cũ bị hỏng chân nhận `PA10` không lên cờ `RXNE`, thay bằng bo 128 KB mới; đồng thời phát hiện lô chip clone có thanh ghi `UID = 0` nên áp dụng quy trình dán nhãn cứng **A / B** lên bo).* |
+| **2. Hai nút cảm biến STM32F103 Blue Pill 128 KB** (`node_a_u3` địa chỉ `1` & `node_b_od` địa chỉ `2`) | Nạp qua mạch nạp `ST-Link V2` (`Verified OK`), đọc trực tiếp biến RAM qua giao diện gỡ lỗi **SWD** khi chip đang chạy | `uwTick` tăng đều, `IWDG 4 s` hoạt động ổn định; đọc RAM xác nhận đúng `addr = 1` (bo A) và `addr = 2` (bo B), 3 ô khởi tạo `SLOT_FREE`, đèn `PC13` nháy `1 Hz` khi có chủ bus và tự chuyển nháy nhanh `5 Hz` + trạng thái đèn trắng mờ sau `15 s` ngắt chủ bus.<br>*(Phát hiện phần cứng quan trọng: sàng lọc và loại ra 1 bo Blue Pill 64 KB cũ bị hỏng chân nhận `PA10` không lên cờ `RXNE`, thay bằng bo 128 KB mới; đồng thời phát hiện lô chip clone có thanh ghi `UID = 0` nên áp dụng quy trình dán nhãn cứng **A / B** lên bo).* |
 | **3. Bus UART đa điểm Open-Drain `3,3 V`** (`ESP32 ↔ 2 × STM32` chạy đồng thời — `27/12`) | Loại bỏ mô-đun trung gian `MAX485`; nối `ESP32 GPIO17` → `PB11` (Khu A `node_a_u3`) + `PA10` (Khu B `node_b_od`); gộp `PB10 + PA9` (Open-Drain) về `GPIO16` (pull-up) + `GND` chung | **Cả 2 nút `nut 1 ONLINE \| nut 2 ONLINE` đồng thời**, biến đếm lỗi khung `err_frames = 0`, **một vòng hỏi trọn 2 nút chỉ mất `~4 ms`** (`<< 50 ms` chỉ tiêu SPEC); rút dây nút nào sau đúng `15,0 s` báo `OFFLINE XXX` nút đó. Khu A đã đấu đủ `6 IR (PA0–PA5)` + `3 bóng WS2812B` báo chuẩn cả 3 trạng thái Trống / Có xe / Đỗ lệch. |
 | **4. Driver đèn WS2812B rời (`TIM4 + DMA1_CH7`, `PB7`, `3 bóng/nút`)** | Đọc thanh ghi `TIM4/DMA1` qua SWD và chạy thật 3 bóng `WS2812B` rời nối tiếp `DOUT → DIN` | `TIM4` chạy chuẩn `800 kHz` (`ARR = 89`), xung **`0,28 µs / 0,75 µs` (`20 / 54` nhịp)**, `RESET = 300 µs` (một khung 3 bóng chỉ mất `~90 µs` nền DMA), nối thẳng `PB7` không cần `74AHCT125`. |
 | **5. Cụm `OLED (0x3C)`, `VL53L0X (0x29)` + Đèn giao thông 3 màu & 2 Cổng `IR + Servo` (`27–28/12`)** | Kiểm chứng đồng thời `0x3C + 0x29` trên I2C (`GPIO21/22`), đèn giao thông `D14/13/33` và 2 cổng `IR D23/25 + Servo D18/19` | • **`OLED 0x3C`:** Hiện chữ lớn `CON n cho`, `Khu A/B` và vẽ **mũi tên lớn `32×32` (`TRAI / PHAI`)** gợi ý ô tiếp theo & giữ `Moi vao o N` trong `15 s`.<br>• **`VL53L0X + Đèn giao thông`:** Bù `-12 mm`, ngưỡng `22 / 42 / 65 mm`, vùng trễ `4 mm` + lọc `3 mẫu (~90 ms)` chạy mượt 4 mốc không nháy.<br>• **2 Cổng đối xứng:** Cổng vào `D18` đóng `667` ↔ mở `1.667 µs`; Cổng ra `D19` đóng `1.667` ↔ mở `667 µs`, trễ đóng `2,0 s`, tự thử cấp lại mỗi `2,0 s` khi chờ lúc đầy, `0` reset. |
@@ -1160,14 +1160,14 @@ Quá trình kiểm thử của dự án được tổ chức bài bản qua **3 
 
 ## 7.4. Quy trình 4 bài đo nghiệm thu vật lý trên mô hình hoàn chỉnh 1:64
 
-Sau khi hoàn tất gắn 12 cảm biến IR (cấp `3,3 V`), thu phát `MAX3485/MAX485` + trở `120 Ω` hai đầu và cụm I2C lên mặt sàn `400 × 300 mm`, toàn hệ thống được nghiệm thu cuối cùng bằng 4 phép đo vật lý chuẩn hóa:
+Sau khi hoàn tất gắn 12 cảm biến IR (cấp `3,3 V`), 6 bóng WS2812B và cụm I2C lên mặt sàn `400 × 300 mm`, toàn hệ thống sẽ được nghiệm thu bằng 4 phép đo vật lý dưới đây (**chưa đo tính đến 28/12**; cột cuối là tiêu chí đạt):
 
 | STT | Chỉ tiêu vật lý cần nghiệm thu | Dụng cụ & Thiết bị đo | Quy trình thực hiện phép đo | Ngưỡng đạt yêu cầu (Pass Criteria) |
 |---|---|---|---|---|
 | 1 | **Thời gian đáp ứng đổi màu đèn ô đỗ** | Điện thoại quay video tốc độ cao **60 fps** (`16,67 ms/khung hình`) | Đưa xe mô hình 1:64 vào ô và rút xe rời ô 20 lần; đếm số khung hình từ lúc thân xe dừng ổn định trong ô tới khung hình đèn WS2812 đổi sang Đỏ/Xanh | Trung bình và cực đại **≤ 3,0 giây** (`≤ 180 khung hình` ở 60 fps) |
 | 2 | **Tỉ lệ báo sai & Phát hiện đỗ lệch** | Xe Hot Wheels 1:64 + bảng ghi đối chiếu quan sát trực tiếp | Chạy **100 lượt** đỗ chuẩn vào/ra trên cả 6 ô (kiểm tra nhiễu chéo giữa 2 ô kề nhau) và **50 lượt** đặt xe đỗ chéo/đè vạch chỉ che 1 mắt IR | Báo sai trạng thái trống/đầy **< 1%** (`0/100` lỗi); bắt đúng đỗ lệch **> 90%** (`≥ 46/50` lượt lên đèn Vàng sau 5 s) |
 | 3 | **Độ chính xác dẫn dừng 3 vùng** | **Thước kẹp cơ khí / điện tử** (độ chia `0,1 mm`) | Tiến xe từ xa vào ô trình diễn gắn `VL53L0X`, phanh dừng ngay tại thời điểm đèn dẫn dừng vừa chuyển từ Cam sang **Đỏ**, đo cự ly thực tế tới vách sau trong 20 lượt | Đèn chuyển vùng mượt đúng mốc quy đổi, độ lệch vị trí dừng lặp lại ổn định quanh mốc ngưỡng Đỏ |
-| 4 | **Độ ổn định nguồn & Sụt áp tải động** | **Đồng hồ vạn năng số (DMM)** đo áp DC & theo dõi cờ Reset ESP32 | Đặt que đo tại đường `5 V` nhánh Logic (Nhánh 1) và chân `3,3 V` của ESP32 trong lúc kích hoạt đồng thời cả 2 servo cổng quay liên tục + 16 bóng LED sáng | Điện áp Nhánh 1 giữ trong `5,0 V ± 5%` (`4,75 – 5,25 V`), **0 lần** xảy ra `BROWNOUT_RST` trên log ESP32 |
+| 4 | **Độ ổn định nguồn & Sụt áp tải động** | **Đồng hồ vạn năng số (DMM)** đo áp DC & theo dõi cờ Reset ESP32 | Đặt que đo tại đường `5 V` nhánh Logic (Nhánh 1) và chân `3,3 V` của ESP32 trong lúc kích hoạt đồng thời cả 2 servo cổng quay liên tục + 6 bóng LED sáng | Điện áp Nhánh 1 giữ trong `5,0 V ± 5%` (`4,75 – 5,25 V`), **0 lần** xảy ra `BROWNOUT_RST` trên log ESP32 |
 
 ---
 

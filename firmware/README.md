@@ -30,7 +30,7 @@ pio run -e node_a_u3 -t upload            # bàn thử 2 nút: bo A
 pio run -e node_b_od -t upload            # bàn thử 2 nút: bo B
 ```
 
-## Tình trạng nạp (cập nhật 27/12/2026)
+## Tình trạng nạp (cập nhật 28/12/2026)
 
 Bảng chân và tình trạng từng dây nối: `../03-PHAN-CUNG.md` mục 0, 3, 4.
 
@@ -136,10 +136,11 @@ Thử đèn khi chưa có ESP32: ghi `1` vào biến `g_ws_cmd` qua ST-Link, nú
 
 ## Chưa làm
 
-- RS-485 thật: mới 1 mô-đun MAX485, cần 3. Khi lắp phải nạp lại bản TX đẩy kéo.
+- RS-485 vi sai: đã chốt không lắp trên mô hình 1:64, để dành cho PCB Bước 8. Khi lắp bộ thu phát phải nạp lại bản TX đẩy kéo.
+- Chưa thử Wi-Fi/MQTT với broker thật (chưa tạo `secrets.h`).
+- Khu B: IR ô 1 lỗi, 3 bóng đèn chưa thử đủ.
 - Chưa có thiết bị nhập loại xe (Bảng 2.1). Mọi xe đều coi là loại 1, và mã lõi
   chưa có trường loại ô.
-- **Chân giả định** (đã ghi trong `03-PHAN-CUNG.md` mục 3, chưa lắp): mũi tên trái/phải/thẳng ở
-  GPIO26/27/32 (không bắt buộc, đã có trên OLED), đèn giao thông xanh/vàng/đỏ ở GPIO33/13/14.
-  Ngưỡng dẫn dừng 2,2 / 4,2 / 6,5 cm do nhóm chốt 27/12, chưa thử với VL53L0X thật.
+- 3 LED mũi tên trái/phải/thẳng ở GPIO26/27/32: chưa lắp, không bắt buộc vì mũi tên đã có trên OLED.
+- Đèn giao thông (GPIO33/13/14) và ngưỡng 2,2 / 4,2 / 6,5 cm đã chạy với VL53L0X thật ngày 27/12; sai số dừng xe chưa đo bằng thước kẹp.
 - Cảm biến tích cực mức thấp (`SENSOR_ACTIVE_LOW=1`): đã đúng với mô-đun IR thật (22/12).

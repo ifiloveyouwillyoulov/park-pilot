@@ -23,7 +23,7 @@ Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoin
 
 ### A. Bước 1 — Xác định nhu cầu & Khảo sát hiện trạng *(Trọng tâm số 1)*
 - **Minh (Mở đầu & Bước 1A):** Nêu gọn nhu cầu bãi đỗ tầng hầm (>80% lấp đầy, mất GPS, xe đi lòng vòng & đỗ đè vạch); chốt rõ ParkPilot là **hệ dẫn đường & điều phối chỗ đỗ (người tự lái)**, không phải hệ cơ khí pallet/robot.
-- **Hiệp (3 phân khúc sản phẩm & 3 bài báo khoa học):**
+- **Hiệp (3 phân khúc sản phẩm & 8 bài báo khoa học):**
   - Chỉ vào **bảng 3 phân khúc sản phẩm**:
     1. *Cao cấp (150–300 USD/ô — Park Agility, INDECT, Hikvision):* Học ngưỡng đổi đèn `2–3 s` và tính năng bắt đỗ lệch, nhưng không gộp 6 ô như INDECT và không dùng Camera AI tốn Server.
     2. *Tầm trung (60–150 USD/ô — Entry2Exit, Kyosis, Omnitec):* Học lọc nhiễu tại đầu đo (`< 1%` sai), hiển thị phân cấp 3 lớp và phân loại xe, nhưng khắc phục việc để tài xế tự chọn ô.

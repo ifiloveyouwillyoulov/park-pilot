@@ -104,11 +104,11 @@ Phương án đối chứng G lấy từ bài báo Geng và Cassandras 2013, và
 
 ## 9. Mốc kiểm tra
 
-| Mốc | Điều kiện hoàn thành | Trạng thái (21/12/2026) |
+| Mốc | Điều kiện hoàn thành | Trạng thái (28/12/2026) |
 |---|---|---|
 | Hết tuần 1 | Kho Git có đủ thành viên, 3 giao diện đã chốt, linh kiện đã đặt | ✅ Đã tạo kho Git, chốt 3 giao diện, có nhóm MCU chính |
 | Hết tuần 3 | Mã lõi chạy trên mô phỏng, bộ kiểm thử đơn vị qua hết | ✅ `sim/` đạt 29/29 PASS, viết xong `firmware/` PlatformIO và nạp chạy trên cả 3 bo |
-| Hết tuần 4 | Sàn mô hình xong, cảm biến và đèn đã gắn | 🔄 Khu A trên bàn: ô 1 chạy trọn vòng cảm biến → đèn; đang lắp IR ô 2–3 và bóng 2–3; còn thiếu 2 mô-đun RS-485 |
-| Hết tuần 6 | Hệ thống chạy thông từ cảm biến tới đèn trên mô hình thật | 🔄 Đã chạy thông giao tiếp bus ESP32 ↔ từng nút STM32 và xung TIM4+DMA WS2812 |
+| Hết tuần 4 | Sàn mô hình xong, cảm biến và đèn đã gắn | 🔄 Khu A đủ 6 IR + 3 bóng, đúng cả 3 ô (trên bàn). Khu B còn chỉnh IR ô 1 và thử 3 bóng. Chưa gắn lên sàn. Đã chốt không dùng mô-đun RS-485 |
+| Hết tuần 6 | Hệ thống chạy thông từ cảm biến tới đèn trên mô hình thật | 🔄 Trên bàn đã chạy thông: 2 nút chung bus UART Open-Drain ~4 ms/vòng, 0 lỗi; OLED, VL53L0X, 2 cổng IR + servo. Còn thử MQTT và gắn sàn |
 | Hết tuần 7 | Có bảng số liệu so sánh với phương án đối chứng | ✅ Đã có trọn bộ số liệu mô phỏng 6 ô (30 xe, 1000 kịch bản ngẫu nhiên, 1771 bộ trọng số) |
-| Ba tuần cuối kỳ | Báo cáo cuối kỳ và buổi trình diễn | 🔄 Đã hoàn thành Báo cáo `.docx` & Slide `.pptx` Nhóm 17; chờ lắp nốt mô hình thật |
+| Ba tuần cuối kỳ | Báo cáo cuối kỳ và buổi trình diễn | 🔄 Đã có Báo cáo `.docx` & Slide `.pptx` 48 trang; còn gắn sàn và 4 bài đo vật lý (Bảng 7.5) |

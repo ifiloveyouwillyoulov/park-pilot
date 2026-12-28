@@ -34,7 +34,7 @@ Toàn bộ hồ sơ thiết kế, hai bộ Slide thuyết trình và kịch bả
 | **Bước 4** | **Thiết kế sơ đồ khối** | Sơ đồ khối phần cứng phân tán trên **bus UART đa điểm Open-Drain `3,3 V`** (bỏ mô-đun trung gian `TTL–RS485`), kiến trúc 4 tầng / 7 mô-đun, dung lượng `.elf`, khung nhị phân `CRC-16/MODBUS`, API MQTT & FSM 5 trạng thái |
 | **Bước 5** | **Tính toán thiết kế & Chọn linh kiện** | Tính hình học ô `1:64` (IR `7 cm`), dòng đỉnh `2,43 A → nguồn 5V–3A` tách 2 nhánh, bus `115.200 bps` quét `~4 ms`, xử lý 3 giao diện `5 V/3,3 V` (`14 IR cấp 3,3 V`), `TIM4+DMA` `800 kHz`, `VL53L0X` chống nháy & BOM **`880.000 đ`** |
 | **Bước 6** | **Chọn phương án tối ưu** | Bảng so sánh đa tiêu chí tối ưu phần cứng (`STM32 Blue Pill`, `2×IR MH-IR01`, `VL53L0X`, **UART đa điểm Open-Drain `3,3 V`**), đối chiếu PCB công nghiệp & quét **`1.771` bộ trọng số (`--sweep`)** chốt `350/350/150/150` (`-3,5%` vs G) |
-| **Bước 7** | **Chế tạo mẫu & Kiểm thử** | Mã lõi `sim/` đạt **`29/29 PASS`**, `--bus` bắt **`3.240/3.240`** lỗi bit, `--fsm` trễ **`2.005 ms`** (`0,0%` sai); chạy thật **3 bo MCU chung bus (`~4 ms/vòng`, `0` lỗi)** + OLED mũi tên `32×32` + `VL53L0X` + 2 cổng Servo & **Bảng 7 kịch bản dự phòng** |
+| **Bước 7** | **Chế tạo mẫu & Kiểm thử** *(đang thực hiện: còn Khu B ô 1 và đèn, MQTT, gắn sàn, 4 phép đo)* | Mã lõi `sim/` đạt **`29/29 PASS`**, `--bus` bắt **`3.240/3.240`** lỗi bit, `--fsm` trễ **`2.005 ms`** (`0,0%` sai); chạy thật **3 bo MCU chung bus (`~4 ms/vòng`, `0` lỗi)** + OLED mũi tên `32×32` + `VL53L0X` + 2 cổng Servo & **Bảng 7 kịch bản dự phòng** |
 | **Bước 8–9** | **Thương mại hóa & Triển khai B2B** | Định hướng ngoài phạm vi học phần: lộ trình lên PCB công nghiệp `12–24 V` (TVS `SM712/SMBJ28A`, đầu đo `IP65`, giá SMT `< 15–25 USD/ô`) và giải pháp B2B cho bãi đỗ vừa `50–300 chỗ` |
 
 ## Kết quả mô phỏng và kiểm thử
@@ -89,10 +89,12 @@ Chi tiết nhật ký từng ngày ở `01-TIEN-DO.md`, kế hoạch ở `02-KE-
 ```bash
 cd firmware
 pio run -e esp32_master -t upload   # ESP32 qua cáp USB (CH340)
-pio run -e node_a -t upload         # Blue Pill Khu A qua ST-Link V2
-pio run -e node_b -t upload         # Blue Pill Khu B qua ST-Link V2
+pio run -e node_a_u3 -t upload      # Blue Pill Khu A qua ST-Link V2
+pio run -e node_b_od -t upload      # Blue Pill Khu B qua ST-Link V2
 pio device monitor -e esp32_master  # xem nhật ký ESP32, 115200
 ```
+
+Hai nút chung dây phải nạp đúng `node_a_u3` và `node_b_od` (TX open-drain). Không nối chung TX khi còn nạp bản `node_a`/`node_b` (TX đẩy kéo), hai chân sẽ chập.
 
 ## Chạy nhanh mô phỏng và kiểm thử
 
@@ -117,15 +119,15 @@ make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator
 | `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, **41 bảng**, 8 hình, **8 bài báo quốc tế `2013–2025`**, kiến trúc **UART đa điểm Open-Drain**, BOM `880.000 đ`, `FR01–FR10 / NFR01–NFR08`, link DOI bấm trực tiếp) |
 | `06-QUY-TRINH-9-BUOC.md` | Hồ sơ kỹ thuật chi tiết theo **Quy trình thiết kế hệ thống nhúng 9 bước** (khảo sát 3 phân khúc SP + **8 bài báo quốc tế** + 2 kho GitHub, kết luận khảo sát, `FR/NFR`, WBS, tính toán & dự phòng) |
 | `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ chuẩn HUST (**48 trang**, bao phủ đủ toàn bộ các bảng chi tiết, 2 trang khảo sát 8 bài báo, 8 hình vẽ & link DOI bấm trực tiếp) |
-| `Slide-ParkPilot-Nhom17-Canva.pptx` / `.pdf` | Bản slide thiết kế trên Canva (31 trang, đồng bộ **Quy trình thiết kế 9 bước**) |
+| `Slide-ParkPilot-Nhom17-Canva.pptx` / `.pdf` | Bản slide thiết kế trên Canva (31 trang, **bản cũ**: còn 3 bài báo, BOM 974.000 đ và MAX485). Bản dùng để bảo vệ là `Slide-ParkPilot-Nhom17.pptx` |
 | `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 29 ca kiểm thử |
-| `firmware/` | Project PlatformIO cho phần cứng thật: `esp32_master` (ESP32) và `node_a`/`node_b` (Blue Pill, có driver WS2812), dùng chung mã lõi trong `sim/` |
+| `firmware/` | Project PlatformIO cho phần cứng thật: `esp32_master` (ESP32) và `node_a_u3`/`node_b_od` (Blue Pill, có driver WS2812), dùng chung mã lõi trong `sim/` |
 | `01-TIEN-DO.md` | Nhật ký tiến độ dự án theo ngày |
 | `02-KE-HOACH.md` | Kế hoạch công việc, phân công, mốc kiểm tra |
 | `03-PHAN-CUNG.md` | Danh sách linh kiện, sơ đồ chân ESP32/STM32, cấp nguồn, khớp mức điện áp và mã khung |
 | `04-VIEC-CON-LAI.md` | Đối chiếu tiêu chí đánh giá và câu hỏi phản biện |
 | `05-KICH-BAN-BAO-VE.md` | Kịch bản trình bày 4 thành viên theo Quy trình 9 bước và hướng dẫn demo/sửa code tại chỗ |
-| `06-QUY-TRINH-9-BUOC.md` | Hồ sơ thiết kế tổng hợp đầy đủ theo **Quy trình 9 bước** (khảo sát sâu 3 phân khúc SP + 3 bài báo + 2 kho GitHub, phân công chi tiết, tính toán chọn linh kiện, tối ưu & kiểm thử) |
+| `06-QUY-TRINH-9-BUOC.md` | Hồ sơ thiết kế tổng hợp đầy đủ theo **Quy trình 9 bước** (khảo sát sâu 3 phân khúc SP + 8 bài báo + 2 kho GitHub, phân công chi tiết, tính toán chọn linh kiện, tối ưu & kiểm thử) |
 
 ## Nguồn tham chiếu kỹ thuật
 
