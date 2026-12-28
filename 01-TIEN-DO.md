@@ -6,16 +6,16 @@ Ghi theo ngày, mới nhất ở trên.
 
 | Nhánh | Tiến độ | Ghi chú |
 |---|---|---|
-| Khảo sát thị trường | Xong | 9 sản phẩm thương mại, có liên kết và thông số |
-| Khảo sát bài báo | Xong | **8 bài báo quốc tế (2013–2025, IEEE/MDPI)**, có bảng so sánh siêu chi tiết & DOI |
-| Khảo sát kho mã nguồn | Xong | 2 kho, đã tải về và đọc mã |
+| Khảo sát thị trường | Xong | 16 sản phẩm thương mại (13 hệ dẫn đường, 3 thiết bị dừng xe), có liên kết và thông số |
+| Khảo sát bài báo | Xong | **25 công trình khoa học (2004–2026)**: 8 bài phân tích sâu, 17 bài mở rộng, có DOI hoặc liên kết |
+| Khảo sát kho mã nguồn | Xong | 16 kho: 2 kho phân tích sâu, 14 kho đọc mã để đối chiếu |
 | Tái hiện kho tham chiếu | Xong phần kiểm thử đơn vị | Biên dịch sạch, 3 ca kiểm thử đều qua |
 | Chốt chỉ tiêu kỹ thuật | Xong | 12 ngưỡng, có đơn vị và lý do chọn |
 | Thiết kế kiến trúc | Xong | 4 tầng, 7 mô-đun |
 | Cấu trúc dữ liệu | Xong | Sơ đồ lớp 4 lớp |
 | Sơ đồ nối dây | Xong | Chốt **bus UART đa điểm Open-Drain 3,3 V** (bỏ mô-đun TTL–RS485 trên mô hình 1:64), Bảng 6.1, Hình 6 & 7 |
-| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ (41 bảng) | Đủ 4 thành viên, **8 bài báo quốc tế (`2013–2025`)**, bỏ TTL–RS485 sang bus UART Open-Drain `~4 ms`, BOM `880.000 đ`, bóng WS2812B rời `PB7`, OLED mũi tên `32×32`, `VL53L0X` chống nháy & 2 cổng Servo (28/12) |
-| Slide (`.pptx`) | Xong (48 trang, chuẩn HUST, theo Quy trình 9 bước) | Đủ toàn bộ bảng chi tiết của báo cáo (2 trang bảng 8 bài báo + link DOI bấm trực tiếp), đồng bộ phần cứng `28/12` |
+| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ (68 trang, 46 bảng) | Đủ 4 thành viên, **59 nguồn tham khảo**, lịch kế hoạch 1–25/12, bỏ TTL–RS485 sang bus UART Open-Drain `~4 ms`, BOM `880.000 đ`, bóng WS2812B rời `PB7`, OLED mũi tên `32×32`, `VL53L0X` chống nháy & 2 cổng Servo (28/12) |
+| Slide (`.pptx`) | Xong (58 trang, chuẩn HUST, theo Quy trình 9 bước) | Đủ toàn bộ bảng chi tiết của báo cáo (16 trang khảo sát, 6 trang kế hoạch và phân công, link bấm trực tiếp), đồng bộ phần cứng `28/12` |
 | Bản Slide Canva (`.pptx` / `.pdf`) | Giữ nguyên mốc đồng bộ 6 ô | Đã xuất `Slide-ParkPilot-Nhom17-Canva.pptx` & `.pdf` |
 | Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun MISRA-C + khung giao thức nhị phân CRC-16 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường |
 | Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch | `esp32_master` + `node_a_u3`/`node_b_od` (TX Open-Drain `3,3 V`), dùng chung mã lõi `sim/`; WS2812 `TIM4+DMA` trên `PB7` (`3 bóng/nút`); OLED mũi tên `32×32`; `VL53L0X` bù `-12 mm` + trễ `4 mm`; khóa 2 Servo cổng ngược chiều; lệnh Serial `1..7` (28/12) |
@@ -23,6 +23,14 @@ Ghi theo ngày, mới nhất ở trên.
 | Kho Git | Đã đồng bộ lên `main` (28/12) | https://github.com/ifiloveyouwillyoulov/park-pilot — đầy đủ `firmware/`, `sim/`, báo cáo, slide & hồ sơ 9 bước |
 | Đặt hàng linh kiện | Đã đủ 100% cho cấu hình chốt | ESP32, 2 Blue Pill 128 KB (+1 bo dự phòng), ST-Link V2, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED `0x3C`, `VL53L0X 0x29`, đèn giao thông 3 màu, nguồn DC riêng (**đã chốt bỏ mô-đun TTL–RS485 MAX485**) |
 | Lắp ráp mô hình | Xong trên bàn, còn gắn lên sàn 1:64 | Khu A đủ 6 IR + 3 bóng; Khu B chỉnh nốt IR ô 1 rồi cố định toàn bộ lên sàn `400 × 300 mm` |
+
+## 28/12/2026 (mở rộng khảo sát, lịch kế hoạch 1–25/12)
+
+- **Khảo sát thêm nguồn có thật, có liên kết:** 7 sản phẩm (`[39]`–`[45]`), 17 công trình khoa học (`[21]`–`[37]`), tài liệu ST của `VL53L0X` (`[38]`), 14 kho GitHub (`[46]`–`[59]`). Tổng: 16 sản phẩm, 25 công trình, 16 kho. 14 kho mới chỉ đọc mã, chưa biên dịch.
+- **Sửa số liệu không khớp nguồn gốc:** giá hệ dẫn đường theo Winsparking là siêu âm 300–500 và camera 400–800 USD/ô; ngưỡng đèn 3 giây là chỉ tiêu nhóm tự đặt (2 giây ổn định + tối đa 1 giây lọc và truyền), không phải số của Park Agility; kết quả các bài Mohandes, Bo Li, Qin, Messina, Lin, Laković ghi lại theo bài gốc.
+- **Bài Zhou & Li 2016 `[20]`:** chưa đọc được toàn văn, đã ghi rõ và không trích số liệu.
+- **Lịch kế hoạch 1–25/12/2026** thay khung 7 tuần. Bảng kế hoạch và thực tế để riêng hai cột, cột thực tế lấy từ nhật ký này.
+- **Báo cáo Word** 68 trang, 46 bảng, 9 hình. **Slide** 58 trang.
 
 ## 27/12/2026 (đủ 3 ô Khu A, 2 nút chung bus)
 

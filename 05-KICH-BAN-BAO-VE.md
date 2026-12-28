@@ -1,21 +1,21 @@
 # Kịch bản bảo vệ ParkPilot — Nhóm 17 (Theo Quy trình thiết kế 9 bước)
 
-Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoint chuẩn HUST 48 trang đầy đủ bảng & link** (`Slide-ParkPilot-Nhom17.pptx`) và Báo cáo Word 41 bảng (`Bao-cao-ParkPilot-Nhom17.docx`). Tổng thời lượng trình bày dự kiến **13–15 phút** (tập trung rõ **2 trọng tâm: Khảo sát sâu 3 phân khúc SP + 8 bài báo quốc tế (`2013–2025`) + 2 kho GitHub + Kết luận sau khảo sát & Phân công + Bàn giao tệp theo hạn**).
+Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoint chuẩn HUST 58 trang đầy đủ bảng & link** (`Slide-ParkPilot-Nhom17.pptx`) và Báo cáo Word 46 bảng (`Bao-cao-ParkPilot-Nhom17.docx`). Tổng thời lượng trình bày dự kiến **13–15 phút** (tập trung rõ **2 trọng tâm: Khảo sát 16 sản phẩm + 25 công trình + 16 kho GitHub + Kết luận sau khảo sát & Phân công + Kế hoạch 1–25/12**). Slide bảng khảo sát mở rộng (8, 11–13, 16, 17) chỉ lướt 10–15 giây mỗi trang, để thầy mở khi hỏi.
 
 ---
 
 ## 1. Phân chia thời lượng và thứ tự trình bày theo Quy trình 9 bước
 
-| Thứ tự / Bước | Thành viên (MSSV) | Slide PPTX (48 tr) | Thời lượng | Trọng tâm trình bày |
+| Thứ tự / Bước | Thành viên (MSSV) | Slide PPTX (58 tr) | Thời lượng | Trọng tâm trình bày |
 |---|---|---|---|---|
-| **Mở đầu & Bước 1A** | **Lê Tuấn Minh** (202414936) | Slide 1 – 4 | ~1,5 phút | Đặt vấn đề tầng hầm (5W1H), phân biệt dẫn đường PGS vs. đỗ tự động & 5 công nghệ đầu đo |
-| **Bước 1B (Survey SP & 8 Báo)** | **Trần Minh Hiệp** (202414909) | Slide 5 – 8 | ~2,5 phút | Khảo sát kỹ **3 phân khúc sản phẩm thương mại** (9 SP kèm giá & link) & **2 trang bảng so sánh 8 bài báo quốc tế (`2013–2025`)** |
-| **Bước 1C (GitHub & Kết luận)** | **Võ Phan Phượng Hy** (202414919) | Slide 9 – 11 | ~2 phút | Bảng **2 kho GitHub**, biên dịch tái hiện (`3/3 PASS`), 3 khoảng trống & **Bảng 3.3 Kết luận sau khảo sát** |
-| **Bước 2 (SPEC & FR/NFR)** | **Vũ Thành Lâm** (202414929) | Slide 12 – 17 | ~2 phút | Mã hóa **`FR01–FR10` & `NFR01–NFR08`**, đặc tả I/O (`3,3 V`), bảng chân lý ô & **12 ngưỡng SPEC** |
-| **Bước 3 (Kế hoạch & Bàn giao)** | **Lê Tuấn Minh** (202414936) | Slide 18 – 20 | ~1,5 phút | Khung SMART, WBS 7 tuần (2 nhánh, 3 giao diện), phân công 4 người & **Bảng 7.3b bàn giao tệp theo hạn** |
-| **Bước 4 (Sơ đồ khối & API)** | **Minh · Lâm · Hy** | Slide 21 – 32 | ~2,5 phút | Luồng dữ liệu, 4 tầng / 7 module, vòng lặp 500 ms, khung nhị phân `CRC-16` trên **bus UART Open-Drain**, FSM, MISRA-C, **`.elf` & API MQTT** |
-| **Bước 5 – 6 (Tính toán & Tối ưu)** | **Trần Minh Hiệp · Lê Tuấn Minh** | Slide 33 – 41 | ~2 phút | Hình học IR, nguồn `5V–3A` tách nhánh, **bỏ TTL–RS485 sang UART Open-Drain `3,3 V`**, BOM `880k`, PCB & quét `1.771` `--sweep` |
-| **Bước 7 – 9 (Kiểm thử & Dự phòng)** | **Lê Tuấn Minh** (202414936) | Slide 42 – 48 | ~1,5 phút | Mô phỏng 30 xe / 1.000 KB, `29/29 PASS`, **3 bo MCU chung bus `~4 ms` + đủ ngoại vi**, **Bảng 7.10 Sự cố – Dự phòng** & Bước 8–9 |
+| **Mở đầu & Bước 1A** | **Lê Tuấn Minh** (202414936) | Slide 1 – 5 | ~1,5 phút | Phạm vi khảo sát, đặt vấn đề tầng hầm (5W1H), phân biệt dẫn đường PGS vs. đỗ tự động & 5 công nghệ đầu đo |
+| **Bước 1B (Sản phẩm & Bài báo)** | **Trần Minh Hiệp** (202414909) | Slide 6 – 13 | ~2,5 phút | **16 sản phẩm** (9 phân tích theo 3 phân khúc, 7 bổ sung), **8 bài phân tích sâu** và **17 bài mở rộng**; Lâm nói trang 11, Minh nói trang 12 |
+| **Bước 1C (GitHub & Kết luận)** | **Võ Phan Phượng Hy** (202414919) | Slide 14 – 18 | ~2 phút | **2 kho phân tích sâu**, biên dịch tái hiện (`3/3 PASS`), 3 khoảng trống, 14 kho đối chiếu & **Bảng 3.3 Kết luận sau khảo sát** |
+| **Bước 2 (SPEC & FR/NFR)** | **Vũ Thành Lâm** (202414929) | Slide 19 – 24 | ~2 phút | Mã hóa **`FR01–FR10` & `NFR01–NFR08`**, đặc tả I/O (`3,3 V`), bảng chân lý ô & **12 ngưỡng SPEC** |
+| **Bước 3 (Kế hoạch & Bàn giao)** | **Lê Tuấn Minh** (202414936) | Slide 25 – 30 | ~1,5 phút | Khung SMART, lịch kế hoạch 1–25/12 (Hình 7b), **Bảng 7.1b kế hoạch và thực tế**, phân công 4 người theo tuần (Bảng 7.3c) |
+| **Bước 4 (Sơ đồ khối & API)** | **Minh · Lâm · Hy** | Slide 31 – 42 | ~2,5 phút | Luồng dữ liệu, 4 tầng / 7 module, vòng lặp 500 ms, khung nhị phân `CRC-16` trên **bus UART Open-Drain**, FSM, MISRA-C, **`.elf` & API MQTT** |
+| **Bước 5 – 6 (Tính toán & Tối ưu)** | **Trần Minh Hiệp · Lê Tuấn Minh** | Slide 43 – 51 | ~2 phút | Hình học IR, nguồn `5V–3A` tách nhánh, **bỏ TTL–RS485 sang UART Open-Drain `3,3 V`**, BOM `880k`, PCB & quét `1.771` `--sweep` |
+| **Bước 7 – 9 (Kiểm thử & Dự phòng)** | **Lê Tuấn Minh** (202414936) | Slide 52 – 58 | ~1,5 phút | Mô phỏng 30 xe / 1.000 KB, `29/29 PASS`, **3 bo MCU chung bus `~4 ms` + đủ ngoại vi**, **Bảng 7.10 Sự cố – Dự phòng** & Bước 8–9 |
 
 ---
 
@@ -23,23 +23,26 @@ Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoin
 
 ### A. Bước 1 — Xác định nhu cầu & Khảo sát hiện trạng *(Trọng tâm số 1)*
 - **Minh (Mở đầu & Bước 1A):** Nêu gọn nhu cầu bãi đỗ tầng hầm (>80% lấp đầy, mất GPS, xe đi lòng vòng & đỗ đè vạch); chốt rõ ParkPilot là **hệ dẫn đường & điều phối chỗ đỗ (người tự lái)**, không phải hệ cơ khí pallet/robot.
-- **Hiệp (3 phân khúc sản phẩm & 8 bài báo khoa học):**
+- **Hiệp (16 sản phẩm & 25 công trình khoa học):**
   - Chỉ vào **bảng 3 phân khúc sản phẩm**:
-    1. *Cao cấp (150–300 USD/ô — Park Agility, INDECT, Hikvision):* Học ngưỡng đổi đèn `2–3 s` và tính năng bắt đỗ lệch, nhưng không gộp 6 ô như INDECT và không dùng Camera AI tốn Server.
-    2. *Tầm trung (60–150 USD/ô — Entry2Exit, Kyosis, Omnitec):* Học lọc nhiễu tại đầu đo (`< 1%` sai), hiển thị phân cấp 3 lớp và phân loại xe, nhưng khắc phục việc để tài xế tự chọn ô.
-    3. *Phổ thông dân dụng (15–50 USD — Swann, Hella PDC, Mazda 3):* Học dẫn dừng 3 vùng `Xanh – Cam – Đỏ` (`90 / 60 / 30 cm`), đưa cảm biến cố định lên vách ô bằng `VL53L0X`.
-  - Chỉ vào **2 bảng so sánh 8 bài báo quốc tế (`2013 – 2025`)**:
-    1. *Nhóm Thuật toán điều phối & Chọn ô (`[1] Geng 2013`, `[3] Bo Li 2017`, `[16] Zhaobo Qin 05/2024`):* Từ giảm `50,1%` thời gian đỗ nhờ giữ chỗ + baseline **G** (Geng), mở rộng MADM (Bo Li) tới chọn đích danh từng ô có xét độ khó không gian quanh ô (Qin 2024), số nguyên hóa `int32_t ×1000` chuẩn MISRA-C + giữ chỗ `60 s`.
-    2. *Nhóm Cảm biến, `VL53L0X`, Bus dây & Kiến trúc ESP32+MQTT (`[2] Mohandes 2019`, `[17] Messina 09/2025`, `[18] Lin IEEE T-ITS 2017`, `[19] Laković 2019`, `[20] Zhou & Li 2016`):* Bảo chứng chọn cặp IR kép `3,3 V` trong hầm kín (tránh nắng ngoài trời & multipath siêu âm), bù offset `-12 mm` + trễ `4 mm` + lọc `3 mẫu` cho `VL53L0X`, kiến trúc **ESP32 tự hành cục bộ + MQTT không chặn (`2025`)** và mạng chủ–tớ khung nhị phân `CRC-16/MODBUS`.
-- **Hy (2 kho mã nguồn mở GitHub & Tái hiện):**
+    1. *Cao cấp (hệ camera 400–800 USD/ô — Park Agility, INDECT, Hikvision):* Học cách mỗi ô một đèn và tính năng bắt đỗ lệch, nhưng không gộp tới 6 ô bằng camera như INDECT Upsolut và không dùng Camera AI tốn Server.
+    2. *Tầm trung (hệ siêu âm 300–500 USD/ô — Entry2Exit, Kyosis, Omnitec):* Học lọc nhiễu tại đầu đo (`< 1%` sai), hiển thị phân cấp 3 lớp và phân loại xe, nhưng khắc phục việc để tài xế tự chọn ô.
+    3. *Phổ thông dân dụng (Swann 19,99 USD/bộ — Swann, Hella PDC, Mazda 3):* Học dẫn dừng 3 vùng `Xanh – Cam – Đỏ` (`90 / 60 / 30 cm`), đưa cảm biến cố định lên vách ô bằng `VL53L0X`.
+  - Trang 8 (7 sản phẩm bổ sung): chỉ cần nói SWARCO và Elefine cũng nối RS-485, mỗi ô một cảm biến; KPS là nhà cung cấp trong nước.
+  - Chỉ vào **2 bảng 8 bài phân tích sâu**, rồi lướt **3 bảng 17 bài mở rộng**. Nên nói rõ Shoup `[21]` và Weinberger `[22]` cho số ngược nhau, nên nhóm chỉ so với đối chứng G:
+    1. *Nhóm Thuật toán điều phối & Chọn ô (`[1] Geng 2013`, `[3] Bo Li 2017`, `[16] Zhaobo Qin 05/2024`):* Từ giảm `50,1%` thời gian đỗ nhờ giữ chỗ + baseline **G** (Geng), mở rộng MADM (Bo Li) tới chọn đích danh từng ô theo quãng đi bộ và loại ô (Qin 2024), số nguyên hóa `int32_t ×1000` chuẩn MISRA-C + giữ chỗ `60 s`.
+    2. *Nhóm Cảm biến, `VL53L0X`, Bus dây & Kiến trúc ESP32+MQTT (`[2] Mohandes 2019`, `[17] Messina 09/2025`, `[18] Lin IEEE T-ITS 2017`, `[19] Laković 2019`, `[20] Zhou & Li 2016`):* IR hợp bãi trong nhà (Fahim 2021 `[25]`), siêu âm đúng 100% và camera 98% (Mohandes); bù offset `-12 mm` + trễ `4 mm` + lọc `3 mẫu` cho `VL53L0X`, kiến trúc **ESP32 tự hành cục bộ + MQTT không chặn (`2025`)** và bus RS-485 ở bãi đỗ. *Bài Zhou & Li nhóm chưa đọc được toàn văn, nếu thầy hỏi thì nói thẳng.*
+- **Hy (16 kho GitHub & Tái hiện):**
+  - 14 kho đối chiếu (trang 16, 17): phần lớn so ngưỡng cứng, bốn kho có lọc nhiều mẫu, không kho nào có hàm chi phí theo quãng đường. Nói rõ là đọc mã, chưa biên dịch.
   - Đối chiếu kỹ 2 kho: `adwar1209` (7 tệp, 380 dòng ESP-IDF, 4×HC-SR04 `< 50 cm`, timeout `30 ms`, gửi MQTT định kỳ `2 s`, không license, thiếu lọc nhiễu & cổng) vs. `aymanmali` (MIT, 63 tệp, khung RS-485 `0xAA 0x55` `115.200 bps`, CRC-16 `0xA001`, watchdog `15 s`, PCB `12–24 V`).
   - Nhấn mạnh đã tải & biên dịch sạch `clang -Wall -Wextra -Werror -std=c99` (`0 cảnh báo`, `3/3 PASS`, vector `"123456789" → 0x4B37`), phát hiện **3 khoảng trống cốt lõi**: (1) `backend/state.py` chỉ chọn khu nhiều ô trống nhất (= **Đối chứng G**), (2) thiếu hàm `encode` ở MCU nên nút không trả lời được, (3) thiếu lọc nhiễu & bắt đỗ lệch.
 
 ### B. Bước 2 — Yêu cầu kỹ thuật (SPEC) *(Lâm)*
-- Trình bày 4 nhóm đầu vào (nhấn mạnh **12 cảm biến IR ô + 2 IR cổng đều cấp 3,3 V**), 5 nhóm đầu ra và 12 ngưỡng SPEC — chỉ rõ mọi con số đều có nguồn gốc từ khảo sát Bước 1 (`≤ 3 s`, `115.200 bps`, `120 Ω`, ổn định `2 s / 5 s`, giữ chỗ `60 s`, watchdog `15 s`).
+- Trình bày 4 nhóm đầu vào (nhấn mạnh **12 cảm biến IR ô + 2 IR cổng đều cấp 3,3 V**), 5 nhóm đầu ra và 12 ngưỡng SPEC — chỉ rõ ngưỡng nào lấy từ khảo sát, ngưỡng nào nhóm tự đặt (`≤ 3 s` là tự đặt: 2 s ổn định + tối đa 1 s lọc và truyền; `115.200 bps`, `120 Ω`, ổn định `2 s / 5 s`, giữ chỗ `60 s`, watchdog `15 s`).
 
 ### C. Bước 3 — Lập kế hoạch & Phân công công việc *(Trọng tâm số 2 — Minh)*
-- Nêu chiến lược **2 nhánh song song** (Phần mềm `sim/` chạy ngay Tuần 1 không chờ linh kiện; Phần cứng nằm trên đường tới hạn 7 tuần) nhờ chốt cứng **3 hợp đồng giao diện** (`rs485_protocol.h`, `slot_state.h`, sơ đồ chân `03-PHAN-CUNG.md`).
+- Nêu chiến lược **2 nhánh song song** (Phần mềm `sim/` không chờ linh kiện; Phần cứng nằm trên đường tới hạn của lịch 1–25/12) nhờ chốt cứng **3 hợp đồng giao diện** (`rs485_protocol.h`, `slot_state.h`, sơ đồ chân `03-PHAN-CUNG.md`).
+- Chỉ vào **Hình 7b** (kế hoạch) rồi **Bảng 7.1b**: nói rõ đây là lịch kế hoạch, cột bên cạnh là ngày thật theo nhật ký (chốt đề tài 11/12; Khu B, MQTT, gắn sàn và 4 phép đo chưa xong).
 - Chỉ rõ trên **Bảng phân công 4 thành viên**: ranh giới phân công trùng khít ranh giới module mã nguồn và khối mạch, mỗi người đều có đầu việc khảo sát, tính toán, tệp code C/C++ và bộ lệnh kiểm chứng độc lập.
 
 ### D. Bước 4 — Thiết kế sơ đồ khối *(Minh, Lâm, Hy)*

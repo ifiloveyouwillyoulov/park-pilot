@@ -28,9 +28,9 @@ Toàn bộ hồ sơ thiết kế, hai bộ Slide thuyết trình và kịch bả
 
 | Bước | Giai đoạn quy trình | Trọng tâm & Kết quả trong dự án ParkPilot |
 |---|---|---|
-| **Bước 1** | **Xác định nhu cầu & Khảo sát** | Khảo sát sâu **3 phân khúc sản phẩm thương mại** (9 SP kèm giá & link), **8 bài báo quốc tế (`2013–2025`, IEEE/MDPI)** và **2 kho GitHub** (`adwar1209`, `aymanmali` MIT — `3/3 PASS`); lập **Bảng kết luận tổng hợp sau khảo sát** & chốt 5 HLR |
+| **Bước 1** | **Xác định nhu cầu & Khảo sát** | Khảo sát **16 sản phẩm thương mại**, **25 công trình khoa học (`2004–2026`)** và **16 kho GitHub** (đã biên dịch, chạy `3/3 PASS` kho `aymanmali` MIT), có liên kết từng nguồn; lập **Bảng kết luận tổng hợp sau khảo sát** & chốt 5 HLR |
 | **Bước 2** | **Xác định yêu cầu kỹ thuật (SPEC)** | Hệ thống hóa **10 yêu cầu chức năng (`FR01–FR10`)** và **8 yêu cầu phi chức năng (`NFR01–NFR08`)**, đặc tả I/O (`3,3 V`), bảng chân lý ô đỗ và **12 ngưỡng SPEC định lượng** truy vết xuyên suốt |
-| **Bước 3** | **Lập kế hoạch & Phân công** | Khung SMART (`< 1,2 triệu`, `7 tuần`), 2 nhánh song song, 3 giao diện chốt sớm, phân công 4 vai trò và **Bảng bàn giao tệp cụ thể kèm hạn hoàn thành** |
+| **Bước 3** | **Lập kế hoạch & Phân công** | Khung SMART (`< 1,2 triệu`, lịch kế hoạch `1–25/12/2026`), 2 nhánh song song, 3 giao diện chốt sớm, phân công 4 vai trò, **kế hoạch 15 việc đối chiếu thực tế** và **bảng việc theo người, theo tuần** |
 | **Bước 4** | **Thiết kế sơ đồ khối** | Sơ đồ khối phần cứng phân tán trên **bus UART đa điểm Open-Drain `3,3 V`** (bỏ mô-đun trung gian `TTL–RS485`), kiến trúc 4 tầng / 7 mô-đun, dung lượng `.elf`, khung nhị phân `CRC-16/MODBUS`, API MQTT & FSM 5 trạng thái |
 | **Bước 5** | **Tính toán thiết kế & Chọn linh kiện** | Tính hình học ô `1:64` (IR `7 cm`), dòng đỉnh `2,43 A → nguồn 5V–3A` tách 2 nhánh, bus `115.200 bps` quét `~4 ms`, xử lý 3 giao diện `5 V/3,3 V` (`14 IR cấp 3,3 V`), `TIM4+DMA` `800 kHz`, `VL53L0X` chống nháy & BOM **`880.000 đ`** |
 | **Bước 6** | **Chọn phương án tối ưu** | Bảng so sánh đa tiêu chí tối ưu phần cứng (`STM32 Blue Pill`, `2×IR MH-IR01`, `VL53L0X`, **UART đa điểm Open-Drain `3,3 V`**), đối chiếu PCB công nghiệp & quét **`1.771` bộ trọng số (`--sweep`)** chốt `350/350/150/150` (`-3,5%` vs G) |
@@ -51,9 +51,9 @@ Toàn bộ hồ sơ thiết kế, hai bộ Slide thuyết trình và kịch bả
 
 | Giai đoạn | Hạng mục | Trạng thái | Kết quả đạt được |
 |---|---|---|---|
-| 1 | Khảo sát & chốt chỉ tiêu SPEC | ✅ Hoàn thành | 9 sản phẩm thương mại, **8 bài báo quốc tế (`2013–2025`, IEEE/MDPI)**, 2 kho GitHub, 12 ngưỡng kỹ thuật |
+| 1 | Khảo sát & chốt chỉ tiêu SPEC | ✅ Hoàn thành | 16 sản phẩm thương mại, 25 công trình khoa học (8 phân tích sâu, 17 mở rộng), 16 kho GitHub (2 phân tích sâu, 14 đối chiếu), 12 ngưỡng kỹ thuật |
 | 2 | Thiết kế kiến trúc & mã lõi C99/MISRA-C (`sim/`) | ✅ Hoàn thành | Kiến trúc 4 tầng / 7 mô-đun, quy mô 6 ô (2 khu × 3 ô), **29/29 test PASS**, giảm 3,5% tổng quãng đường |
-| 3 | Báo cáo cuối kỳ & Slide thuyết trình | ✅ Hoàn thành | Báo cáo Word 8 chương (**41 bảng**, **8 bài báo quốc tế**, kiến trúc **UART đa điểm Open-Drain**, BOM `880.000 đ`, link DOI bấm được) + Slide PowerPoint **48 trang** đầy đủ bảng |
+| 3 | Báo cáo cuối kỳ & Slide thuyết trình | ✅ Hoàn thành | Báo cáo Word 8 chương (68 trang, **46 bảng**, 9 hình, **59 nguồn tham khảo**, kiến trúc **UART đa điểm Open-Drain**, BOM `880.000 đ`, link DOI bấm được) + Slide PowerPoint **58 trang** đầy đủ bảng |
 | 4 | Firmware PlatformIO (`firmware/`) | ✅ Hoàn thành | `esp32_master` + `node_a_u3`/`node_b_od` (TX Open-Drain `3,3 V`) dùng chung mã lõi `sim/`, driver WS2812 `TIM4+DMA` (`PB7`), OLED mũi tên `32×32`, `VL53L0X` chống nháy, 2 cổng Servo đối xứng |
 | 5 | Nạp mạch & chạy đồng thời 3 bo + ngoại vi | ✅ Hoàn thành | Cả 2 nút STM32 chạy chung **bus UART Open-Drain** (`~4 ms/vòng`, `0` lỗi, bỏ mô-đun `MAX485`); Khu A đủ 3 ô; `OLED 0x3C`, `VL53L0X 0x29` + đèn giao thông 3 màu, 2 IR cổng + 2 Servo đã chạy chuẩn |
 | 6 | Cố định lên sàn mô hình `1:64` & đo nghiệm thu | 🔄 Đang hoàn thiện | Chỉnh nốt IR ô 1 Khu B, gắn cố định lên sàn `400 × 300 mm` và thực hiện 4 bài đo vật lý |
@@ -116,9 +116,9 @@ make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator
 
 | Tệp / Thư mục | Nội dung |
 |---|---|
-| `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, **41 bảng**, 8 hình, **8 bài báo quốc tế `2013–2025`**, kiến trúc **UART đa điểm Open-Drain**, BOM `880.000 đ`, `FR01–FR10 / NFR01–NFR08`, link DOI bấm trực tiếp) |
-| `06-QUY-TRINH-9-BUOC.md` | Hồ sơ kỹ thuật chi tiết theo **Quy trình thiết kế hệ thống nhúng 9 bước** (khảo sát 3 phân khúc SP + **8 bài báo quốc tế** + 2 kho GitHub, kết luận khảo sát, `FR/NFR`, WBS, tính toán & dự phòng) |
-| `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ chuẩn HUST (**48 trang**, bao phủ đủ toàn bộ các bảng chi tiết, 2 trang khảo sát 8 bài báo, 8 hình vẽ & link DOI bấm trực tiếp) |
+| `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, **46 bảng**, 9 hình, **16 sản phẩm, 25 công trình, 16 kho GitHub**, lịch kế hoạch 1–25/12, kiến trúc **UART đa điểm Open-Drain**, BOM `880.000 đ`, `FR01–FR10 / NFR01–NFR08`, link DOI bấm trực tiếp) |
+| `06-QUY-TRINH-9-BUOC.md` | Hồ sơ kỹ thuật chi tiết theo **Quy trình thiết kế hệ thống nhúng 9 bước** (khảo sát 16 sản phẩm + **25 công trình khoa học** + 16 kho GitHub, kết luận khảo sát, `FR/NFR`, WBS, tính toán & dự phòng) |
+| `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ chuẩn HUST (**58 trang**, 16 trang khảo sát ở Bước 1, 6 trang kế hoạch và phân công ở Bước 3, 9 hình vẽ, link bấm trực tiếp) |
 | `Slide-ParkPilot-Nhom17-Canva.pptx` / `.pdf` | Bản slide thiết kế trên Canva (31 trang, **bản cũ**: còn 3 bài báo, BOM 974.000 đ và MAX485). Bản dùng để bảo vệ là `Slide-ParkPilot-Nhom17.pptx` |
 | `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 29 ca kiểm thử |
 | `firmware/` | Project PlatformIO cho phần cứng thật: `esp32_master` (ESP32) và `node_a_u3`/`node_b_od` (Blue Pill, có driver WS2812), dùng chung mã lõi trong `sim/` |
@@ -127,9 +127,11 @@ make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator
 | `03-PHAN-CUNG.md` | Danh sách linh kiện, sơ đồ chân ESP32/STM32, cấp nguồn, khớp mức điện áp và mã khung |
 | `04-VIEC-CON-LAI.md` | Đối chiếu tiêu chí đánh giá và câu hỏi phản biện |
 | `05-KICH-BAN-BAO-VE.md` | Kịch bản trình bày 4 thành viên theo Quy trình 9 bước và hướng dẫn demo/sửa code tại chỗ |
-| `06-QUY-TRINH-9-BUOC.md` | Hồ sơ thiết kế tổng hợp đầy đủ theo **Quy trình 9 bước** (khảo sát sâu 3 phân khúc SP + 8 bài báo + 2 kho GitHub, phân công chi tiết, tính toán chọn linh kiện, tối ưu & kiểm thử) |
+| `06-QUY-TRINH-9-BUOC.md` | Hồ sơ thiết kế tổng hợp đầy đủ theo **Quy trình 9 bước** (khảo sát 16 sản phẩm + 25 công trình + 16 kho GitHub, kế hoạch và phân công chi tiết, tính toán chọn linh kiện, tối ưu & kiểm thử) |
 
 ## Nguồn tham chiếu kỹ thuật
+
+Bảng dưới là các nguồn dùng trực tiếp trong thiết kế. Danh mục đủ 59 nguồn có liên kết nằm ở cuối [`06-QUY-TRINH-9-BUOC.md`](06-QUY-TRINH-9-BUOC.md) và trong báo cáo Word.
 
 | Nguồn | Vai trò |
 |---|---|
