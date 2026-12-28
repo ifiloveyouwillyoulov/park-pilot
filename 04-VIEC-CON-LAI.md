@@ -1,4 +1,4 @@
-# Việc còn lại & Cẩm nang bàn giao / bảo vệ (cập nhật 21/12/2026)
+# Việc còn lại & Cẩm nang bàn giao / bảo vệ (cập nhật 28/12/2026)
 
 Tài liệu tổng hợp danh sách việc phần cứng còn lại để các thành viên trong nhóm kéo Git về làm tiếp, kèm bảng phân công trình bày, đối chiếu tiêu chí đánh giá và câu hỏi phản biện.
 
@@ -17,28 +17,22 @@ Bảng chân và tình trạng từng dây nối: `03-PHAN-CUNG.md` mục 0, 3, 
 8. [x] 22/12: chạy trọn vòng **cảm biến IR ô 1 (`PA0/PA1`, 3,3 V) → STM32 → ESP32 → lệnh đèn → bóng WS2812B** trên bo Khu A; ESP32 hạ chu kỳ hỏi xuống 100 ms (`BUS_PERIOD_MS`).
 9. [x] 21/12: 2 servo SG90 (`GPIO18/19`) chạy bằng **nguồn DC riêng** (GND chung với ESP32), không reset; đóng 667 µs, mở 1667 µs.
 10. [x] 23/12: OLED SSD1306 0,96" trên `GPIO21/22` nhận ở `0x3C`, lệnh thử `4` chạy đủ.
-11. [x] 27/12: Khu A đủ 6 IR (`PA0–PA5`) + 3 bóng (1 bóng/ô), cả 3 ô ra đúng trống/có xe/đỗ lệch.
-12. [x] 27/12: **2 nút chạy chung bus** nối thẳng UART, TX open-drain (`node_a_u3` bus `B10/B11`, `node_b_od` bus `A9/A10`): cả 2 ONLINE, không lỗi, vòng hỏi ~4 ms. Lệnh `5` của ESP32 để kiểm dây bus.
+11. [x] 27/12: Khu A đủ 6 IR (`PA0–PA5`) + 3 bóng `WS2812B` rời (`WS2812_NLED = 3`, 1 bóng/ô), cả 3 ô ra đúng trống/có xe/đỗ lệch.
+12. [x] 27/12: **Chốt bỏ mô-đun trung gian `TTL ↔ RS-485` (`MAX485`) trên mô hình `1:64`**, chạy chính thức **2 nút STM32 chung bus UART đa điểm Open-Drain `3,3 V`** (`node_a_u3` bus `B10/B11`, `node_b_od` bus `A9/A10`) mang nguyên vẹn khung nhị phân `CRC-16/MODBUS`: cả 2 `ONLINE` đồng thời, `0` lỗi khung, vòng hỏi **`~4 ms`**.
+13. [x] 27/12: **`OLED 0x3C` + `VL53L0X 0x29` + Đèn giao thông 3 màu (`D14/D13/D33`):** OLED vẽ mũi tên lớn `32×32` gợi ý `TRAI / PHAI` + ô được cấp; `VL53L0X` bù `-12 mm`, ngưỡng `22 / 42 / 65 mm`, trễ `4 mm` + lọc bền vững `3 mẫu` chạy mượt không nháy.
+14. [x] 27–28/12: **2 IR cổng (`D23, D25`) + 2 Servo cổng (`D18, D19`) lắp đối xứng:** chốt `D18` đóng `667 µs` ↔ mở `1.667 µs`, `D19` đóng `1.667 µs` ↔ mở `667 µs`, trễ đóng `2,0 s`, tự thử cấp lại mỗi `2,0 s` khi xe chờ lúc đầy, bổ sung lệnh Serial `5, 6, 7`.
+15. [x] 28/12: Mở rộng khảo sát lên **8 bài báo khoa học quốc tế (`2013–2025`, IEEE/MDPI)** và đồng bộ toàn bộ kiến trúc **UART đa điểm Open-Drain** + BOM **`880.000 VNĐ`** vào Báo cáo Word & Slide PowerPoint.
 
 ### Việc cần làm tiếp (cho thành viên nhận bàn giao)
-1. [ ] **Khu B: chỉnh/thay IR ô 1.** `PA0` không bao giờ thấy, `PA1` luôn thấy (đọc qua ST-Link 27/12), nên ô 1 kẹt đỗ lệch. Kiểm đèn báo trên mạch IR, vặn biến trở, hoặc thay; sau đó che thử đủ 3 ô Khu B.
-2. [ ] **Bus RS-485 thật (khi bảo vệ cần dây dài):**
-   - Mới có **1 mô-đun MAX485**, cần 3: 1 mô-đun 3,3 V cho ESP32 (`GPIO17`→DI, `GPIO16`←RO, `GPIO4`→DE+RE) và 1 `MAX485` cho mỗi nút (DI/RO vào chân bus của nút, `PA8`→DE+RE), nối chung `GND`, 2 trở `120 Ω` ở 2 đầu mút bus.
-   - **Không đặt 1 mô-đun ở giữa** (đã thử 27/12: chặn tín hiệu). Khi lắp RS-485 thì nạp lại bản thường (`node_a`/`node_b`, TX đẩy kéo); Khu A nếu vẫn dùng `B10/B11` thì cần thêm bản `node_a_u3` không open-drain.
-3. [ ] **Chỉnh cảm biến khi lên mô hình:** IR cấp **3,3 V** (chân `PA0–PA7` không chịu 5 V), vặn biến trở nhận xe ở ~7 cm. Nhóm có khoảng 14–16 module IR (cần 12 ô + 2 cổng).
-4. [ ] **Nguồn bóng khi lắp đủ 6 bóng:** lấy 5 V từ **nguồn DC riêng** thay vì chân 5V của Blue Pill, kèm tụ `1000 µF`, GND chung.
-5. [ ] **Đấu nốt ngoại vi phía bộ trung tâm ESP32:**
-   - Cảm biến khoảng cách `VL53L0X` (`0x29`) chung I2C với OLED trên `GPIO21` (SDA) / `GPIO22` (SCL).
-   - 2 cảm biến IR cổng vào/ra (`GPIO23`, `GPIO25`), cấp 3,3 V, nối thẳng không cần chia áp.
-   - Servo: xác nhận chiều quay khi gắn thanh chắn, sửa Bảng 2.2 báo cáo (đang ghi 1000/2000 µs).
-6. [ ] **Chốt các chân GPIO giả định trên ESP32:**
-   - Xác nhận chân thực tế cho đèn mũi tên nút giao (`GPIO26/27/32`) và đèn dẫn dừng 3 vùng (`GPIO33/13/14`) đang đánh dấu `GIẢ ĐỊNH` trong `firmware/src/esp32_master/config.h`, rồi ghi chính thức vào mục 3 của `03-PHAN-CUNG.md`.
-7. [ ] **Cấu hình MQTT & hoàn thiện mô hình 1:64:**
+1. [ ] **Khu B: chỉnh/thay IR ô 1 và lắp đủ 3 bóng `WS2812B`.** `PA0` không bao giờ thấy, `PA1` luôn thấy (đọc qua ST-Link 27/12), nên ô 1 kẹt đỗ lệch. Kiểm đèn báo trên mạch IR, vặn biến trở, hoặc thay; sau đó che thử đủ 3 ô Khu B.
+2. [ ] **Chỉnh cảm biến khi cố định lên sàn mô hình `1:64` (`400 × 300 mm`):** IR cấp **3,3 V** (chân `PA0–PA7` không chịu 5 V), vặn biến trở nhận xe ở `~7 cm`.
+3. [ ] **Nguồn bóng khi lắp đủ 6 bóng:** lấy `5 V` từ **nguồn DC riêng** thay vì chân `5V` của Blue Pill, kèm tụ `1000 µF`, `GND` chung toàn hệ thống.
+4. [ ] **Cấu hình MQTT & đo nghiệm thu 4 phép đo vật lý:**
    - Chép `firmware/src/esp32_master/secrets.example.h` thành `secrets.h` để thử Wi-Fi/MQTT (`parkpilot/status`, `parkpilot/alert`, `parkpilot/online`).
-   - Lắp toàn bộ lên sàn mô hình 6 ô (tỉ lệ 1:64, xe Hot Wheels) và đo kiểm thực nghiệm.
-8. [ ] **Quản trị kho Git & hồ sơ nhóm:**
-   - Đảm bảo đã mời đủ 3 thành viên (Hy, Lâm, Hiệp) vào **Settings → Collaborators** trên GitHub để mỗi bạn tự `git pull` / `git push` phần việc của mình.
-   - Giữ nhãn dán **A** và **B** trên 2 bo STM32 128 KB (chip clone có UID = 0 nên không phân biệt được qua UID; nếu lẫn thì đọc byte đầu biến `g_node` qua ST-Link: `01` = A, `02` = B). Bo A chạy bus trên `B10/B11`, bo B trên `A9/A10`.
+   - Lắp cố định lên sàn mô hình 6 ô (tỉ lệ `1:64`, xe Hot Wheels) và thực hiện 4 bài đo nghiệm thu (quay 60 fps, 100 lượt vào/ra, thước kẹp dẫn dừng, DMM đo nguồn).
+5. [ ] **Quản trị kho Git & nhãn bo:**
+   - Đảm bảo đủ 3 thành viên (Hy, Lâm, Hiệp) trong **Settings → Collaborators** trên GitHub.
+   - Giữ nhãn dán **A** (`node_a_u3`, bus `B10/B11`) và **B** (`node_b_od`, bus `A9/A10`) trên 2 bo STM32 128 KB.
 
 ---
 
@@ -90,8 +84,8 @@ Chạy `./sim` trong thư mục `sim` (in 1 chữ số thập phân, tính `%` t
 
 ## 6. Câu hỏi khó có thể gặp, và câu trả lời thật
 
-Hỏi: phần cứng hiện đã chạy được đến đâu.
-Trả lời: nhóm đã dựng `firmware/` trên PlatformIO dùng chung trực tiếp 5 mô-đun lõi C99/MISRA-C từ `sim/`, đã nạp chạy trên cả 3 bo vi điều khiển thật (Vietduino ESP32 và 2 nút STM32 Blue Pill Khu A, Khu B), kiểm chứng giao tiếp khung + CRC-16 + lệnh đèn + watchdog 15 s trên đường UART thật (~22,5 ms/chu kỳ) và kiểm chứng xung PWM 800 kHz TIM4+DMA của driver WS2812 qua SWD. Phần còn lại chỉ là đấu thu phát MAX3485/MAX485 và gắn nốt các cảm biến/cơ cấu chấp hành lên sàn mô hình.
+Hỏi: phần cứng hiện đã chạy được đến đâu và vì sao không lắp mô-đun `MAX485` trên mô hình `1:64`?
+Trả lời: nhóm đã nạp và chạy thực tế toàn bộ các cụm trên cả 3 bo vi điều khiển (`Vietduino ESP32` + 2 nút `STM32 Blue Pill 128 KB`): cả 2 nút STM32 chạy đồng thời trên **bus dây đơn UART đa điểm cực máng hở (`Open-Drain 3,3 V`)** mang nguyên vẹn khung nhị phân `0xAA 0x55` + `CRC-16/MODBUS` đạt chu kỳ quét **`~4 ms` (`0` lỗi khung)**, Khu A chạy đủ 6 IR + 3 bóng `WS2812B` rời (`TIM4+DMA 800 kHz`), `OLED 0x3C` vẽ mũi tên `32×32` chỉ hướng, `VL53L0X 0x29` lái đèn giao thông 3 màu chống nháy 2 lớp và 2 IR cổng đóng/mở tự động 2 Servo SG90 trên nhánh nguồn DC riêng. Trên mặt sàn `40 × 30 cm` (dây `< 0,5 m`), bỏ mô-đun `TTL ↔ RS-485` giúp triệt tiêu nguy cơ chân `RO = 5 V` làm hỏng ESP32 và giảm điểm lỗi phần cứng, trong khi tầng liên kết dữ liệu vẫn giữ 100% khung chuẩn RS-485/MODBUS và sẵn chân `DE/RE` để gắn IC thu phát vi sai khi kéo cáp hàng trăm mét dưới hầm thật (Bước 8).
 
 Hỏi: số liệu so sánh lấy ở đâu ra.
 Trả lời: từ chương trình mô phỏng, kịch bản cố định 30 xe, chạy lại bao nhiêu

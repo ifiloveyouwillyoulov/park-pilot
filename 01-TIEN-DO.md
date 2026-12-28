@@ -7,22 +7,22 @@ Ghi theo ngày, mới nhất ở trên.
 | Nhánh | Tiến độ | Ghi chú |
 |---|---|---|
 | Khảo sát thị trường | Xong | 9 sản phẩm thương mại, có liên kết và thông số |
-| Khảo sát bài báo | Xong | 3 bài, chọn 1 bài chính |
+| Khảo sát bài báo | Xong | **8 bài báo quốc tế (2013–2025, IEEE/MDPI)**, có bảng so sánh siêu chi tiết & DOI |
 | Khảo sát kho mã nguồn | Xong | 2 kho, đã tải về và đọc mã |
 | Tái hiện kho tham chiếu | Xong phần kiểm thử đơn vị | Biên dịch sạch, 3 ca kiểm thử đều qua |
 | Chốt chỉ tiêu kỹ thuật | Xong | 12 ngưỡng, có đơn vị và lý do chọn |
 | Thiết kế kiến trúc | Xong | 4 tầng, 7 mô-đun |
 | Cấu trúc dữ liệu | Xong | Sơ đồ lớp 4 lớp |
-| Sơ đồ nối dây | Xong | Bảng 6.1, hình 6 và hình 7 |
-| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ (41 bảng) | Đủ 4 thành viên, đồng bộ bản 6 ô, mã `FR01–FR10 / NFR01–NFR08`, kết luận khảo sát, bàn giao tệp, dung lượng `.elf`, dự phòng sự cố, **bóng WS2812B rời trên `PB7`** & kết quả chạy trọn vòng Ô 1 + OLED `0x3C` (27/12) |
-| Slide (`.pptx`) | Xong (47 trang, chuẩn HUST, theo Quy trình 9 bước) | Đủ toàn bộ 41 bảng của báo cáo, 51 link bấm trực tiếp, đồng bộ bóng `WS2812B` rời `PB7` & thực nghiệm 22–26/12 (commit 27/12) |
-| Bản Slide Canva (`.pptx` / `.pdf`) | Xong (đồng bộ bản 6 ô) | Đã xuất `Slide-ParkPilot-Nhom17-Canva.pptx` & `.pdf`, đồng thời dọn bỏ 2 tệp PDF cũ từ 14/12 |
-| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun MISRA-C + bus RS-485 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường (bộ mặc định đạt tối ưu) |
-| Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch cả 3 bản | `esp32_master` + `node_a`/`node_b` (STM32F `PA0–PA5`), dùng chung mã lõi `sim/`; driver WS2812 TIM4 + DMA, **từ 22/12 ra chân `PB7`** (`WS2812_TIM_CH=2`); ESP32 hỏi bus mỗi 100 ms; lệnh thử servo `1/2/3`, OLED `4`, dây bus `5`; bảng đèn 3 bóng/nút; bản bàn thử 2 nút `node_a_u3`/`node_b_od` (27/12) |
-| Nạp thử phần cứng | Xong nạp 3 bo; chạy trọn vòng 1 ô | Đã nạp cả 3 bo (21/12). Bus ESP32 ↔ 1 nút nối thẳng UART (~22,5 ms). 22/12: cảm biến IR ô 1 → STM32 → ESP32 → bóng WS2812B đổi màu đúng. Servo (nguồn DC riêng) và OLED `0x3C` đã thử. **27/12: 2 nút chạy chung bus nối thẳng UART (TX open-drain), cả 2 ONLINE, không lỗi, vòng hỏi ~4 ms; Khu A đủ 3 ô** |
-| Kho Git | Đã đồng bộ lên `main` (21/12) | https://github.com/ifiloveyouwillyoulov/park-pilot — đã gộp nhánh `hardware-bringup` vào `main` và đẩy đầy đủ `firmware/`, `sim/` 6 ô, README & tiến độ (lưu ý mời đủ Collaborator cho cả nhóm) |
-| Đặt hàng linh kiện | Đã có phần lớn | ESP32, 3 Blue Pill (1 bo 64 KB lỗi `PA10`), ST-Link V2, 1 MAX485, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED SSD1306, nguồn DC riêng. Còn thiếu: 2 mô-đun RS-485, VL53L0X, LED mũi tên/dẫn dừng. Chi tiết: `03-PHAN-CUNG.md` mục 0.1 |
-| Lắp ráp mô hình | Khu A xong trên bàn, Khu B đang chỉnh | Khu A đủ 6 IR + 3 bóng (27/12); Khu B lỗi IR ô 1; chưa dựng sàn 1:64 |
+| Sơ đồ nối dây | Xong | Chốt **bus UART đa điểm Open-Drain 3,3 V** (bỏ mô-đun TTL–RS485 trên mô hình 1:64), Bảng 6.1, Hình 6 & 7 |
+| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ (41 bảng) | Đủ 4 thành viên, **8 bài báo quốc tế (`2013–2025`)**, bỏ TTL–RS485 sang bus UART Open-Drain `~4 ms`, BOM `880.000 đ`, bóng WS2812B rời `PB7`, OLED mũi tên `32×32`, `VL53L0X` chống nháy & 2 cổng Servo (28/12) |
+| Slide (`.pptx`) | Xong (48 trang, chuẩn HUST, theo Quy trình 9 bước) | Đủ toàn bộ bảng chi tiết của báo cáo (2 trang bảng 8 bài báo + link DOI bấm trực tiếp), đồng bộ phần cứng `28/12` |
+| Bản Slide Canva (`.pptx` / `.pdf`) | Giữ nguyên mốc đồng bộ 6 ô | Đã xuất `Slide-ParkPilot-Nhom17-Canva.pptx` & `.pdf` |
+| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun MISRA-C + khung giao thức nhị phân CRC-16 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường |
+| Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch | `esp32_master` + `node_a_u3`/`node_b_od` (TX Open-Drain `3,3 V`), dùng chung mã lõi `sim/`; WS2812 `TIM4+DMA` trên `PB7` (`3 bóng/nút`); OLED mũi tên `32×32`; `VL53L0X` bù `-12 mm` + trễ `4 mm`; khóa 2 Servo cổng ngược chiều; lệnh Serial `1..7` (28/12) |
+| Nạp thử phần cứng | Xong toàn bộ các cụm trên bàn thử | **27–28/12:** 2 nút chạy chung **bus UART Open-Drain** (`nut 1 ONLINE \| nut 2 ONLINE`, `0` lỗi, `~4 ms/vòng`); Khu A đủ 3 ô; `OLED 0x3C` + `VL53L0X 0x29` + đèn giao thông 3 màu + 2 IR cổng (`D23/25`) + 2 Servo (`D18/19`) đều đã chạy chuẩn |
+| Kho Git | Đã đồng bộ lên `main` (28/12) | https://github.com/ifiloveyouwillyoulov/park-pilot — đầy đủ `firmware/`, `sim/`, báo cáo, slide & hồ sơ 9 bước |
+| Đặt hàng linh kiện | Đã đủ 100% cho cấu hình chốt | ESP32, 2 Blue Pill 128 KB (+1 bo dự phòng), ST-Link V2, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED `0x3C`, `VL53L0X 0x29`, đèn giao thông 3 màu, nguồn DC riêng (**đã chốt bỏ mô-đun TTL–RS485 MAX485**) |
+| Lắp ráp mô hình | Xong trên bàn, còn gắn lên sàn 1:64 | Khu A đủ 6 IR + 3 bóng; Khu B chỉnh nốt IR ô 1 rồi cố định toàn bộ lên sàn `400 × 300 mm` |
 
 ## 27/12/2026 (đủ 3 ô Khu A, 2 nút chung bus)
 

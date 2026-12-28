@@ -1,6 +1,6 @@
 # Phần cứng ParkPilot
 
-Tài liệu làm việc. Mục 3 và mục 4 ghi cả chân thiết kế lẫn tình trạng đã nối, đã kiểm trên bo thật (cập nhật 26/12/2026).
+Tài liệu làm việc. Mục 0, 3 và 4 ghi sơ đồ chân chính thức của mô hình tỉ lệ `1:64` (đã chốt bỏ mô-đun trung gian `TTL ↔ RS-485 MAX485` và `74AHCT125`, chạy chính thức **bus dây đơn UART đa điểm cực máng hở `Open-Drain 3,3 V`** mang khung giao thức nhị phân `CRC-16/MODBUS`, cập nhật `28/12/2026`).
 
 Ký hiệu tình trạng dùng trong tài liệu:
 
@@ -21,13 +21,13 @@ Ký hiệu tình trạng dùng trong tài liệu:
 | STM32F103C8T6 Blue Pill 128 KB | 2 | 2 | Nút Khu A (`addr=1`), Khu B (`addr=2`) | ✅ 27/12: cả 2 chạy chung bus, ONLINE cùng lúc. **Khu A** nạp `node_a_u3` (bus `B10/B11`), **Khu B** nạp `node_b_od` (bus `A9/A10`). Dán nhãn A/B lên bo |
 | STM32F103C8T6 Blue Pill 64 KB | 1 | 0 | Dự phòng | ❌ Chân nhận `PA10` hỏng, không dùng cho bus |
 | ST-Link V2 | 1 | 1 | SWD của Blue Pill (`DIO`, `CLK`, `GND`, `3.3`) | ✅ Đã có lại (27/12) |
-| Mô-đun TTL ↔ RS-485 loại MAX485 (chân `DI DE RE RO`) | 1 | 3 (1 cho ESP32, 1 cho mỗi nút) | Chưa dùng | ➖ 27/12: đặt 1 mô-đun giữa ESP32 và nút thì **mất tín hiệu ESP32 → nút** (1 mô-đun không chạy được, mục 4.2). Bàn thử nối thẳng UART |
+| Mô-đun TTL ↔ RS-485 loại MAX485 (chân `DI DE RE RO`) | 1 | **0 (chốt bỏ trên mô hình 1:64)** | Không dùng | ➖ 27/12: đặt 1 mô-đun giữa ESP32 và nút thì **mất tín hiệu ESP32 → nút** (1 mô-đun không chạy được, mục 4.2). Bàn thử nối thẳng UART |
 | Mô-đun hồng ngoại LM393 (ô đỗ) | ~14–16 cái IR tổng (gồm cả IR cổng, chưa đếm chính xác) | 12 (2 cái/ô × 6 ô) | `PA0–PA5` của mỗi nút, VCC **3,3 V** | ✅ Khu A: đủ 6 cái `PA0–PA5`, cả 3 ô ra đúng trống/có xe/đỗ lệch (27/12). ⚠️ Khu B: IR ô 1 (`PA0` không bao giờ thấy, `PA1` luôn thấy) cần chỉnh/thay |
-| Mô-đun hồng ngoại cổng | Lấy trong số IR ở dòng trên | 2 | ESP32 `GPIO23`, `GPIO25`, VCC 3,3 V | ⏳ Chưa lắp |
+| Mô-đun hồng ngoại cổng | Lấy trong số IR ở dòng trên | 2 | ESP32 `GPIO23`, `GPIO25`, VCC 3,3 V | ✅ Đã lắp & chạy đóng/mở tự động 2 servo (27–28/12, lệnh `7` đọc thô) |
 | Bóng WS2812B rời, mạch nhỏ 6 chân (`GND DIN 5V` / `GND DOUT 5V`) | ≥ 3 | 6 (1 bóng/ô, 3 bóng/nút) | `PB7` của nút, nối tiếp DOUT → DIN | ✅ Khu A: 3 bóng, 1 bóng/ô (27/12) |
 | Động cơ servo SG90 | 2 | 2 | Dây tín hiệu vào ESP32 `GPIO18` (cổng vào), `GPIO19` (cổng ra). **Đỏ/nâu lấy từ nguồn DC riêng, không lấy từ ESP32** | ✅ Đã thử 21/12 bằng nguồn DC riêng, không có lần reset nào |
 | Màn hình OLED 0,96" SSD1306 I2C (chân `GND VDD SCK SDA`) | 1 | 1 | ESP32 `GPIO21/22`, địa chỉ `0x3C` | ✅ Đã thử 23/12 (lệnh `4`), hiện đang tháo ra |
-| Cảm biến khoảng cách VL53L0X | ⏳ | 1 | ESP32 `GPIO21/22`, địa chỉ `0x29` | ⏳ Chưa cắm. ESP32 báo `KHONG THAY o 0x29` |
+| Cảm biến khoảng cách VL53L0X | 1 | 1 | ESP32 `GPIO21/22`, địa chỉ `0x29` | ✅ Đã nhận `0x29` chung I2C với OLED; bù `-12 mm`, ngưỡng `22/42/65 mm`, trễ `4 mm` + `3 mẫu` (27/12) |
 | LED mũi tên (3) và LED dẫn dừng (3), kèm trở hạn dòng | ⏳ | 6 | ESP32 `GPIO26, 27, 32` và `33, 13, 14` | ⏳ Chưa lắp. Từ 27/12 mũi tên **cũng hiện trên OLED** (mũi tên lớn + số ô, 15 s), nên 3 LED mũi tên có thể không cần lắp. OLED giờ hiện số chỗ còn lại + gợi ý TRAI (Khu A) / PHAI (Khu B) |
 | Đệm mức 74AHCT125 | 0 | 0 (bỏ) | — | ➖ Không cần: bóng 5 V chạy được khi nối thẳng `PB7` (mục 6.2) |
 | Nguồn DC riêng | 1 | 1 bộ 5 V – 3 A | Mục 5 | ✅ Đang cấp cho 2 servo |
@@ -189,7 +189,7 @@ Trên Blue Pill, chân in là `A0`, `B7`, `G`, `3.3`, `5V`; trong tài liệu vi
 - **2 nút chung dây (đang dùng 27/12):** nạp `node_a_u3` + `node_b_od` (TX open-drain), nối như sơ đồ mục 0.2. Không được nối chung TX của 2 nút khi còn bản thường (đẩy kéo), 2 chân sẽ chập nhau.
 - **Không đặt 1 mô-đun MAX485 ở giữa.** MAX485 đổi UART sang vi sai A/B, cần 1 con ở **mỗi đầu**. Một con đặt phía nút thì DE/RE nối `A8` luôn ở mức thấp (đang nghe), bộ phát tắt, tín hiệu vào DI bị bỏ; RO chỉ phản ánh A/B mà không ai lái. Đo 27/12: qua mô-đun thì chân nhận của nút toàn 1, nối thẳng thì thấy tín hiệu.
 
-**Cách 2, RS-485 (thiết kế, dùng khi bảo vệ):** mỗi bo cần **1 mô-đun**. Cấu hình 1 ESP32 + 2 nút cần **3 mô-đun**, hiện mới có 1.
+**Cách 2, Mở rộng công nghiệp cáp dài hàng trăm mét (Bước 8 — Thương mại hóa, không lắp trên mô hình `1:64`):** giữ nguyên 100% khung `0xAA 0x55` + `CRC-16`, chỉ tắt cờ Open-Drain và gắn IC thu phát vi sai `SN65HVD72DR / MAX3485` ở mỗi đầu kèm 2 trở `120 Ω`.
 
 | Mô-đun MAX485 phía nút | Blue Pill | | Mô-đun phía ESP32 (3,3 V, mục 6.1) | ESP32 |
 |---|---|---|---|---|

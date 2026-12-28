@@ -1,17 +1,17 @@
 # Kế hoạch triển khai ParkPilot (Bước 3 — Quy trình thiết kế 9 bước)
 
-> Hồ sơ đầy đủ của cả 9 bước thiết kế (*Bước 1: Nhu cầu & Khảo sát 3 phân khúc SP / 3 bài báo / 2 kho GitHub → Bước 2: SPEC → Bước 3: Lập kế hoạch & Phân công → Bước 4: Sơ đồ khối → Bước 5: Tính toán & Chọn linh kiện → Bước 6: Phương án tối ưu → Bước 7: Kiểm thử → Bước 8–9: Thương mại hóa & Bán hàng*) được trình bày chi tiết tại [`06-QUY-TRINH-9-BUOC.md`](06-QUY-TRINH-9-BUOC.md).
+> Hồ sơ đầy đủ của cả 9 bước thiết kế (*Bước 1: Nhu cầu & Khảo sát 3 phân khúc SP / 8 bài báo khoa học quốc tế (`2013–2025`) / 2 kho GitHub → Bước 2: SPEC → Bước 3: Lập kế hoạch & Phân công → Bước 4: Sơ đồ khối → Bước 5: Tính toán & Chọn linh kiện → Bước 6: Phương án tối ưu → Bước 7: Kiểm thử → Bước 8–9: Thương mại hóa & Bán hàng*) được trình bày chi tiết tại [`06-QUY-TRINH-9-BUOC.md`](06-QUY-TRINH-9-BUOC.md).
 
 ## 1. Sáu đầu việc lớn
 
-| Số | Đầu việc | Đầu ra | Thời lượng | Tiến độ (21/12/2026) |
+| Số | Đầu việc | Đầu ra | Thời lượng | Tiến độ (28/12/2026) |
 |---|---|---|---|---|
-| 1 | Đặt hàng và nhận linh kiện | Đủ linh kiện theo bảng vật tư | 1 đến 2 tuần | 🔄 Đã có ESP32, 3 Blue Pill (2 × 128 KB + 1 × 64 KB lỗi), ST-Link V2, 1 MAX485, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED SSD1306, nguồn DC riêng; còn thiếu 2 mô-đun RS-485, VL53L0X |
+| 1 | Đặt hàng và nhận linh kiện | Đủ linh kiện theo bảng vật tư | 1 đến 2 tuần | ✅ Đã đủ 100% linh kiện cho cấu hình chốt: ESP32, 2 Blue Pill 128 KB (+1 dự phòng), ST-Link V2, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED `0x3C`, `VL53L0X 0x29`, đèn giao thông 3 màu, nguồn DC riêng *(đã chốt bỏ mô-đun TTL–RS485 MAX485)* |
 | 2 | Dựng nền phần mềm trên mô phỏng | Mã lõi C99/MISRA-C chạy trên máy, bộ kiểm thử qua hết | 2 tuần | ✅ Hoàn thành (`sim/` 29/29 PASS, `--bus`, `--fsm`, `--random`, `--sweep`) |
-| 3 | Chế tạo sàn mô hình | Sàn 6 ô (2 khu × 3 ô), cổng vào và cổng ra | 1 tuần | ⏳ Chờ lắp cơ khí & gắn linh kiện |
-| 4 | Tích hợp phần cứng với phần mềm | Hệ thống chạy thông từ cảm biến tới đèn | 2 tuần | 🔄 Đã dựng `firmware/` PlatformIO, nạp cả 3 bo, chạy thông bus UART từng nút & PWM WS2812 |
+| 3 | Chế tạo sàn mô hình | Sàn 6 ô (2 khu × 3 ô), cổng vào và cổng ra | 1 tuần | 🔧 Sẵn sàng cố định các cụm mạch đã chạy trên bàn lên sàn `400 × 300 mm` |
+| 4 | Tích hợp phần cứng với phần mềm | Hệ thống chạy thông từ cảm biến tới đèn | 2 tuần | ✅ Đã chạy đồng thời 2 nút STM32 trên **bus UART đa điểm Open-Drain 3,3 V** (`~4 ms/vòng`, `0` lỗi), Khu A đủ 3 ô, OLED mũi tên `32×32`, `VL53L0X` + đèn giao thông 3 màu, 2 IR cổng + 2 Servo ngược chiều |
 | 5 | Cải tiến thuật toán và đo số liệu | Bảng so sánh với phương án đối chứng G | 1 tuần | ✅ Hoàn thành trên mô phỏng 6 ô (giảm 3,5% tổng quãng đường, 1390/1771 bộ thắng G) |
-| 6 | Nghiệm thu và trình diễn | Báo cáo, slide, bảng số liệu, buổi trình diễn | 1 tuần | 🔄 Đã xong Báo cáo Word 8 chương & Slide 47 trang; còn đo thực nghiệm trên mô hình thật |
+| 6 | Nghiệm thu và trình diễn | Báo cáo, slide, bảng số liệu, buổi trình diễn | 1 tuần | ✅ Đã cập nhật Báo cáo Word (8 bài báo, BOM `880.000 đ`) & Slide PowerPoint 48 trang; còn đo nghiệm thu 100 lượt trên sàn |
 
 Đường tới hạn là chuỗi 1, 3, 4, 5, 6, tổng khoảng 7 tuần. Việc đặt hàng phải làm trước nhất.
 
@@ -25,7 +25,7 @@ Nguyên tắc: bắt đầu nhánh phần mềm ngay, không chờ linh kiện.
 
 | Vai trò | Phạm vi | Đầu ra cụ thể | Bắt đầu được ngay |
 |---|---|---|---|
-| A. Truyền thông | Bus RS-485, khung truyền, hỏi đáp chủ tớ | Hàm mã hoá và giải mã khung, vòng quét địa chỉ, xử lý khung lỗi, bộ kiểm thử | Có |
+| A. Truyền thông | Bus nối tiếp đa điểm Open-Drain (khung chuẩn RS-485/MODBUS), hỏi đáp chủ tớ | Hàm mã hoá và giải mã khung CRC-16, vòng quét địa chỉ, xử lý khung lỗi & watchdog 15 s, bộ kiểm thử | Có |
 | B. Cảm biến và lớp lõi | Đọc cảm biến, máy trạng thái, bộ lọc, dẫn dừng 3 vùng | Bộ lọc trung vị, cơ chế trễ trạng thái, trình điều khiển VL53L0X, hồ sơ MISRA-C | Có |
 | C. Thuật toán điều phối | Đồ thị bãi, hàm chi phí, giữ chỗ, đo đạc | Cấu trúc đồ thị, hàm chi phí 4 thành phần, chương trình mô phỏng, bảng số liệu | Có |
 | D. Phần cứng và mô hình | Mua sắm, chế tạo, lắp ráp, cấp nguồn, tầng giám sát | Sàn mô hình, cảm biến và đèn đã gắn, cổng hoạt động, bus đã đấu, bảng điều khiển web | Nằm trên đường tới hạn |
