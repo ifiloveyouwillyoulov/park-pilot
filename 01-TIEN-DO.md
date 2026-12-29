@@ -14,8 +14,8 @@ Ghi theo ngày, mới nhất ở trên.
 | Thiết kế kiến trúc | Xong | 4 tầng, 7 mô-đun |
 | Cấu trúc dữ liệu | Xong | Sơ đồ lớp 4 lớp |
 | Sơ đồ nối dây | Xong | Chốt **bus UART đa điểm Open-Drain 3,3 V** (bỏ mô-đun TTL–RS485 trên mô hình 1:64), Bảng 6.1, Hình 6 & 7 |
-| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ (68 trang, 46 bảng) | Đủ 4 thành viên, **59 nguồn tham khảo**, lịch kế hoạch 1–25/12, bỏ TTL–RS485 sang bus UART Open-Drain `~4 ms`, BOM `880.000 đ`, bóng WS2812B rời `PB7`, OLED mũi tên `32×32`, `VL53L0X` chống nháy & 2 cổng Servo (28/12) |
-| Slide (`.pptx`) | Xong (58 trang, chuẩn HUST, theo Quy trình 9 bước) | Đủ toàn bộ bảng chi tiết của báo cáo (16 trang khảo sát, 6 trang kế hoạch và phân công, link bấm trực tiếp), đồng bộ phần cứng `28/12` |
+| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ (71 trang, 49 bảng) | Đủ 4 thành viên, **59 nguồn tham khảo**, lịch kế hoạch 1–25/12, bỏ TTL–RS485 sang bus UART Open-Drain `~4 ms`, BOM `880.000 đ`, bóng WS2812B rời `PB7`, OLED mũi tên `32×32`, `VL53L0X` chống nháy & 2 cổng Servo (28/12) |
+| Slide (`.pptx`) | Xong (61 trang, chuẩn HUST, theo Quy trình 9 bước) | Đủ toàn bộ bảng chi tiết của báo cáo (19 trang khảo sát, 6 trang kế hoạch và phân công, link bấm trực tiếp), đồng bộ phần cứng `28/12` |
 | Bản Slide Canva (`.pptx` / `.pdf`) | Giữ nguyên mốc đồng bộ 6 ô | Đã xuất `Slide-ParkPilot-Nhom17-Canva.pptx` & `.pdf` |
 | Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun MISRA-C + khung giao thức nhị phân CRC-16 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường |
 | Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch | `esp32_master` + `node_a_u3`/`node_b_od` (TX Open-Drain `3,3 V`), dùng chung mã lõi `sim/`; WS2812 `TIM4+DMA` trên `PB7` (`3 bóng/nút`); OLED mũi tên `32×32`; `VL53L0X` bù `-12 mm` + trễ `4 mm`; khóa 2 Servo cổng ngược chiều; lệnh Serial `1..7` (28/12) |
@@ -24,6 +24,13 @@ Ghi theo ngày, mới nhất ở trên.
 | Đặt hàng linh kiện | Đã đủ 100% cho cấu hình chốt | ESP32, 2 Blue Pill 128 KB (+1 bo dự phòng), ST-Link V2, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED `0x3C`, `VL53L0X 0x29`, đèn giao thông 3 màu, nguồn DC riêng (**đã chốt bỏ mô-đun TTL–RS485 MAX485**) |
 | Lắp ráp mô hình | Xong trên bàn, còn gắn lên sàn 1:64 | Khu A đủ 6 IR + 3 bóng; Khu B chỉnh nốt IR ô 1 rồi cố định toàn bộ lên sàn `400 × 300 mm` |
 
+## 29/12/2026 (cô đọng khảo sát)
+
+- **Báo cáo thêm mục 3.8** (Bảng 3.4 điểm chung, 3.5 ba phân khúc, 3.6 nguồn gốc từng phần); nay 71 trang, 49 bảng. **Slide thêm trang 18–20**, nay 61 trang; các trang sau dời 3 số.
+- **Sửa để khớp mục mới:** Park Agility và INDECT UMS chuyển sang tầm trung ở Bảng 1.2; bỏ Mohandes `[2]` khỏi luận cứ chọn hồng ngoại ở mục 3.7 của báo cáo.
+- **Tài liệu học bảo vệ cho 4 người** (`Tai-lieu-hoc-ParkPilot.pdf`, 15 trang): phần chung và phần riêng từng người, kèm câu thầy có thể hỏi. Cách chia phần là đề xuất, nhóm đổi được.
+- **Lưu bản mới vào thư mục trên máy:** 9 tệp (báo cáo, slide, tài liệu học, `README.md`, `01`, `02`, `04`, `05`, `06`). Lúc ghi mục này chưa đẩy lên GitHub.
+
 ## 28/12/2026 (mở rộng khảo sát, lịch kế hoạch 1–25/12)
 
 - **Khảo sát thêm nguồn có thật, có liên kết:** 7 sản phẩm (`[39]`–`[45]`), 17 công trình khoa học (`[21]`–`[37]`), tài liệu ST của `VL53L0X` (`[38]`), 14 kho GitHub (`[46]`–`[59]`). Tổng: 16 sản phẩm, 25 công trình, 16 kho. 14 kho mới chỉ đọc mã, chưa biên dịch.
@@ -31,6 +38,8 @@ Ghi theo ngày, mới nhất ở trên.
 - **Bài Zhou & Li 2016 `[20]`:** chưa đọc được toàn văn, đã ghi rõ và không trích số liệu.
 - **Lịch kế hoạch 1–25/12/2026** thay khung 7 tuần. Bảng kế hoạch và thực tế để riêng hai cột, cột thực tế lấy từ nhật ký này.
 - **Báo cáo Word** 68 trang, 46 bảng, 9 hình. **Slide** 58 trang.
+- **Rà soát nguồn tham khảo và báo cáo:** không thấy nguồn nào bịa. Có 6 chỗ sai chính và khoảng hai chục lỗi nhỏ, phần lớn chưa sửa (29/12 đã sửa chỗ Mohandes `[2]` ở mục 3.7). Chưa kiểm được trang Hikvision `[12]` và toàn văn `[2]`, `[19]`, `[20]`. Chạy lại mô phỏng khớp báo cáo: 29/29 ca đạt, tổng quãng đường giảm 3,5%.
+- **Thư mục `tai-lieu-tham-khao/`:** 8 PDF bài báo có giấy phép cho chia sẻ lại và mục lục 25 công trình, đã đưa lên GitHub.
 
 ## 27/12/2026 (đủ 3 ô Khu A, 2 nút chung bus)
 

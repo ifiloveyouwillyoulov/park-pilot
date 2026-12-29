@@ -53,7 +53,7 @@ Toàn bộ hồ sơ thiết kế, hai bộ Slide thuyết trình và kịch bả
 |---|---|---|---|
 | 1 | Khảo sát & chốt chỉ tiêu SPEC | ✅ Hoàn thành | 16 sản phẩm thương mại, 25 công trình khoa học (8 phân tích sâu, 17 mở rộng), 16 kho GitHub (2 phân tích sâu, 14 đối chiếu), 12 ngưỡng kỹ thuật |
 | 2 | Thiết kế kiến trúc & mã lõi C99/MISRA-C (`sim/`) | ✅ Hoàn thành | Kiến trúc 4 tầng / 7 mô-đun, quy mô 6 ô (2 khu × 3 ô), **29/29 test PASS**, giảm 3,5% tổng quãng đường |
-| 3 | Báo cáo cuối kỳ & Slide thuyết trình | ✅ Hoàn thành | Báo cáo Word 8 chương (68 trang, **46 bảng**, 9 hình, **59 nguồn tham khảo**, kiến trúc **UART đa điểm Open-Drain**, BOM `880.000 đ`, link DOI bấm được) + Slide PowerPoint **58 trang** đầy đủ bảng |
+| 3 | Báo cáo cuối kỳ & Slide thuyết trình | ✅ Hoàn thành | Báo cáo Word 8 chương (71 trang, **49 bảng**, 9 hình, **59 nguồn tham khảo**, kiến trúc **UART đa điểm Open-Drain**, BOM `880.000 đ`, link DOI bấm được) + Slide PowerPoint **61 trang** đầy đủ bảng |
 | 4 | Firmware PlatformIO (`firmware/`) | ✅ Hoàn thành | `esp32_master` + `node_a_u3`/`node_b_od` (TX Open-Drain `3,3 V`) dùng chung mã lõi `sim/`, driver WS2812 `TIM4+DMA` (`PB7`), OLED mũi tên `32×32`, `VL53L0X` chống nháy, 2 cổng Servo đối xứng |
 | 5 | Nạp mạch & chạy đồng thời 3 bo + ngoại vi | ✅ Hoàn thành | Cả 2 nút STM32 chạy chung **bus UART Open-Drain** (`~4 ms/vòng`, `0` lỗi, bỏ mô-đun `MAX485`); Khu A đủ 3 ô; `OLED 0x3C`, `VL53L0X 0x29` + đèn giao thông 3 màu, 2 IR cổng + 2 Servo đã chạy chuẩn |
 | 6 | Cố định lên sàn mô hình `1:64` & đo nghiệm thu | 🔄 Đang hoàn thiện | Chỉnh nốt IR ô 1 Khu B, gắn cố định lên sàn `400 × 300 mm` và thực hiện 4 bài đo vật lý |
@@ -116,9 +116,9 @@ make test     # chạy 29 ca kiểm thử (RS-485, slot_fsm, bus_node, allocator
 
 | Tệp / Thư mục | Nội dung |
 |---|---|
-| `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, **46 bảng**, 9 hình, **16 sản phẩm, 25 công trình, 16 kho GitHub**, lịch kế hoạch 1–25/12, kiến trúc **UART đa điểm Open-Drain**, BOM `880.000 đ`, `FR01–FR10 / NFR01–NFR08`, link DOI bấm trực tiếp) |
+| `Bao-cao-ParkPilot-Nhom17.docx` | Báo cáo bài tập lớn Nhóm 17 (8 chương, **49 bảng**, 9 hình, **16 sản phẩm, 25 công trình, 16 kho GitHub**, lịch kế hoạch 1–25/12, kiến trúc **UART đa điểm Open-Drain**, BOM `880.000 đ`, `FR01–FR10 / NFR01–NFR08`, link DOI bấm trực tiếp) |
 | `06-QUY-TRINH-9-BUOC.md` | Hồ sơ kỹ thuật chi tiết theo **Quy trình thiết kế hệ thống nhúng 9 bước** (khảo sát 16 sản phẩm + **25 công trình khoa học** + 16 kho GitHub, kết luận khảo sát, `FR/NFR`, WBS, tính toán & dự phòng) |
-| `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ chuẩn HUST (**58 trang**, 16 trang khảo sát ở Bước 1, 6 trang kế hoạch và phân công ở Bước 3, 9 hình vẽ, link bấm trực tiếp) |
+| `Slide-ParkPilot-Nhom17.pptx` | Bộ slide thuyết trình bảo vệ chuẩn HUST (**61 trang**, 19 trang khảo sát ở Bước 1, 6 trang kế hoạch và phân công ở Bước 3, 9 hình vẽ, link bấm trực tiếp) |
 | `Slide-ParkPilot-Nhom17-Canva.pptx` / `.pdf` | Bản slide thiết kế trên Canva (31 trang, **bản cũ**: còn 3 bài báo, BOM 974.000 đ và MAX485). Bản dùng để bảo vệ là `Slide-ParkPilot-Nhom17.pptx` |
 | `sim/` | Mã nguồn C99 chuẩn MISRA-C (`rs485_protocol`, `slot_fsm`, `bus_node`, `park_graph`, `allocator`), mô phỏng 30 xe và bộ 29 ca kiểm thử |
 | `firmware/` | Project PlatformIO cho phần cứng thật: `esp32_master` (ESP32) và `node_a_u3`/`node_b_od` (Blue Pill, có driver WS2812), dùng chung mã lõi trong `sim/` |

@@ -131,8 +131,8 @@ Tại các bãi đỗ xe kín trong nhà hoặc tầng hầm (trung tâm thươn
 
 | Phân khúc & Mức giá tham khảo | Sản phẩm / Hãng & Liên kết gốc | Công nghệ cảm biến & Hạ tầng | Thông số kỹ thuật đạt được | Ưu điểm nổi bật | Nhược điểm / Hạn chế | Nội dung áp dụng & Mã yêu cầu (`FR/NFR`) |
 |---|---|---|---|---|---|---|
-| **1. Cao cấp**<br>*(hệ camera 400–800 USD/ô;<br>Winsparking `[10]`<br>https://winsparking.com/build/guidance-system)* | **Park Agility** `[6]`<br>https://www.parkagility.com/technologies/bay-sensors/ | Hồng ngoại, siêu âm, LiDAR, camera; 1 đèn RGB/ô; mạng tập trung | IR không phụ thuộc ánh sáng hầm hay màu sơn xe | Giám sát độc lập từng ô; phân loại ô bằng mã màu | IR cắt tia cần bộ phận dưới sàn; giá thành & bản quyền rất cao | Mỗi ô một đèn; dùng **IR phản xạ gắn vách sau** từng ô (`FR01`) |
-| **1. Cao cấp**<br>*(hệ camera 400–800 USD/ô)* | **INDECT** `[8]`<br>https://www.parking.net/parking-industry/parking-guidance-systems | Siêu âm từng ô (UMS) hoặc camera (Upsolut) | Dòng camera theo dõi **tới 6 ô** mỗi thiết bị | Giảm số đầu thiết bị và chi phí đi máng cáp trên trần lớn | Dòng gộp 6 ô phải dùng camera; không nêu phát hiện đỗ lệch | **Không gộp ô**: mỗi ô có cảm biến và 1 bóng WS2812B riêng (`FR01, FR06`) |
+| **2. Tầm trung**<br>*(cảm biến từng ô; trang hãng không ghi giá)* | **Park Agility** `[6]`<br>https://www.parkagility.com/technologies/bay-sensors/ | Hồng ngoại, siêu âm, LiDAR, camera; 1 đèn RGB/ô; mạng tập trung | IR không phụ thuộc ánh sáng hầm hay màu sơn xe | Giám sát độc lập từng ô; phân loại ô bằng mã màu | IR cắt tia cần bộ phận dưới sàn; giá thành & bản quyền rất cao | Mỗi ô một đèn; dùng **IR phản xạ gắn vách sau** từng ô (`FR01`) |
+| **Hai dòng**<br>*(UMS siêu âm: tầm trung; camera Upsolut: cao cấp)* | **INDECT** `[8]`<br>https://www.parking.net/parking-industry/parking-guidance-systems | Siêu âm từng ô (UMS) hoặc camera (Upsolut) | Dòng camera theo dõi **tới 6 ô** mỗi thiết bị | Giảm số đầu thiết bị và chi phí đi máng cáp trên trần lớn | Dòng gộp 6 ô phải dùng camera; không nêu phát hiện đỗ lệch | **Không gộp ô**: mỗi ô có cảm biến và 1 bóng WS2812B riêng (`FR01, FR06`) |
 | **1. Cao cấp**<br>*(hệ camera 400–800 USD/ô)* | **Hikvision Video PGS** `[12]`<br>https://www.hikvision.com/vn/solutions/solutions-by-scenario/parking-lots | Camera AI (ANPR/LPR) tích hợp đèn LED 7 màu; mạng Switch PoE + Server | 1 camera quét **3 – 6 ô**; nhận diện biển số + phát hiện **đỗ đè vạch** | Vừa dẫn đường vừa tìm xe theo biển số, bắt được lỗi đỗ lệch vạch | Đòi hỏi Server/PoE đắt đỏ, nhạy góc khuất cột, vượt quá tài nguyên MCU | Giữ tính năng **bắt xe đỗ lệch** nhưng hiện thực bằng **2 cảm biến IR/ô** + trễ 5 s (`FR02, NFR02`) |
 | **2. Tầm trung**<br>*(hệ siêu âm 300–500 USD/ô)* | **Entry2Exit** `[11]`<br>https://entry2exit.com/blog/best-parking-guidance-systems/ | Siêu âm đơn điểm (1 cảm biến + 1 đèn/ô); bus phân tầng | Đã vận hành **3.200 ô / 7 tầng** (Toulouse); có **bộ lọc số** chống báo giả | Mở rộng tốt theo nhánh; lọc nhiễu ngay tại đầu đo giảm tải trung tâm | Mật độ phần cứng dày; chỉ báo đèn, chưa tự động chỉ định ô tối ưu cho xe vào | Đặt **lọc trung vị 3/5 mẫu + FSM** tại nút STM32; đặt chỉ tiêu **báo sai < 1%** (`FR01, NFR02`) |
 | **2. Tầm trung**<br>*(hệ siêu âm 300–500 USD/ô)* | **Kyosis** `[7]`<br>https://kyosis.com/solutions/automated-parking-guidance-system/ | Siêu âm / quang học; biển LED 3 cấp; một dự án dùng 1 đèn cho cụm tới 6 ô | Đo thời gian chiếm chỗ từng ô; dồn số đếm *Ô → Nhánh → Tầng/Cổng* | Phân cấp thông tin hiển thị trực quan từ cổng tới hành lang; có thống kê | Cách gộp cụm mất độ phân giải từng ô; không có giữ chỗ cho xe đang di chuyển | Áp dụng **hiển thị 3 cấp** (OLED cổng → Mũi tên nút giao → WS2812 tại ô) + MQTT (`FR06, FR10`) |
@@ -515,6 +515,69 @@ Từ bảng kết luận tổng hợp sau khảo sát ở trên, nhóm chính th
 3. **HLR-3 (Giữ chỗ tạm thời có thời hạn):** Ô vừa chỉ định phải được khóa giữ riêng (`SLOT_RESERVED`, đèn xanh nháy 2 Hz) trong khoảng thời gian xác định để tránh xe sau tranh chấp, và tự động giải phóng nếu xe không tới — kế thừa *Geng & Cassandras (2013)* *(dẫn sang ngưỡng giữ chỗ `60 s`)*.
 4. **HLR-4 (Phát hiện và cảnh báo xe đỗ lệch):** Hệ thống phải phân biệt được xe đỗ đúng trong lòng ô với xe đỗ lệch vạch bằng cặp cảm biến vật lý trên MCU mà không cần dùng camera AI đắt tiền như `Hikvision` *(dẫn sang 2 mắt IR cách nhau `24 mm`/ô + trễ FSM `5 s`, bắt đúng `> 90%`)*.
 5. **HLR-5 (Dẫn dừng 3 vùng an toàn trong ô):** Hỗ trợ người lái tiến/lùi dừng xe đúng cự ly theo chiều sâu ô đỗ bằng tín hiệu đèn 3 vùng trực quan — kế thừa `Swann` & `Hella` *(dẫn sang cảm biến laser `VL53L0X` I2C dải `30–2.000 mm` với 3 vùng Xanh – Cam – Đỏ tương ứng mốc gốc `90 / 30 cm`)*.
+
+### 1.5.4. Cô đọng khảo sát: điểm chung, ba phân khúc và nguồn gốc thiết kế
+
+(Báo cáo mục 3.8, slide 18–20.)
+
+**Điểm chung**
+
+Sản phẩm dẫn đường, bài báo và kho mã đều đi theo một chuỗi ba khâu: cảm biến phát hiện xe, bộ điều khiển gộp dữ liệu, rồi đèn hoặc biển báo cho người lái. Khác biệt nằm ở chỗ hệ thống biết thêm điều gì và có ra quyết định thay người lái hay không.
+
+| Mảng | Điểm chung | Dẫn chứng | ParkPilot theo hay khác |
+|---|---|---|---|
+| Sản phẩm: báo hiệu | Đèn màu ngay tại ô: xanh là trống, đỏ là có xe | SWARCO [39], Elefine [41], Kyosis [7], Omnitec [9], KPS [45] | Theo: 6 bóng WS2812B, thêm màu vàng cho đỗ lệch và trắng mờ khi mất liên lạc |
+| Sản phẩm: kết nối | Cảm biến nối dây về bộ điều khiển, phổ biến là RS-485 | SWARCO [39], Elefine [41], Keytop [42], KPS [45] | Theo: khung nhị phân kiểu RS-485, một chủ hỏi hai nút tớ |
+| Sản phẩm: hiển thị | Biển số chỗ trống theo khu hoặc tầng, đặt ở cổng và nút giao | Kyosis [7], Omnitec [9], Elefine [41], KPS [45] | Theo: OLED hiện số chỗ từng khu và mũi tên |
+| Sản phẩm: phần còn thiếu | Trang đã đọc không mô tả việc tính chi phí để chọn một ô cho từng xe | 16 sản phẩm ở Bảng 1.2, 1.3 và 1.3b | Khác: có hàm chi phí và giữ chỗ 60 giây |
+| Bài báo: chọn chỗ | Đưa các tiêu chí về cùng thang rồi cộng theo trọng số | Geng [1], Bo Li [3], Abdeen [27] | Theo: 4 tiêu chí, tính bằng số nguyên |
+| Kho mã: cách làm | Phần lớn dùng một vi điều khiển, so ngưỡng cứng; kho có gán ô thì lấy ô trống phù hợp đầu tiên | 14 kho ở Bảng 3.2b; gán ô ở [52], [59] | Khác: 3 vi điều khiển, lọc nhiễu hai lớp, chọn ô theo chi phí |
+
+*Bảng 3.4. Điểm chung rút ra từ ba mảng khảo sát*
+
+**Ba phân khúc**
+
+Bảng 3.5 xếp sản phẩm theo chức năng. Giá mỗi ô lấy từ Winsparking [10]; trang của các hãng đã đọc không ghi giá, trừ Swann [14]. Hãng có nhiều dòng thì từng dòng được xếp riêng, ví dụ INDECT có dòng siêu âm UMS và dòng camera Upsolut.
+
+| Tiêu chí | Ít tiền: chỉ báo | Tầm trung: biết từng ô | Cao cấp: camera và AI | ParkPilot |
+|---|---|---|---|---|
+| Sản phẩm | Swann [14], Hella [13], cảm biến lùi Mazda 3 | SWARCO [39], Elefine [41], Omnitec [9], Entry2Exit [11], Park Agility [6], INDECT UMS [8] | INDECT Upsolut [8], TKH M5 [44], Hikvision [12] | Mô hình 6 ô, tỉ lệ 1:64 |
+| Giá | 19,99 USD một bộ (Swann); hai loại còn lại đi theo xe | 300–500 USD/ô (hệ siêu âm) | 400–800 USD/ô (hệ camera) | 880.000 đ linh kiện cho cả mô hình |
+| Cảm biến | Đo khoảng cách tại một chỗ | Một cảm biến siêu âm hoặc hồng ngoại mỗi ô | Một camera nhìn tới 6 ô | 2 hồng ngoại mỗi ô và 1 laser VL53L0X |
+| Hệ thống biết gì | Xe còn cách bao xa | Ô nào trống, khu nào còn mấy chỗ | Thêm: biển số, xe nào ở ô nào | Ô trống, đỗ lệch, ô nào nên cấp |
+| Báo bằng gì | Đèn 3 màu hoặc tiếng kêu | Đèn từng ô, biển số chỗ ở cổng, phần mềm | Thêm: tìm xe, video, cảnh báo vi phạm | Đèn từng ô, OLED, mũi tên, đèn dẫn dừng |
+| Kết nối | Không nối mạng | Bus dây và bộ điều khiển vùng | Mạng IP và xử lý ảnh | Bus dây; MQTT đã viết, chưa thử với broker |
+| Hơn bậc dưới ở | Mốc so sánh | Quản lý cả bãi, người lái biết đi về khu nào | Nhận dạng được từng xe, ít thiết bị hơn trên trần | Thêm chọn ô và giữ chỗ so với tầm trung |
+
+*Bảng 3.5. So sánh ba phân khúc và vị trí của ParkPilot*
+
+Từ ít tiền lên tầm trung, phần trả thêm mua được tầm nhìn cả bãi: mỗi ô có cảm biến và địa chỉ, dữ liệu về bộ điều khiển, và biển ở cổng cho biết khu nào còn chỗ. Màn hình OLED của ParkPilot đóng vai trò của biển này.
+
+Từ tầm trung lên cao cấp, phần trả thêm mua được khả năng nhận dạng: camera đọc biển số nên tìm được xe, lưu được video và phát hiện vi phạm. Đắt hơn không có nghĩa là phát hiện ô trống đúng hơn: Winsparking [10] nêu siêu âm đạt 98–99,5%, camera AI đạt 95–99%.
+
+ParkPilot nằm ở tầm trung về cảm biến và kết nối. Nhóm lấy thêm đèn dẫn dừng của phân khúc ít tiền, lấy ý tưởng phát hiện đỗ sai của phân khúc cao cấp nhưng làm bằng hai cảm biến hồng ngoại, rồi bổ sung phần chọn ô và giữ chỗ từ bài báo. Đề tài không dùng AI và không nhận biển số. Bảng không xếp Bosch [40], Nedap [43] (không dây, chưa rõ giá), Keytop [42] (bộ điều khiển vùng), KPS [45] và Kyosis [7] (có cả hai loại cảm biến).
+
+**Nguồn gốc từng phần**
+
+Cột cuối Bảng 3.6 ghi ba mức. Kế thừa: dùng lại đặc tả hoặc công thức. Ý tưởng: học tính năng, làm cách khác. Tự làm: không lấy cách làm từ nguồn đã đọc. Nguồn ghi “đối chiếu” được đọc thêm sau khi chốt thiết kế, dùng để kiểm tra lại lựa chọn.
+
+| Phần của ParkPilot | Nguồn | Lấy điểm gì | Nhóm làm khác | Mức |
+|---|---|---|---|---|
+| Mỗi ô một cảm biến, một đèn | Park Agility [6] | Hồng ngoại và đèn màu riêng cho từng ô | Hồng ngoại phản xạ gắn vách sau, không cần bộ phận dưới nền | Ý tưởng |
+| Phát hiện đỗ lệch | Hikvision [12]; đối chiếu Almawgani [33] | Tính năng báo xe đỗ sai | 2 hồng ngoại cách nhau 24 mm, chờ 5 giây, không dùng camera | Ý tưởng |
+| Lọc nhiễu tại nút | Kho adwar1209 [4] tự nêu còn thiếu; đối chiếu [47], [55] | Bài toán cần giải: lọc và trễ trạng thái | Trung vị 3 hoặc 5 mẫu, chờ ổn định 2 giây và 5 giây | Tự làm |
+| Hiển thị ba cấp | Kyosis [7] | Ô, rồi lối đi, rồi cổng | Đèn từng ô, mũi tên và số chỗ trên một OLED | Ý tưởng |
+| Dẫn dừng ba màu | Swann [14] | Xanh, cam, đỏ theo khoảng cách | Laser VL53L0X, bù 12 mm, trễ 4 mm, lọc 3 mẫu | Ý tưởng |
+| Khung truyền, CRC-16, mốc 15 giây | Kho aymanmali [5], giấy phép MIT | Khung 0xAA 0x55, địa chỉ, lệnh, độ dài, CRC | Viết thêm hàm mã hoá, hỏi đáp hai chiều, 3 bit báo lại màu đèn | Kế thừa |
+| Hàm chi phí | Geng [1], Bo Li [3]; đối chiếu Qin [16] | Chuẩn hoá rồi cộng có trọng số | 4 thành phần, số nguyên, chọn tới từng ô; quét 1.771 bộ trọng số | Kế thừa |
+| Giữ chỗ có hạn | Geng [1] | Giữ ô cho xe, hết hạn thì trả lại | Rút từ 1 giờ xuống 60 giây; không đổi ô sau khi cấp | Kế thừa |
+| Đối chứng G | Geng [1] và tệp state.py của kho [5] | Mốc so sánh: chỉ dẫn mà không tính chi phí | Viết theo cách của kho [5]: chọn khu nhiều ô trống nhất | Kế thừa |
+| Gửi MQTT | Kho adwar1209 [4]; đối chiếu Messina [17] | ESP32 gửi trạng thái ô qua MQTT | Chỉ gửi khi có thay đổi, mất mạng vẫn chạy, có Last Will | Ý tưởng |
+| Bus UART Open-Drain 3,3 V | Nhóm chốt khi thử mạch ngày 27/12 | Không lấy từ nguồn khảo sát | Bỏ MAX485 vì dây dưới 0,5 m, một vòng khoảng 4 ms | Tự làm |
+
+*Bảng 3.6. Nguồn gốc từng phần của ParkPilot*
+
+Tóm lại, ParkPilot kế thừa trực tiếp từ hai nguồn chính là bài báo của Geng và Cassandras [1] (chi phí, giữ chỗ, đối chứng) và kho aymanmali [5] (khung truyền). Các sản phẩm thương mại cho ý tưởng tính năng. Phần nhóm tự làm là lọc nhiễu hai lớp, phát hiện đỗ lệch bằng hai hồng ngoại, chiều trả lời của nút và việc ghép tất cả lên ba vi điều khiển.
 
 ---
 

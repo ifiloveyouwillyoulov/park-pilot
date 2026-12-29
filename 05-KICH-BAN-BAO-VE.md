@@ -1,21 +1,21 @@
 # Kịch bản bảo vệ ParkPilot — Nhóm 17 (Theo Quy trình thiết kế 9 bước)
 
-Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoint chuẩn HUST 58 trang đầy đủ bảng & link** (`Slide-ParkPilot-Nhom17.pptx`) và Báo cáo Word 46 bảng (`Bao-cao-ParkPilot-Nhom17.docx`). Tổng thời lượng trình bày dự kiến **13–15 phút** (tập trung rõ **2 trọng tâm: Khảo sát 16 sản phẩm + 25 công trình + 16 kho GitHub + Kết luận sau khảo sát & Phân công + Kế hoạch 1–25/12**). Slide bảng khảo sát mở rộng (8, 11–13, 16, 17) chỉ lướt 10–15 giây mỗi trang, để thầy mở khi hỏi.
+Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoint chuẩn HUST 61 trang đầy đủ bảng & link** (`Slide-ParkPilot-Nhom17.pptx`) và Báo cáo Word 49 bảng (`Bao-cao-ParkPilot-Nhom17.docx`). Tổng thời lượng trình bày dự kiến **13–15 phút** (tập trung rõ **2 trọng tâm: Khảo sát 16 sản phẩm + 25 công trình + 16 kho GitHub + Kết luận sau khảo sát & Phân công + Kế hoạch 1–25/12**). Slide bảng khảo sát mở rộng (8, 11–13, 16, 17) chỉ lướt 10–15 giây mỗi trang, để thầy mở khi hỏi.
 
 ---
 
 ## 1. Phân chia thời lượng và thứ tự trình bày theo Quy trình 9 bước
 
-| Thứ tự / Bước | Thành viên (MSSV) | Slide PPTX (58 tr) | Thời lượng | Trọng tâm trình bày |
+| Thứ tự / Bước | Thành viên (MSSV) | Slide PPTX (61 tr) | Thời lượng | Trọng tâm trình bày |
 |---|---|---|---|---|
 | **Mở đầu & Bước 1A** | **Lê Tuấn Minh** (202414936) | Slide 1 – 5 | ~1,5 phút | Phạm vi khảo sát, đặt vấn đề tầng hầm (5W1H), phân biệt dẫn đường PGS vs. đỗ tự động & 5 công nghệ đầu đo |
 | **Bước 1B (Sản phẩm & Bài báo)** | **Trần Minh Hiệp** (202414909) | Slide 6 – 13 | ~2,5 phút | **16 sản phẩm** (9 phân tích theo 3 phân khúc, 7 bổ sung), **8 bài phân tích sâu** và **17 bài mở rộng**; Lâm nói trang 11, Minh nói trang 12 |
-| **Bước 1C (GitHub & Kết luận)** | **Võ Phan Phượng Hy** (202414919) | Slide 14 – 18 | ~2 phút | **2 kho phân tích sâu**, biên dịch tái hiện (`3/3 PASS`), 3 khoảng trống, 14 kho đối chiếu & **Bảng 3.3 Kết luận sau khảo sát** |
-| **Bước 2 (SPEC & FR/NFR)** | **Vũ Thành Lâm** (202414929) | Slide 19 – 24 | ~2 phút | Mã hóa **`FR01–FR10` & `NFR01–NFR08`**, đặc tả I/O (`3,3 V`), bảng chân lý ô & **12 ngưỡng SPEC** |
-| **Bước 3 (Kế hoạch & Bàn giao)** | **Lê Tuấn Minh** (202414936) | Slide 25 – 30 | ~1,5 phút | Khung SMART, lịch kế hoạch 1–25/12 (Hình 7b), **Bảng 7.1b kế hoạch và thực tế**, phân công 4 người theo tuần (Bảng 7.3c) |
-| **Bước 4 (Sơ đồ khối & API)** | **Minh · Lâm · Hy** | Slide 31 – 42 | ~2,5 phút | Luồng dữ liệu, 4 tầng / 7 module, vòng lặp 500 ms, khung nhị phân `CRC-16` trên **bus UART Open-Drain**, FSM, MISRA-C, **`.elf` & API MQTT** |
-| **Bước 5 – 6 (Tính toán & Tối ưu)** | **Trần Minh Hiệp · Lê Tuấn Minh** | Slide 43 – 51 | ~2 phút | Hình học IR, nguồn `5V–3A` tách nhánh, **bỏ TTL–RS485 sang UART Open-Drain `3,3 V`**, BOM `880k`, PCB & quét `1.771` `--sweep` |
-| **Bước 7 – 9 (Kiểm thử & Dự phòng)** | **Lê Tuấn Minh** (202414936) | Slide 52 – 58 | ~1,5 phút | Mô phỏng 30 xe / 1.000 KB, `29/29 PASS`, **3 bo MCU chung bus `~4 ms` + đủ ngoại vi**, **Bảng 7.10 Sự cố – Dự phòng** & Bước 8–9 |
+| **Bước 1C (GitHub & Kết luận)** | **Võ Phan Phượng Hy** (202414919) | Slide 14 – 21 | ~2 phút | **2 kho phân tích sâu**, biên dịch tái hiện (`3/3 PASS`), 3 khoảng trống, 14 kho đối chiếu & **Kết luận sau khảo sát** (Bảng 3.4 điểm chung, 3.5 ba phân khúc, 3.6 nguồn gốc, 3.3) |
+| **Bước 2 (SPEC & FR/NFR)** | **Vũ Thành Lâm** (202414929) | Slide 22 – 27 | ~2 phút | Mã hóa **`FR01–FR10` & `NFR01–NFR08`**, đặc tả I/O (`3,3 V`), bảng chân lý ô & **12 ngưỡng SPEC** |
+| **Bước 3 (Kế hoạch & Bàn giao)** | **Lê Tuấn Minh** (202414936) | Slide 28 – 33 | ~1,5 phút | Khung SMART, lịch kế hoạch 1–25/12 (Hình 7b), **Bảng 7.1b kế hoạch và thực tế**, phân công 4 người theo tuần (Bảng 7.3c) |
+| **Bước 4 (Sơ đồ khối & API)** | **Minh · Lâm · Hy** | Slide 34 – 45 | ~2,5 phút | Luồng dữ liệu, 4 tầng / 7 module, vòng lặp 500 ms, khung nhị phân `CRC-16` trên **bus UART Open-Drain**, FSM, MISRA-C, **`.elf` & API MQTT** |
+| **Bước 5 – 6 (Tính toán & Tối ưu)** | **Trần Minh Hiệp · Lê Tuấn Minh** | Slide 46 – 54 | ~2 phút | Hình học IR, nguồn `5V–3A` tách nhánh, **bỏ TTL–RS485 sang UART Open-Drain `3,3 V`**, BOM `880k`, PCB & quét `1.771` `--sweep` |
+| **Bước 7 – 9 (Kiểm thử & Dự phòng)** | **Lê Tuấn Minh** (202414936) | Slide 55 – 61 | ~1,5 phút | Mô phỏng 30 xe / 1.000 KB, `29/29 PASS`, **3 bo MCU chung bus `~4 ms` + đủ ngoại vi**, **Bảng 7.10 Sự cố – Dự phòng** & Bước 8–9 |
 
 ---
 
@@ -25,8 +25,8 @@ Tài liệu dùng chung cho 4 thành viên, đồng bộ với **Slide PowerPoin
 - **Minh (Mở đầu & Bước 1A):** Nêu gọn nhu cầu bãi đỗ tầng hầm (>80% lấp đầy, mất GPS, xe đi lòng vòng & đỗ đè vạch); chốt rõ ParkPilot là **hệ dẫn đường & điều phối chỗ đỗ (người tự lái)**, không phải hệ cơ khí pallet/robot.
 - **Hiệp (16 sản phẩm & 25 công trình khoa học):**
   - Chỉ vào **bảng 3 phân khúc sản phẩm**:
-    1. *Cao cấp (hệ camera 400–800 USD/ô — Park Agility, INDECT, Hikvision):* Học cách mỗi ô một đèn và tính năng bắt đỗ lệch, nhưng không gộp tới 6 ô bằng camera như INDECT Upsolut và không dùng Camera AI tốn Server.
-    2. *Tầm trung (hệ siêu âm 300–500 USD/ô — Entry2Exit, Kyosis, Omnitec):* Học lọc nhiễu tại đầu đo (`< 1%` sai), hiển thị phân cấp 3 lớp và phân loại xe, nhưng khắc phục việc để tài xế tự chọn ô.
+    1. *Cao cấp (hệ camera 400–800 USD/ô — INDECT Upsolut, Hikvision):* Học tính năng bắt đỗ lệch, nhưng không gộp tới 6 ô bằng camera như INDECT Upsolut và không dùng Camera AI tốn Server.
+    2. *Tầm trung (hệ siêu âm 300–500 USD/ô — Entry2Exit, Kyosis, Omnitec, INDECT UMS; Park Agility dùng hồng ngoại, không ghi giá):* Học cách mỗi ô một đèn, lọc nhiễu tại đầu đo (`< 1%` sai), hiển thị phân cấp 3 lớp và phân loại xe, nhưng khắc phục việc để tài xế tự chọn ô.
     3. *Phổ thông dân dụng (Swann 19,99 USD/bộ — Swann, Hella PDC, Mazda 3):* Học dẫn dừng 3 vùng `Xanh – Cam – Đỏ` (`90 / 60 / 30 cm`), đưa cảm biến cố định lên vách ô bằng `VL53L0X`.
   - Trang 8 (7 sản phẩm bổ sung): chỉ cần nói SWARCO và Elefine cũng nối RS-485, mỗi ô một cảm biến; KPS là nhà cung cấp trong nước.
   - Chỉ vào **2 bảng 8 bài phân tích sâu**, rồi lướt **3 bảng 17 bài mở rộng**. Nên nói rõ Shoup `[21]` và Weinberger `[22]` cho số ngược nhau, nên nhóm chỉ so với đối chứng G:

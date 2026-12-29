@@ -11,7 +11,7 @@
 | 3 | Chế tạo sàn mô hình | Sàn 6 ô (2 khu × 3 ô), cổng vào và cổng ra | 17–23/12 | 🔧 Sẵn sàng cố định các cụm mạch đã chạy trên bàn lên sàn `400 × 300 mm` |
 | 4 | Tích hợp phần cứng với phần mềm | Hệ thống chạy thông từ cảm biến tới đèn | 16–23/12 | ✅ Đã chạy đồng thời 2 nút STM32 trên **bus UART đa điểm Open-Drain 3,3 V** (`~4 ms/vòng`, `0` lỗi), Khu A đủ 3 ô, OLED mũi tên `32×32`, `VL53L0X` + đèn giao thông 3 màu, 2 IR cổng + 2 Servo ngược chiều |
 | 5 | Cải tiến thuật toán và đo số liệu | Bảng so sánh với phương án đối chứng G | 14–24/12 | ✅ Hoàn thành trên mô phỏng 6 ô (giảm 3,5% tổng quãng đường, 1390/1771 bộ thắng G) |
-| 6 | Nghiệm thu và trình diễn | Báo cáo, slide, bảng số liệu, buổi trình diễn | 14–25/12 | ✅ Đã cập nhật Báo cáo Word (59 nguồn tham khảo, BOM `880.000 đ`) & Slide PowerPoint 58 trang; còn đo nghiệm thu 100 lượt trên sàn |
+| 6 | Nghiệm thu và trình diễn | Báo cáo, slide, bảng số liệu, buổi trình diễn | 14–25/12 | ✅ Đã cập nhật Báo cáo Word (59 nguồn tham khảo, BOM `880.000 đ`) & Slide PowerPoint 61 trang; còn đo nghiệm thu 100 lượt trên sàn |
 
 Đường tới hạn là chuỗi 1, 3, 4, 5, 6, nằm trong lịch kế hoạch 1–25/12/2026. Việc đặt hàng phải làm trước nhất.
 
@@ -142,4 +142,4 @@ Phương án đối chứng G lấy từ bài báo Geng và Cassandras 2013, và
 | 23/12 | Sàn mô hình xong, cảm biến và đèn đã gắn | 🔄 Khu A đủ 6 IR + 3 bóng, đúng cả 3 ô (trên bàn). Khu B còn chỉnh IR ô 1 và thử 3 bóng. Chưa gắn lên sàn. Đã chốt không dùng mô-đun RS-485 |
 | 23/12 | Hệ thống chạy thông từ cảm biến tới đèn trên mô hình thật | 🔄 Trên bàn đã chạy thông: 2 nút chung bus UART Open-Drain ~4 ms/vòng, 0 lỗi; OLED, VL53L0X, 2 cổng IR + servo. Còn thử MQTT và gắn sàn |
 | 24/12 | Có bảng số liệu so sánh với phương án đối chứng | ✅ Đã có trọn bộ số liệu mô phỏng 6 ô (30 xe, 1000 kịch bản ngẫu nhiên, 1771 bộ trọng số) |
-| 25/12 | Báo cáo cuối kỳ và buổi trình diễn | 🔄 Đã có Báo cáo `.docx` & Slide `.pptx` 58 trang; còn gắn sàn và 4 bài đo vật lý (Bảng 7.5) |
+| 25/12 | Báo cáo cuối kỳ và buổi trình diễn | 🔄 Đã có Báo cáo `.docx` & Slide `.pptx` 61 trang; còn gắn sàn và 4 bài đo vật lý (Bảng 7.5) |
