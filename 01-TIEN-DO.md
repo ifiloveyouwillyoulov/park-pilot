@@ -6,23 +6,41 @@ Ghi theo ngày, mới nhất ở trên.
 
 | Nhánh | Tiến độ | Ghi chú |
 |---|---|---|
-| Khảo sát thị trường | Xong | 16 sản phẩm thương mại (13 hệ dẫn đường, 3 thiết bị dừng xe), có liên kết và thông số |
+| Khảo sát thị trường | Xong | 22 sản phẩm: 18 hệ hoặc thiết bị dẫn đường, 4 thiết bị báo khoảng cách; có liên kết và thông số |
 | Khảo sát bài báo | Xong | **25 công trình khoa học (2004–2026)**: 8 bài phân tích sâu, 17 bài mở rộng, có DOI hoặc liên kết |
 | Khảo sát kho mã nguồn | Xong | 16 kho: 2 kho phân tích sâu, 14 kho đọc mã để đối chiếu |
 | Tái hiện kho tham chiếu | Xong phần kiểm thử đơn vị | Biên dịch sạch, 3 ca kiểm thử đều qua |
-| Chốt chỉ tiêu kỹ thuật | Xong | 12 ngưỡng, có đơn vị và lý do chọn |
+| Chốt chỉ tiêu kỹ thuật | Xong | 11 ngưỡng, có đơn vị và lý do chọn |
 | Thiết kế kiến trúc | Xong | 4 tầng, 7 mô-đun |
 | Cấu trúc dữ liệu | Xong | Sơ đồ lớp 4 lớp |
 | Sơ đồ nối dây | Xong | Chốt **bus UART đa điểm Open-Drain 3,3 V** (bỏ mô-đun TTL–RS485 trên mô hình 1:64), Bảng 6.1, Hình 6 & 7 |
-| Báo cáo (`.docx`) | Xong bản nộp bảo vệ cuối kỳ (71 trang, 49 bảng) | Đủ 4 thành viên, **59 nguồn tham khảo**, lịch kế hoạch 1–25/12, bỏ TTL–RS485 sang bus UART Open-Drain `~4 ms`, BOM `880.000 đ`, bóng WS2812B rời `PB7`, OLED mũi tên `32×32`, `VL53L0X` chống nháy & 2 cổng Servo (28/12) |
-| Slide (`.pptx`) | Xong (61 trang, chuẩn HUST, theo Quy trình 9 bước) | Đủ toàn bộ bảng chi tiết của báo cáo (19 trang khảo sát, 6 trang kế hoạch và phân công, link bấm trực tiếp), đồng bộ phần cứng `28/12` |
-| Bản Slide Canva (`.pptx` / `.pdf`) | Giữ nguyên mốc đồng bộ 6 ô | Đã xuất `Slide-ParkPilot-Nhom17-Canva.pptx` & `.pdf` |
-| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun MISRA-C + khung giao thức nhị phân CRC-16 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường |
-| Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch | `esp32_master` + `node_a_u3`/`node_b_od` (TX Open-Drain `3,3 V`), dùng chung mã lõi `sim/`; WS2812 `TIM4+DMA` trên `PB7` (`3 bóng/nút`); OLED mũi tên `32×32`; `VL53L0X` bù `-12 mm` + trễ `4 mm`; khóa 2 Servo cổng ngược chiều; lệnh Serial `1..7` (28/12) |
-| Nạp thử phần cứng | Xong toàn bộ các cụm trên bàn thử | **27–28/12:** 2 nút chạy chung **bus UART Open-Drain** (`nut 1 ONLINE \| nut 2 ONLINE`, `0` lỗi, `~4 ms/vòng`); Khu A đủ 3 ô; `OLED 0x3C` + `VL53L0X 0x29` + đèn giao thông 3 màu + 2 IR cổng (`D23/25`) + 2 Servo (`D18/19`) đều đã chạy chuẩn |
+| Báo cáo (`.docx`) | Bản 29/12 (75 trang, 52 bảng, 9 hình) | **66 nguồn tham khảo**, kế hoạch 20 việc, phân công mới, BOM `839.000 đ`; đã bỏ dẫn dừng xe |
+| Slide | Xong kịch bản 54 trang | `Script-slide-ParkPilot-Nhom17.docx` có đủ bảng và lời nói; slide do người khác dựng. Tệp `Slide-ParkPilot-Nhom17.pptx` 61 trang là bản cũ |
+| Bản slide Canva (`.pptx` / `.pdf`) | Bản cũ, không dùng | Còn BOM 974.000 đ và MAX485 |
+| Mã nguồn mô phỏng & kiểm thử (`sim/`) | Xong 100% (đã chốt bản 6 ô: 2 khu × 3 ô) | 3 mô-đun theo định hướng MISRA-C + khung giao thức nhị phân CRC-16 + chế độ `--bus`, `--fsm`, `--random`, `--peak`; **29/29 test PASS**, 3240/3240 CRC (khung 10 byte), giảm 3,5% tổng quãng đường |
+| Firmware phần cứng (`firmware/`) | Xong mã nguồn & build sạch | `esp32_master` + `node_a_u3`/`node_b_od` (TX Open-Drain `3,3 V`), dùng chung mã lõi `sim/`; WS2812 `TIM4+DMA` trên `PB7` (`3 bóng/nút`); OLED mũi tên `32×32`; khóa 2 Servo cổng ngược chiều; lệnh Serial `1..7`; đã bỏ `guide.cpp` (29/12), bản mới chưa nạp lại lên bo |
+| Nạp thử phần cứng | Xong toàn bộ các cụm trên bàn thử | **27–28/12:** 2 nút chạy chung **bus UART Open-Drain** (`nut 1 ONLINE \| nut 2 ONLINE`, `0` lỗi, `~4 ms/vòng`); Khu A đủ 3 ô; `OLED 0x3C` + 2 IR cổng (`D23/25`) + 2 Servo (`D18/19`) đều đã chạy chuẩn |
 | Kho Git | Đã đồng bộ lên `main` (28/12) | https://github.com/ifiloveyouwillyoulov/park-pilot — đầy đủ `firmware/`, `sim/`, báo cáo, slide & hồ sơ 9 bước |
-| Đặt hàng linh kiện | Đã đủ 100% cho cấu hình chốt | ESP32, 2 Blue Pill 128 KB (+1 bo dự phòng), ST-Link V2, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED `0x3C`, `VL53L0X 0x29`, đèn giao thông 3 màu, nguồn DC riêng (**đã chốt bỏ mô-đun TTL–RS485 MAX485**) |
+| Đặt hàng linh kiện | Đã đủ 100% cho cấu hình chốt | ESP32, 2 Blue Pill 128 KB (+1 bo dự phòng), ST-Link V2, ~14–16 IR, bóng WS2812B rời, 2 SG90, OLED `0x3C`, nguồn DC riêng (**đã chốt bỏ mô-đun TTL–RS485 MAX485**) |
 | Lắp ráp mô hình | Xong trên bàn, còn gắn lên sàn 1:64 | Khu A đủ 6 IR + 3 bóng; Khu B chỉnh nốt IR ô 1 rồi cố định toàn bộ lên sàn `400 × 300 mm` |
+
+## 29/12/2026 (chia lại việc, mở rộng khảo sát, kịch bản slide)
+
+- **Quyết định của Minh:** không dựng lại slide; chỉ lập kịch bản slide và bảng đầy đủ, slide do người khác làm.
+- **Khảo sát:** thêm 6 sản phẩm `[60]`–`[65]` và trang chi phí của Bộ Giao thông Hoa Kỳ `[66]`. Tổng: 22 sản phẩm, 25 bài báo, 16 kho, 66 nguồn. Mỗi sản phẩm ghi cùng một bộ tiêu chí: cảm biến, báo hiệu, ưu, nhược, điểm học được.
+- **Chia lại việc để ai cũng có phần chuyên môn:** `telemetry.cpp` từ Hiệp sang Hy; `gate.cpp` từ Minh sang Hiệp. Kế hoạch từ 15 thành 20 việc, mỗi việc kỹ thuật một người phụ trách. Mỗi người khảo sát một phần và làm một phép đo. Đây là phân công trách nhiệm, nhật ký không ghi ai gõ từng tệp.
+- **Phép đo 3 → 4:** thêm phép đo ô được cấp có trùng mô phỏng không (20 lượt). Chưa phép nào được đo.
+- **Sửa chỗ nói quá hoặc sai nguồn:** Mohandes `[2]` không thử hồng ngoại; tỉ lệ ở Barriga `[24]` là tỉ lệ bài báo; "lọc giảm báo sai" và 3.200 ô ở trang `[11]` là của Circontrol, không phải Entry2Exit; kho `[46]` chỉ lấy trung bình khi hiệu chỉnh; kho `[50]` dùng ngưỡng 20 cm; bỏ "tuân thủ MISRA-C" vì chưa chạy công cụ kiểm; trễ đổi trạng thái ghi rõ trung bình 2005 ms, lớn nhất 4000 ms.
+- **Lọc ô theo loại xe:** mã chưa có, nên chuyển từ yêu cầu sang hướng phát triển.
+- **Báo cáo** 75 trang, 52 bảng, 9 hình. **Kịch bản slide** 54 trang. Không sửa mã nguồn trong đợt này.
+
+## 29/12/2026 (bỏ phần dẫn dừng xe)
+
+- **Quyết định của Minh:** bỏ chức năng dẫn dừng xe trong ô, gồm đèn giao thông 3 màu (`D14/D13/D33`) và cảm biến khoảng cách `VL53L0X`. Giữ đèn WS2812B từng ô, OLED có mũi tên, 2 cổng servo và IR cổng. Các mục nhật ký cũ bên dưới giữ nguyên vì là việc đã làm thật.
+- **Firmware ESP32:** xoá `guide.cpp`, thư viện `VL53L0X` và cấu hình liên quan. Biên dịch lại sạch: RAM `22.572 B` (`6,89%`), Flash `313.417 B` (`23,91%`). **Chưa nạp lại lên bo;** khi nạp thì tháo luôn `VL53L0X` và mô-đun đèn. Heap `344.888 B` là số đo 28/12 với bản cũ.
+- **Chỉ tiêu:** bỏ `FR07` nhưng không đánh số lại, còn 9 yêu cầu chức năng; yêu cầu bậc cao 5 → 4; ngưỡng 12 → 11; phép đo vật lý 4 → 3 (đáp ứng đèn; tỉ lệ sai và đỗ lệch; dòng và sụt áp); phương án phần cứng đã loại 7 → 6.
+- **Vật tư:** `880.000 đ` → `839.000 đ` (bỏ `VL53L0X` 41.000 đ), thấp hơn trần 30,1%.
+- **Khảo sát giữ nguyên số lượng** (16 sản phẩm, 25 công trình, 16 kho, 59 nguồn). Swann, Hella, Mazda 3, Laković `[19]` và tài liệu ST `[38]` chỉ còn là phần khảo sát, ParkPilot không áp dụng.
 
 ## 29/12/2026 (cô đọng khảo sát)
 

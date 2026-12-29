@@ -76,7 +76,6 @@ $OCD/bin/openocd -s $OCD/openocd/scripts -f interface/stlink.cfg -f target/stm32
 | Bus RS-485 | `bus_master.cpp` | Hỏi 2 nút mỗi 100 ms (`BUS_PERIOD_MS`; thiết kế 500 ms), chu kỳ ≤ 50 ms, watchdog 15 s (Bảng 2.7, 2.10). Mã lệnh `0x01` hỏi, `0x02` đặt đèn, `0x11` trả lời |
 | Cổng và chỉ định ô | `gate.cpp` | Có xe ở cổng vào thì tính hàm chi phí (0,35/0,35/0,15/0,15), giữ chỗ 60 s, mở servo 90° (cổng vào 667 → 1667 µs, cổng ra 1667 → 667 µs, chỉnh riêng trong `config.h`), bật mũi tên. Hết chỗ thì giữ thanh chắn đóng (mục 4.5) |
 | Biển cổng | `display.cpp` | Số ô trống từng khu. Khu mất liên lạc hiện `--` và không được cộng vào tổng. Tự nhận LCD 16x2 (0x27/0x3F) hoặc OLED SSD1306 (0x3C/0x3D). Bản lắp dùng OLED SSD1306 (`0x3C`, đã thử 23/12). OLED (27/12): trên là **số chỗ còn lại** (chữ to, `HET CHO` / `LOI BUS`) + số trống Khu A/B; dưới là **mũi tên gợi ý TRAI (Khu A) / PHAI (Khu B)** theo ô hàm chi phí sẽ chọn cho xe kế tiếp; 15 s sau khi chỉ định ô thì ghi `vao o N`. 3 LED mũi tên không bắt buộc |
-| Đèn giao thông dẫn dừng | `guide.cpp` | VL53L0X 30 ms, bù −12 mm. Đỏ ≤ 2,2 cm (DỪNG NGAY), vàng 2,2–4,2 cm (GIẢM TỐC), xanh > 4,2 cm (TIẾN VÀO / SẴN SÀNG). Chống nháy: trễ ngưỡng 4 mm + 3 lần đo liên tiếp. Chân đỏ/vàng/xanh = GPIO14/13/33 |
 | Giám sát | `telemetry.cpp` | JSON lên `parkpilot/status` khi có thay đổi; cảnh báo đỗ lệch hoặc mất nút lên `parkpilot/alert`; Last Will lên `parkpilot/online` |
 
 Chân, ngưỡng và trọng số nằm hết trong `src/esp32_master/config.h`.
@@ -139,8 +138,7 @@ Thử đèn khi chưa có ESP32: ghi `1` vào biến `g_ws_cmd` qua ST-Link, nú
 - RS-485 vi sai: đã chốt không lắp trên mô hình 1:64, để dành cho PCB Bước 8. Khi lắp bộ thu phát phải nạp lại bản TX đẩy kéo.
 - Chưa thử Wi-Fi/MQTT với broker thật (chưa tạo `secrets.h`).
 - Khu B: IR ô 1 lỗi, 3 bóng đèn chưa thử đủ.
-- Chưa có thiết bị nhập loại xe (Bảng 2.1). Mọi xe đều coi là loại 1, và mã lõi
-  chưa có trường loại ô.
+- Lọc ô theo loại xe: hướng phát triển, không còn trong yêu cầu của bản này. Mọi xe
+  được xử lý như nhau, mã lõi chưa có trường loại ô.
 - 3 LED mũi tên trái/phải/thẳng ở GPIO26/27/32: chưa lắp, không bắt buộc vì mũi tên đã có trên OLED.
-- Đèn giao thông (GPIO33/13/14) và ngưỡng 2,2 / 4,2 / 6,5 cm đã chạy với VL53L0X thật ngày 27/12; sai số dừng xe chưa đo bằng thước kẹp.
 - Cảm biến tích cực mức thấp (`SENSOR_ACTIVE_LOW=1`): đã đúng với mô-đun IR thật (22/12).

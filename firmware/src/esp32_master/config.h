@@ -17,7 +17,7 @@
  * xuống 100 ms để đèn đổi màu nhanh hơn ~0,4 s. 1 vòng 2 nút tối đa ~42 ms. */
 #define BUS_PERIOD_MS    100U
 
-/* ---- I2C: VL53L0X (0x29) và màn hình ---- */
+/* ---- I2C: màn hình ---- */
 #define PIN_SDA           21
 #define PIN_SCL           22
 
@@ -57,23 +57,6 @@
  * Từ 27/12 mũi tên hiện trên OLED, 3 LED này không bắt buộc lắp. */
 #define ARROW_BRANCH0     PIN_ARROW_LEFT
 #define ARROW_BRANCH1     PIN_ARROW_RIGHT
-
-/* ---- đèn giao thông dẫn dừng ở ô trình diễn (VL53L0X) ---- */
-#define PIN_STOP_GREEN    33
-#define PIN_STOP_YELLOW   13
-#define PIN_STOP_RED      14
-/* 3 vùng 2 cm - 4 cm - 6,5 cm + chống nháy (ngưỡng nhóm chốt 27/12).
- * d = số đo - OFFSET_MM (bù sai số vùng sát mặt của VL53L0X).
- *   d <= ZONE_RED_MM      đỏ   : DỪNG NGAY (đỗ okay)
- *   d <= ZONE_YELLOW_MM   vàng : sắp tới, GIẢM TỐC
- *   d >  ZONE_YELLOW_MM   xanh : TIẾN VÀO (<= ZONE_GREEN_MM) / SẴN SÀNG (xa hơn) */
-#define OFFSET_MM           12U
-#define ZONE_RED_MM         22U   /* <= 2,2 cm */
-#define ZONE_YELLOW_MM      42U   /* 2,2 - 4,2 cm */
-#define ZONE_GREEN_MM       65U   /* 4,2 - 6,5 cm */
-#define HYST_MM              4U   /* phải vượt ngưỡng 4 mm mới đổi vùng */
-#define STABLE_COUNT_NEED    3U   /* 3 lần đo liên tiếp cùng vùng mới đổi màu */
-#define GUIDE_PERIOD_MS     30U   /* Bảng 2.1; 3 lần đo = ~90 ms */
 
 /* ---- đèn nhịp tim, watchdog, nhật ký ---- */
 #ifndef PIN_HEARTBEAT

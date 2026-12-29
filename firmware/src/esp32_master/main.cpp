@@ -5,7 +5,6 @@
  *   gate         cổng vào: chỉ định ô theo hàm chi phí, giữ chỗ 60 s, servo,
  *                mũi tên; cổng ra: mở thanh chắn
  *   display      biển cổng: số ô trống từng khu
- *   guide        dẫn dừng 3 vùng bằng VL53L0X, 30 ms
  *   telemetry    JSON qua MQTT khi có thay đổi, cảnh báo, Last Will
  *
  * Biết ESP32 còn sống: đèn nhịp tim nháy 1 Hz, task watchdog 8 s tự khởi động
@@ -139,7 +138,6 @@ void setup()
     bus_begin();
     gate_begin();
     display_begin();
-    guide_begin();
     telemetry_begin();
     help();
 
@@ -153,7 +151,6 @@ void loop()
     static uint32_t last_sec  = 0U;
     static uint32_t last_log  = 0U;
     static uint32_t last_beat = 0U;
-    static uint32_t last_tof  = 0U;
     static bool     beat      = false;
     const uint32_t  now       = millis();
 
@@ -170,10 +167,6 @@ void loop()
         last_sec = now;
         const int32_t expired = pg_tick(&g_park);
         if (expired > 0) { Serial.printf("[giu cho] %ld cho het han, tra lai o trong\n", (long)expired); }
-    }
-    if ((now - last_tof) >= 5U) {
-        last_tof = now;
-        guide_update(now);
     }
     gate_update(now);
     display_update(now);

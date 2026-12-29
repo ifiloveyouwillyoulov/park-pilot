@@ -27,8 +27,7 @@ Ký hiệu tình trạng dùng trong tài liệu:
 | Bóng WS2812B rời, mạch nhỏ 6 chân (`GND DIN 5V` / `GND DOUT 5V`) | ≥ 3 | 6 (1 bóng/ô, 3 bóng/nút) | `PB7` của nút, nối tiếp DOUT → DIN | ✅ Khu A: 3 bóng, 1 bóng/ô (27/12) |
 | Động cơ servo SG90 | 2 | 2 | Dây tín hiệu vào ESP32 `GPIO18` (cổng vào), `GPIO19` (cổng ra). **Đỏ/nâu lấy từ nguồn DC riêng, không lấy từ ESP32** | ✅ Đã thử 21/12 bằng nguồn DC riêng, không có lần reset nào |
 | Màn hình OLED 0,96" SSD1306 I2C (chân `GND VDD SCK SDA`) | 1 | 1 | ESP32 `GPIO21/22`, địa chỉ `0x3C` | ✅ Đã thử 23/12 (lệnh `4`), hiện đang tháo ra |
-| Cảm biến khoảng cách VL53L0X | 1 | 1 | ESP32 `GPIO21/22`, địa chỉ `0x29` | ✅ Đã nhận `0x29` chung I2C với OLED; bù `-12 mm`, ngưỡng `22/42/65 mm`, trễ `4 mm` + `3 mẫu` (27/12) |
-| LED mũi tên (3) và LED dẫn dừng (3), kèm trở hạn dòng | ⏳ | 6 | ESP32 `GPIO26, 27, 32` và `33, 13, 14` | ✅ Đèn dẫn dừng 3 màu (27/12). ⏳ LED mũi tên chưa lắp. Từ 27/12 mũi tên **cũng hiện trên OLED** (mũi tên lớn + số ô, 15 s), nên 3 LED mũi tên có thể không cần lắp. OLED giờ hiện số chỗ còn lại + gợi ý TRAI (Khu A) / PHAI (Khu B) |
+| LED mũi tên (3), kèm trở hạn dòng | ⏳ | 3 | ESP32 `GPIO26, 27, 32` | ⏳ LED mũi tên chưa lắp. Từ 27/12 mũi tên **cũng hiện trên OLED** (mũi tên lớn + số ô, 15 s), nên 3 LED mũi tên có thể không cần lắp. OLED giờ hiện số chỗ còn lại + gợi ý TRAI (Khu A) / PHAI (Khu B) |
 | Đệm mức 74AHCT125 | 0 | 0 (bỏ) | — | ➖ Không cần: bóng 5 V chạy được khi nối thẳng `PB7` (mục 6.2) |
 | Nguồn DC riêng | 1 | 1 bộ 5 V – 3 A | Mục 5 | ✅ Đang cấp cho 2 servo |
 | Tụ 470 µF / 1000 µF / 100 nF | ⏳ | Mục 5 | Mục 5 | ⏳ |
@@ -65,14 +64,13 @@ Lưu ý:
 |---|---|---|
 | D17 | `B11` (Khu A) + `A10` (Khu B) | Bus, ESP32 phát |
 | D16 | `B10` (Khu A) + `A9` (Khu B) | Bus, ESP32 nhận |
-| D21 | SDA của OLED + SDA của VL53L0X | I2C chung |
-| D22 | SCK của OLED + SCL của VL53L0X | I2C chung |
-| 3V3 | VDD OLED, VIN VL53L0X, VCC 2 IR cổng | |
+| D21 | SDA của OLED | I2C |
+| D22 | SCK của OLED | I2C |
+| 3V3 | VDD OLED, VCC 2 IR cổng | |
 | D18 | Dây cam servo cổng vào | Đỏ → +5 V nguồn DC, nâu → GND |
 | D19 | Dây cam servo cổng ra | Đỏ → +5 V nguồn DC, nâu → GND |
 | D23 | OUT IR cổng vào | |
 | D25 | OUT IR cổng ra | |
-| D14 / D13 / D33 | Đèn giao thông Đỏ / Vàng / Xanh | Mô-đun 4 chân cắm thẳng; LED rời thì thêm 220–330 Ω |
 | D26 / D27 / D32 | (Không bắt buộc) 3 LED mũi tên | Mũi tên đã hiện trên OLED |
 | GND | GND mọi thứ | |
 
@@ -94,7 +92,7 @@ Sơ đồ dưới đây là phương án RS-485 vi sai, **chỉ dùng cho PCB B�
 ```
    STM32F Khu A (addr=1)            ESP32 (chủ bus)            STM32F Khu B (addr=2)
    6 cảm biến IR (PA0–PA5)          Cổng IR + 2 Servo          6 cảm biến IR (PA0–PA5)
-   3 bóng WS2812B rời (PB7)         OLED + VL53L0X (I2C)       3 bóng WS2812B rời (PB7)
+   3 bóng WS2812B rời (PB7)         OLED (I2C)                 3 bóng WS2812B rời (PB7)
           |                                |                                |
       MAX485 #1 (5V)                 MAX3485 (3,3V)                    MAX485 #2 (5V)
           |                                |                                |
@@ -126,15 +124,14 @@ Các chân lấy theo `firmware/src/esp32_master/config.h`.
 | GPIO17 | UART2 TX | Chân DI của mô-đun thu phát | Thẳng vào **B11** (Khu A) và **A10** (Khu B) | ✅ 27/12 |
 | GPIO16 | UART2 RX (bật kéo lên) | Chân RO của mô-đun thu phát (mô-đun phải chạy 3,3 V, mục 6.1) | Chung **B10** (Khu A) + **A9** (Khu B), TX 2 nút open-drain | ✅ 27/12 |
 | GPIO4 | Điều khiển hướng DE và RE | DE và RE của mô-đun nối chung | Để trống | ➖ Chỉ cần khi có mô-đun |
-| GPIO21 | I2C SDA | Chân SDA của OLED và VL53L0X | SDA của OLED | ✅ 23/12 (OLED `0x3C`) |
-| GPIO22 | I2C SCL | Chân SCK/SCL của OLED và VL53L0X | SCK của OLED | ✅ 23/12 |
-| 3V3 | Nguồn OLED, VL53L0X, 2 IR cổng | Chân VDD/VCC | VDD của OLED | ✅ 23/12 |
+| GPIO21 | I2C SDA | Chân SDA của OLED | SDA của OLED | ✅ 23/12 (OLED `0x3C`) |
+| GPIO22 | I2C SCL | Chân SCK/SCL của OLED | SCK của OLED | ✅ 23/12 |
+| 3V3 | Nguồn OLED, 2 IR cổng | Chân VDD/VCC | VDD của OLED | ✅ 23/12 |
 | GPIO18 | Xung servo cổng vào (LEDC 50 Hz, nghỉ 667 µs, mở 1667 µs = 90°; cổng ra GPIO19 ngược lại: nghỉ 1667, mở 667 µs; 2 s sau về nghỉ) | Dây tín hiệu (cam) SG90 số 1 | Đúng như thiết kế | ✅ 21/12 |
 | GPIO19 | Xung servo cổng ra | Dây tín hiệu SG90 số 2 | Đúng như thiết kế | ✅ 21/12 |
 | GPIO23 | Vào, IR cổng vào | OUT của IR, VCC 3,3 V nên nối thẳng, không cần chia áp | — | ✅ 27–28/12 |
 | GPIO25 | Vào, IR cổng ra | OUT của IR, VCC 3,3 V | — | ✅ 27–28/12 |
 | GPIO26, GPIO27, GPIO32 | Đèn mũi tên Trái, Phải, Thẳng | LED + trở hạn dòng xuống GND | — | ⏳ Chân đang là giả định trong code |
-| GPIO33, GPIO13, GPIO14 | Đèn giao thông dẫn dừng Xanh, Vàng, Đỏ (theo VL53L0X): xanh > 4,2 cm tiến vào, vàng 2,2–4,2 cm giảm tốc, đỏ ≤ 2,2 cm dừng ngay | LED + trở hạn dòng xuống GND | — | ✅ 27/12 |
 | GPIO2 | Đèn nhịp tim trên bo, nháy 1 Hz | Có sẵn trên bo | — | — |
 | GND | Đất chung | Nối chung toàn hệ thống | Với GND của STM32, OLED và GND nguồn DC (servo) | ✅ |
 
@@ -456,7 +453,7 @@ Bộ đếm thời gian ổn định 5 giây là để người đi bộ ngang q
 ### 8.5. Hàm chi phí chọn ô
 
 ```c
-/* Mọi đại lượng nhân 1000 và giữ ở số nguyên, theo yêu cầu MISRA-C. */
+/* Mọi đại lượng nhân 1000 và giữ ở số nguyên, theo lựa chọn của nhóm. */
 #define W1  350   /* quãng đường lái   */
 #define W2  350   /* quãng đường đi bộ */
 #define W3  150   /* độ khó vào ô      */
@@ -472,7 +469,7 @@ int32_t slot_cost(const park_graph_t *g, uint8_t j)
 }
 ```
 
-Chọn ô: duyệt các ô trống, chưa bị giữ chỗ và tương thích loại xe, lấy ô có chi phí nhỏ nhất.
+Chọn ô: duyệt các ô trống và chưa bị giữ chỗ, lấy ô có chi phí nhỏ nhất.
 
 ### 8.6. Tình trạng kiểm chứng của mã ở mục 8
 
@@ -501,7 +498,7 @@ Lắp theo thứ tự này để mỗi bước đều kiểm được trước k
 | 6 | Gắn nốt các cảm biến còn lại (12 cái cho 6 ô), vặn theo vị trí đã ghi, kiểm từng cái | ✅ Khu A đủ 6 IR (27/12). ⚠️ Khu B: IR ô 1 cần chỉnh/thay |
 | 7 | Gắn đèn: bóng WS2812B rời nối tiếp vào PB7 | ✅ Khu A đủ 3 bóng (27/12). 🔧 Khu B chưa thử đủ 3 bóng |
 | 8 | Gắn servo, kiểm trên đường nguồn tách riêng, quan sát điện áp đường 1 lúc servo khởi động | ✅ Servo chạy bằng nguồn DC riêng, ESP32 không reset. Chưa đo bằng đồng hồ |
-| 9 | Gắn VL53L0X và màn hình lên I2C, quét địa chỉ xác nhận thấy cả 2 thiết bị (VL53L0X mặc định 0x29) | ✅ OLED `0x3C`, VL53L0X `0x29` (27/12) |
+| 9 | Gắn màn hình lên I2C, quét địa chỉ xác nhận thấy thiết bị | ✅ OLED `0x3C` (27/12) |
 | 10 | Chạy toàn hệ thống, đối chiếu trạng thái máy báo với quan sát trực tiếp 100 lượt | ⏳ |
 
 ## 10. Việc cần quyết khi có linh kiện trong tay
@@ -512,4 +509,3 @@ Lắp theo thứ tự này để mỗi bước đều kiểm được trước k
 | Hiệu quả của ống thu hẹp chùm tia | Lắp ống đen dài 15 mi li mét, đo lại tỉ lệ nhiễu chéo giữa 2 cảm biến cùng ô |
 | Số mẫu bộ lọc trung vị | Đo mức nhiễu thực tế, nếu 3 mẫu chưa đủ thì tăng lên 5 |
 | Thời gian ổn định 5 giây | Đếm số lần đổi trạng thái sai trong 100 lượt, điều chỉnh |
-| Ba ngưỡng dẫn dừng 90 cm, 30 cm | Quy về tỉ lệ 1:64 của mô hình, kiểm bằng VL53L0X thật |

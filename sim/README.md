@@ -1,6 +1,6 @@
 # sim — Chương trình mô phỏng và kiểm thử ParkPilot
 
-Mô phỏng bãi 6 ô (2 khu × 3 ô, kịch bản 30 xe), so sánh chính sách chỉ định ô của ParkPilot với phương án đối chứng G, kèm bộ kiểm thử đơn vị & tích hợp cho cả 3 mô-đun MISRA-C (`allocator`, `rs485_protocol`, `slot_fsm`) và giao tiếp chủ-tớ RS-485 (`bus_node`).
+Mô phỏng bãi 6 ô (2 khu × 3 ô, kịch bản 30 xe), so sánh chính sách chỉ định ô của ParkPilot với phương án đối chứng G, kèm bộ kiểm thử đơn vị & tích hợp cho 3 mô-đun viết theo định hướng MISRA-C (`allocator`, `rs485_protocol`, `slot_fsm`) và giao tiếp chủ-tớ RS-485 (`bus_node`).
 Chạy thẳng trên máy tính, không cần phần cứng.
 
 ## Chạy
@@ -49,7 +49,7 @@ phiên, không tính trên số trung bình đã làm tròn.
 ## Ghi chú về máy trạng thái ô
 
 - Đã sửa lỗi trong `slot_tick`: bộ đếm ổn định cộng dồn thời gian qua các trạng thái chờ khác nhau. Ví dụ người đi chậm qua ô che S1 trong 3 giây rồi S2 trong 3 giây: không trạng thái nào giữ đủ 5 giây nhưng ô vẫn bị báo đỗ lệch. Giờ mỗi khi trạng thái chờ đổi thì đếm lại từ đầu (trường `pending`). `./sim --fsm` có tình huống "Nguoi di cham qua o" để xem.
-- Đã đồng bộ ngưỡng thời gian trong `slot_fsm.h` khớp 100% với Bảng 2.3 và 2.10 của báo cáo: **2 giây (`2000 ms`)** cho trạng thái trống/có xe và **5 giây (`5000 ms`)** cho trạng thái đỗ lệch. Khi chạy `./sim --fsm` với nhiễu 2%, độ trễ trung bình vào/ra đạt **2005 ms** (lọc 3 mẫu) và **2503 ms** (lọc 5 mẫu), đều đạt chỉ tiêu đổi đèn ≤ 3 giây và tỉ lệ báo sai **0,0%**.
+- Đã đồng bộ ngưỡng thời gian trong `slot_fsm.h` khớp 100% với Bảng 2.3 và 2.10 của báo cáo: **2 giây (`2000 ms`)** cho trạng thái trống/có xe và **5 giây (`5000 ms`)** cho trạng thái đỗ lệch. Khi chạy `./sim --fsm` với nhiễu 2%, độ trễ trung bình vào/ra đạt **2005 ms** (lọc 3 mẫu) và **2503 ms** (lọc 5 mẫu), trung bình đều dưới mức 3 giây (lượt lớn nhất với bộ lọc 3 mẫu là 4000 ms) và tỉ lệ báo sai **0,0%**.
 
 ## Các tệp
 
@@ -57,20 +57,20 @@ phiên, không tính trên số trung bình đã làm tròn.
 |---|---|---|
 | `slot_state.h` | Giao diện dùng chung: 5 trạng thái ô đỗ (`FREE`, `RESERVED`, `OCCUPIED`, `MISPARKED`, `OFFLINE`) | Chung cả nhóm |
 | `rs485_protocol.h`, `rs485_protocol.c` | CRC-16 MODBUS (`0xA001`), mã hoá & giải mã khung RS-485 | A — Võ Phan Phượng Hy |
-| `slot_fsm.h`, `slot_fsm.c` | Bộ lọc trung vị 3/5 mẫu, trễ ổn định 5 giây, phát hiện đỗ lệch | B — Vũ Thành Lâm |
-| `bus_node.h`, `bus_node.c` | Giao tiếp chủ-tớ RS-485, gói trạng thái `0x11`, lệnh đèn `0x02`, watchdog 15 giây | Tích hợp A + B |
+| `slot_fsm.h`, `slot_fsm.c` | Bộ lọc trung vị 3/5 mẫu, trễ ổn định 2 giây và 5 giây, phát hiện đỗ lệch | B — Vũ Thành Lâm |
+| `bus_node.h`, `bus_node.c` | Giao tiếp chủ-tớ RS-485, gói trạng thái `0x11`, lệnh đèn `0x02`, watchdog 15 giây | A — Võ Phan Phượng Hy |
 | `park_graph.h`, `park_graph.c` | Mặt bằng bãi 6 ô, 2 nhánh (3 ô/nhánh), giữ chỗ & hết hạn | C — Lê Tuấn Minh |
 | `allocator.h`, `allocator.c` | Hàm chi phí 4 thành phần số nguyên và 2 chính sách (`ParkPilot` vs `G`) | C — Lê Tuấn Minh |
 | `scenario.h`, `sim_main.c` | Kịch bản cố định 30 xe và giờ cao điểm, vòng mô phỏng, `--log`, `--sweep`, `--random`, `--peak` | C — Lê Tuấn Minh |
-| `sim_demo.c`, `sim_modes.h` | Chế độ `--bus` và `--fsm` | A và B |
-| `test_all.c` | Bộ 29 ca kiểm thử đơn vị và tích hợp | Chung cả nhóm |
+| `sim_demo.c`, `sim_modes.h` | Chế độ `--bus` và `--fsm` | B — Vũ Thành Lâm |
+| `test_all.c` | Bộ 29 ca kiểm thử đơn vị và tích hợp | B — Vũ Thành Lâm |
 | `Makefile` | Biên dịch `sim` và `test_all` | Chung cả nhóm |
 
 Toàn bộ mô-đun cốt lõi chỉ dùng số nguyên (`stdint.h`), không cấp phát động, không đệ quy — đưa thẳng sang firmware ESP32/STM32 không cần viết lại.
 
 ## Phương án đối chứng G là gì
 
-Lấy từ bài báo Geng và Cassandras (IEEE Trans. ITS 2013), trùng với cách làm thực tế trong `backend/state.py` của kho `aymanmali/smart-parking-guidance-system`: chọn nhánh đang mở có nhiều ô trống nhất theo thứ tự ưu tiên viết cứng, rồi lấy ô trống đầu tiên trong nhánh đó. Không xét khoảng cách, không hàm chi phí, không đồ thị.
+Lấy từ bài báo Geng và Cassandras (IEEE Trans. ITS 2013), gần giống cách làm thực tế trong `backend/state.py` của kho `aymanmali/smart-parking-guidance-system`: chọn nhánh đang mở có nhiều ô trống nhất theo thứ tự ưu tiên viết cứng, rồi lấy ô trống đầu tiên trong nhánh đó. Không xét khoảng cách, không hàm chi phí, không đồ thị.
 
 ## Ghi chú về mô hình (cần nói rõ khi bảo vệ)
 

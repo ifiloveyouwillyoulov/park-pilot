@@ -48,11 +48,6 @@ void display_update(uint32_t now);
 void display_test(void);                         /* lệnh '4': thử riêng OLED */
 uint8_t zone_free(uint8_t zone);      /* số ô trống của khu, 0xFF nếu khu mất liên lạc */
 
-/* guide.cpp */
-void     guide_begin(void);
-void     guide_update(uint32_t now);
-uint16_t guide_last_mm(void);         /* 0 nếu chưa đo được */
-
 /* telemetry.cpp */
 void telemetry_begin(void);
 void telemetry_update(uint32_t now);
